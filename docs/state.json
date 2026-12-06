@@ -1,0 +1,186 @@
+{
+  "generated_at_utc": "2026-12-06T15:01:09.789108+00:00",
+  "channel": {
+    "name": "DramaUnwind Studio",
+    "tagline": "Every Story Has Another Side.",
+    "url": "https://www.youtube.com/@dramaunwindstudio"
+  },
+  "config": {
+    "strict_zero_budget": true,
+    "channel_handle": "@dramaunwindstudio",
+    "timezone": "Asia/Kolkata",
+    "script_provider_order": [
+      "gemini_free",
+      "offline_template"
+    ],
+    "gemini_configured": false,
+    "gemini_model": "gemini-2.5-flash",
+    "ollama_base_url": "http://127.0.0.1:11434",
+    "ollama_model": "qwen2.5:3b",
+    "tts_provider_order": [
+      "edge_tts",
+      "piper"
+    ],
+    "visual_provider_order": [
+      "procedural_cinema",
+      "hf_free"
+    ],
+    "hf_configured": false,
+    "youtube_secrets_present": false,
+    "youtube_authorized": false,
+    "dashboard_protected": false
+  },
+  "youtube": {
+    "channel_handle": "@dramaunwindstudio",
+    "secrets_present": false,
+    "authorized": false,
+    "libs_installed": true,
+    "channel_title": null,
+    "channel_id": null,
+    "subscribers": null,
+    "views": null,
+    "verification_note": "Unverified Google Cloud OAuth apps upload videos as private until YouTube API audit approval."
+  },
+  "schedule": {
+    "automation_enabled": true,
+    "publish_time_ist": "19:00",
+    "weekly_target": 8,
+    "min_duration_sec": 35,
+    "max_duration_sec": 58,
+    "weekly_slots": [
+      {
+        "day": "Monday",
+        "category": "mythology",
+        "time_ist": "19:00"
+      },
+      {
+        "day": "Tuesday",
+        "category": "mystery",
+        "time_ist": "19:00"
+      },
+      {
+        "day": "Wednesday",
+        "category": "comedy",
+        "time_ist": "19:00"
+      },
+      {
+        "day": "Thursday",
+        "category": "science",
+        "time_ist": "19:00"
+      },
+      {
+        "day": "Friday",
+        "category": "mythology",
+        "time_ist": "19:00"
+      },
+      {
+        "day": "Saturday",
+        "category": "mystery",
+        "time_ist": "19:00"
+      },
+      {
+        "day": "Sunday",
+        "category": "comedy",
+        "time_ist": "19:00"
+      },
+      {
+        "day": "Sunday",
+        "category": "science",
+        "time_ist": "21:00"
+      }
+    ]
+  },
+  "upcoming_calendar": [
+    {
+      "day": "Sunday",
+      "category": "science",
+      "publish_at_ist": "2026-12-06T21:00:00+05:30",
+      "publish_at_utc": "2026-12-06T15:30:00Z"
+    },
+    {
+      "day": "Monday",
+      "category": "mythology",
+      "publish_at_ist": "2026-12-07T19:00:00+05:30",
+      "publish_at_utc": "2026-12-07T13:30:00Z"
+    },
+    {
+      "day": "Tuesday",
+      "category": "mystery",
+      "publish_at_ist": "2026-12-08T19:00:00+05:30",
+      "publish_at_utc": "2026-12-08T13:30:00Z"
+    },
+    {
+      "day": "Wednesday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-09T19:00:00+05:30",
+      "publish_at_utc": "2026-12-09T13:30:00Z"
+    },
+    {
+      "day": "Thursday",
+      "category": "science",
+      "publish_at_ist": "2026-12-10T19:00:00+05:30",
+      "publish_at_utc": "2026-12-10T13:30:00Z"
+    },
+    {
+      "day": "Friday",
+      "category": "mythology",
+      "publish_at_ist": "2026-12-11T19:00:00+05:30",
+      "publish_at_utc": "2026-12-11T13:30:00Z"
+    },
+    {
+      "day": "Saturday",
+      "category": "mystery",
+      "publish_at_ist": "2026-12-12T19:00:00+05:30",
+      "publish_at_utc": "2026-12-12T13:30:00Z"
+    },
+    {
+      "day": "Sunday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-13T19:00:00+05:30",
+      "publish_at_utc": "2026-12-13T13:30:00Z"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 1,
+      "job_uid": "du-7bb7545628",
+      "category": "science",
+      "scheduled_publish_at": "2026-12-06T15:30:00Z",
+      "status": "ready_for_upload",
+      "current_stage": "ready_for_upload",
+      "story_id": 1,
+      "voice_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/du-7bb7545628/voiceover.wav",
+      "subtitle_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/du-7bb7545628/subtitles/subtitles.srt",
+      "visual_manifest_json": "[{\"scene_index\": 1, \"clip_path\": \"/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/du-7bb7545628/scene_1.mp4\", \"duration_sec\": 7.0, \"provider_used\": \"procedural_cinema\"}, {\"scene_index\": 2, \"clip_path\": \"/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/du-7bb7545628/scene_2.mp4\", \"duration_sec\": 8.0, \"provider_used\": \"procedural_cinema\"}, {\"scene_index\": 3, \"clip_path\": \"/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/du-7bb7545628/scene_3.mp4\", \"duration_sec\": 8.5, \"provider_used\": \"procedural_cinema\"}, {\"scene_index\": 4, \"clip_path\": \"/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/du-7bb7545628/scene_4.mp4\", \"duration_sec\": 7.5, \"provider_used\": \"procedural_cinema\"}, {\"scene_index\": 5, \"clip_path\": \"/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/du-7bb7545628/scene_5.mp4\", \"duration_sec\": 8.0, \"provider_used\": \"procedural_cinema\"}]",
+      "video_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/du-7bb7545628/du-7bb7545628_final.mp4",
+      "qc_report_json": "{\"passed\": true, \"checks\": {\"file_exists\": true, \"has_video_stream\": true, \"has_audio_stream\": true, \"resolution_1080x1920\": true, \"aspect_ratio_9_16\": true, \"duration_valid\": true, \"audio_not_silent\": true, \"visual_continuity\": true, \"subtitles_valid\": true, \"fiction_disclaimer_present\": true, \"audio_license_approved\": true}, \"failures\": [], \"metrics\": {\"duration_sec\": 41.866016, \"width\": 1080, \"height\": 1920, \"mean_volume_db\": -14.5, \"subtitle_cues\": 5, \"decoded_frame_count\": 1256}}",
+      "youtube_video_id": null,
+      "youtube_url": null,
+      "upload_hash": null,
+      "retry_count": 0,
+      "error_message": "",
+      "created_at": "2026-12-06T15:00:16.535067+00:00",
+      "updated_at": "2026-12-06T15:01:09.784472+00:00"
+    }
+  ],
+  "usage": [],
+  "analytics": [],
+  "logs": [
+    {
+      "id": 2,
+      "level": "INFO",
+      "component": "notifier",
+      "message": "Ready for Upload: Job du-7bb7545628 (Agar Prithvi Sirf 5 Second Ke Liye Ghoomna Band Kar De?) passed QC.",
+      "details_json": "{}",
+      "created_at": "2026-12-06T15:01:09.786431+00:00"
+    },
+    {
+      "id": 1,
+      "level": "WARN",
+      "component": "script_generator",
+      "message": "Provider gemini_free skipped",
+      "details_json": "{\"error\": \"GEMINI_API_KEY not configured.\"}",
+      "created_at": "2026-12-06T15:00:16.542469+00:00"
+    }
+  ]
+}
