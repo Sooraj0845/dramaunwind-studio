@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DramaUnwind Studio — GitHub Cloud Status</title>
+  <style>
+    :root { --bg:#08090d; --panel:#11131b; --gold:#d4af37; --gold2:#f5d76e; --text:#eceef4; --muted:#98a0b3; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:radial-gradient(circle at top right,#191528 0%,var(--bg) 55%); color:var(--text); }
+    header { display:flex; justify-content:space-between; align-items:center; padding:1rem 1.5rem; border-bottom:1px solid rgba(212,175,55,.25); background:rgba(11,13,20,.92); flex-wrap:wrap; gap:.8rem; }
+    h1 { margin:0; color:var(--gold2); font-size:1.2rem; }
+    .sub { color:var(--muted); font-size:.85rem; margin:.2rem 0 0; }
+    main { max-width:1280px; margin:0 auto; padding:1.2rem; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+    @media (max-width:900px){ main { grid-template-columns:1fr; } .span2 { grid-column:span 1 !important; } }
+    .span2 { grid-column:span 2; }
+    .card { background:var(--panel); border:1px solid rgba(212,175,55,.22); border-radius:12px; padding:1rem 1.2rem; }
+    h2 { margin:0 0 .8rem; font-size:1rem; color:var(--gold2); }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.7rem; }
+    .stat { background:#0b0d14; padding:.7rem; border-radius:8px; border:1px solid rgba(255,255,255,.07); }
+    .stat small { color:var(--muted); display:block; }
+    .stat strong { font-size:.98rem; }
+    table { width:100%; border-collapse:collapse; font-size:.85rem; }
+    th,td { text-align:left; padding:.5rem; border-bottom:1px solid rgba(255,255,255,.08); }
+    th { color:var(--gold); }
+    a { color:var(--gold2); }
+    .logs { max-height:240px; overflow:auto; font-family:monospace; font-size:.78rem; background:#090b10; padding:.6rem; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>DramaUnwind Studio — Cloud Automation Status</h1>
+      <p class="sub">Every Story Has Another Side. &middot; GitHub Actions Zero-Budget Mode</p>
+    </div>
+    <small id="updatedAt" class="sub">Loading state.json...</small>
+  </header>
+  <main>
+    <section class="card span2">
+      <h2>Channel &amp; Provider Status</h2>
+      <div id="summary" class="stats"></div>
+    </section>
+    <section class="card">
+      <h2>Upcoming IST Schedule</h2>
+      <div id="calendar" class="stats"></div>
+    </section>
+    <section class="card">
+      <h2>Daily Free Quotas &amp; Analytics</h2>
+      <div id="quotas" class="stats"></div>
+    </section>
+    <section class="card span2">
+      <h2>Recent Production &amp; Upload Jobs</h2>
+      <table>
+        <thead><tr><th>Job</th><th>Division</th><th>Stage</th><th>Status</th><th>Publish (UTC)</th><th>YouTube</th></tr></thead>
+        <tbody id="jobs"></tbody>
+      </table>
+    </section>
+    <section class="card span2">
+      <h2>Recent Event Logs</h2>
+      <div id="logs" class="logs"></div>
+    </section>
+  </main>
+  <script>
+    fetch("./state.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(s => {
+        document.getElementById("updatedAt").textContent = "Last Run: " + (s.generated_at_utc || "N/A");
+        const yt = s.youtube || {};
+        const cfg = s.config || {};
+        document.getElementById("summary").innerHTML = [
+          ["Channel", yt.channel_title || s.channel?.name || "DramaUnwind Studio"],
+          ["YouTube OAuth", yt.authorized ? "Authorized" : "Not Set in Secrets"],
+          ["Strict ₹0 Guard", cfg.strict_zero_budget ? "ENABLED" : "OFF"],
+          ["Automation", s.schedule?.automation_enabled ? "ACTIVE" : "PAUSED"],
+          ["Script Order", (cfg.script_provider_order || []).join(" → ")],
+          ["TTS Order", (cfg.tts_provider_order || []).join(" → ")]
+        ].map(([k,v]) => `<div class="stat"><small>${k}</small><strong>${v}</strong></div>`).join("");
+
+        document.getElementById("calendar").innerHTML = (s.upcoming_calendar || []).map(c =>
+          `<div class="stat"><small>${c.day} · ${c.category.toUpperCase()}</small><strong>${c.publish_at_ist.replace("T"," ").slice(0,16)} IST</strong></div>`
+        ).join("");
+
+        const q = (s.usage || []).map(u => `<div class="stat"><small>Quota: ${u.provider}</small><strong>${u.request_count} / ${u.daily_limit}</strong></div>`);
+        const a = (s.analytics || []).map(x => `<div class="stat"><small>${x.youtube_video_id}</small><strong>${x.views} views · ${x.likes} likes</strong></div>`);
+        document.getElementById("quotas").innerHTML = (q.concat(a).join("")) || `<div class="stat"><small>Status</small><strong>Waiting for first run</strong></div>`;
+
+        document.getElementById("jobs").innerHTML = (s.jobs || []).map(j => `
+          <tr>
+            <td><code>${j.job_uid}</code></td><td>${j.category}</td><td>${j.current_stage}</td><td>${j.status}</td>
+            <td>${(j.scheduled_publish_at || "").replace("T"," ").replace("Z","")}</td>
+            <td>${j.youtube_url ? `<a href="${j.youtube_url}" target="_blank">Open Short</a>` : (j.error_message || "-")}</td>
+          </tr>`).join("");
+
+        document.getElementById("logs").innerHTML = (s.logs || []).map(l =>
+          `<div>[${(l.created_at || "").slice(11,19)}] <b>${l.level}</b> (${l.component}): ${l.message}</div>`
+        ).join("");
+      })
+      .catch(() => {
+        document.getElementById("updatedAt").textContent = "state.json will appear after the first GitHub Actions run.";
+      });
+  </script>
+</body>
+</html>

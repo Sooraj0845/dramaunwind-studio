@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DramaUnwind Studio — Autonomous Command Center</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="crest">DU</div>
+      <div>
+        <h1>DramaUnwind Studio</h1>
+        <p class="tagline">Every Story Has Another Side. &middot; ₹0 Budget Automation</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <input id="tokenInput" type="password" placeholder="Dashboard Auth Token (if set)" />
+      <span id="autoBadge" class="badge badge-muted">Automation: Loading</span>
+      <button id="toggleAutoBtn" class="btn btn-gold">Start Automation</button>
+      <button id="refreshBtn" class="btn btn-outline">Refresh</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card span-2">
+      <div class="card-head">
+        <h2>Channel &amp; Authorization Status</h2>
+        <div class="btn-group">
+          <button id="ytAuthBtn" class="btn btn-gold-sm">Authorize YouTube OAuth</button>
+          <button id="ytDisconnectBtn" class="btn btn-danger-sm">Disconnect</button>
+          <button id="syncAnalyticsBtn" class="btn btn-outline-sm">Sync Stats</button>
+        </div>
+      </div>
+      <div id="channelSummary" class="stats-row"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Quick Produce Short</h2>
+      </div>
+      <div class="form-row">
+        <select id="manualCategory">
+          <option value="mythology">A. Mythology &amp; Epic</option>
+          <option value="mystery">B. Mystery &amp; Suspense</option>
+          <option value="comedy">C. Relatable Comedy</option>
+          <option value="science">D. Science, AI &amp; Future</option>
+        </select>
+        <input id="manualTopic" type="text" placeholder="Optional custom Hinglish topic seed..." />
+        <label class="checkbox"><input id="manualAllowUpload" type="checkbox" checked /> Auto-upload if authorized</label>
+        <button id="runNowBtn" class="btn btn-gold">Generate Video Now</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Free AI Providers &amp; Daily Quotas</h2>
+      </div>
+      <div id="providerInfo" class="kv-list"></div>
+    </section>
+
+    <section class="card span-2">
+      <div class="card-head">
+        <h2>Weekly Content Calendar (8 Shorts / Week &middot; Default 7:00 PM IST)</h2>
+        <button id="saveScheduleBtn" class="btn btn-gold-sm">Save Schedule</button>
+      </div>
+      <div class="schedule-controls">
+        <label>Default Time (IST): <input id="schedTime" type="time" value="19:00" /></label>
+        <label>Weekly Target: <input id="schedTarget" type="number" min="1" max="21" value="8" /></label>
+        <label>Min Sec: <input id="schedMinSec" type="number" min="20" max="55" value="35" /></label>
+        <label>Max Sec: <input id="schedMaxSec" type="number" min="30" max="60" value="58" /></label>
+      </div>
+      <div id="calendarGrid" class="calendar-grid"></div>
+    </section>
+
+    <section class="card span-2">
+      <div class="card-head">
+        <h2>Production Queue &amp; Upload History</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Job</th>
+              <th>Division</th>
+              <th>Stage</th>
+              <th>Status</th>
+              <th>Publish (UTC)</th>
+              <th>YouTube</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="jobsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card span-2" id="previewSection" style="display:none;">
+      <div class="card-head">
+        <h2 id="previewTitle">Asset Preview</h2>
+        <button id="closePreviewBtn" class="btn btn-outline-sm">Close</button>
+      </div>
+      <div class="preview-grid">
+        <div>
+          <h3>Final Vertical Video (9:16)</h3>
+          <video id="videoPreview" controls playsinline></video>
+        </div>
+        <div>
+          <h3>Voiceover Audio</h3>
+          <audio id="audioPreview" controls></audio>
+          <h3>Thumbnail Concept</h3>
+          <img id="thumbPreview" alt="Thumbnail preview" />
+        </div>
+        <div>
+          <h3>Script &amp; Scene Breakdown</h3>
+          <pre id="scriptPreview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Channel Analytics</h2>
+      </div>
+      <div id="analyticsList" class="kv-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>System &amp; Error Logs</h2>
+      </div>
+      <div id="logsBox" class="logs-box"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

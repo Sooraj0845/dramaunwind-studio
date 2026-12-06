@@ -1,0 +1,199 @@
+"""Comprehensive tests for DB, zero-budget quotas, scripts, scheduling, rendering, and QC."""
+
+from __future__ import annotations
+
+import compileall
+import json
+import tempfile
+import unittest
+import wave
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+
+from app.audio.sfx_and_music import LicenseRegistry, synthesize_music_bed, synthesize_sfx
+from app.config import Settings
+from app.db import Database
+from app.providers.script_providers import CATEGORIES, ScriptGenerator
+from app.providers.visual_providers import ProceduralCinemaEngine
+from app.qc.validator import run_quality_checks
+from app.scheduler.runner import (
+    compute_next_publish_slots,
+    export_public_state,
+    sync_repo_schedule_config,
+)
+from app.video.renderer import render_short_video
+from app.video.subtitles import write_subtitles
+from app.youtube.uploader import YouTubeUploader
+
+
+def _create_test_voice_wav(path: Path, duration_sec: float = 36.0) -> Path:
+    """Create a synthetic audible voice-band WAV solely for offline pipeline verification."""
+    sr = 24000
+    n = int(sr * duration_sec)
+    t = np.linspace(0.0, duration_sec, n, endpoint=False)
+    envelope = 0.5 + 0.5 * np.sin(2 * np.pi * 2.5 * t)
+    sig = 0.35 * np.sin(2 * np.pi * 210.0 * t) * envelope
+    pcm = (np.clip(sig, -0.95, 0.95) * 32767.0).astype(np.int16)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(pcm.tobytes())
+    return path
+
+
+class DramaUnwindCoreTests(unittest.TestCase):
+    def test_all_python_modules_compile(self) -> None:
+        root = Path(__file__).resolve().parent.parent / "app"
+        self.assertTrue(compileall.compile_dir(str(root), quiet=1))
+
+    def test_quota_guard_and_dedup(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            settings = Settings.from_env(root)
+            db = Database(root / "test.db")
+
+            self.assertTrue(db.check_and_increment_quota("gemini_free", 2))
+            self.assertTrue(db.check_and_increment_quota("gemini_free", 2))
+            self.assertFalse(db.check_and_increment_quota("gemini_free", 2))
+
+            gen = ScriptGenerator(settings, db)
+            for cat in CATEGORIES:
+                story_id, script = gen.generate_unique_script(cat)
+                self.assertGreater(story_id, 0)
+                self.assertGreaterEqual(len(script.scenes), 3)
+                if cat in ("mythology", "mystery"):
+                    self.assertTrue(len(script.fiction_disclaimer) >= 15)
+
+            # Generate second unique variant per category, then verify duplicate rejection on 3rd offline call
+            for cat in CATEGORIES:
+                _, script2 = gen.generate_unique_script(cat)
+                self.assertTrue(script2.title)
+            with self.assertRaises(RuntimeError):
+                gen.generate_unique_script("mythology")
+
+    def test_ist_weekly_schedule_slots(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Database(Path(tmp) / "sched.db")
+            cfg = db.get_setting("schedule_config")
+            now_utc = datetime(2026, 12, 6, 10, 0, tzinfo=timezone.utc)
+            slots = compute_next_publish_slots(cfg, now_utc=now_utc, tz_name="Asia/Kolkata")
+            self.assertEqual(len(slots), 8)
+            for slot in slots:
+                self.assertIn(slot["category"], CATEGORIES)
+                self.assertTrue(slot["publish_at_utc"].endswith("Z"))
+
+    def test_audio_license_registry_and_synth(self) -> None:
+        reg = LicenseRegistry()
+        for cat in CATEGORIES:
+            self.assertTrue(reg.is_approved(f"synth_{cat}_bed"))
+        self.assertFalse(reg.is_approved("unlicensed_bollywood_track"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_bed = Path(tmp) / "bed.wav"
+            meta = synthesize_music_bed("science", 4.0, out_bed)
+            self.assertTrue(out_bed.exists())
+            self.assertEqual(meta["asset_id"], "synth_science_bed")
+            sfx = synthesize_sfx("impact", Path(tmp) / "impact.wav")
+            self.assertTrue(sfx.exists())
+
+    def test_end_to_end_render_and_qc(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            settings = Settings.from_env(root)
+            settings.script_provider_order = ["offline_template"]
+            db = Database(root / "e2e.db")
+
+            _, script = ScriptGenerator(settings, db).generate_unique_script("science", min_sec=35, max_sec=42)
+            # Keep test render brisk (~35s total) while meeting Shorts QC bounds
+            for s in script.scenes:
+                s.duration_sec = 7.0
+
+            work_dir = root / "work"
+            voice_wav = _create_test_voice_wav(work_dir / "voiceover.wav", duration_sec=35.0)
+            sub_paths = write_subtitles(script, 35.0, work_dir / "subtitles")
+
+            cinema = ProceduralCinemaEngine()
+            clips = [
+                cinema.render_scene_clip(
+                    category=script.category,
+                    scene=sc,
+                    out_mp4=work_dir / f"scene_{sc.index}.mp4",
+                    story_title=script.title,
+                )
+                for sc in script.scenes
+            ]
+            thumb = cinema.render_thumbnail(script, work_dir / "thumbnail.png")
+            self.assertTrue(thumb.exists())
+
+            final_mp4 = work_dir / "final_short.mp4"
+            render_meta = render_short_video(
+                script=script,
+                scene_clips=clips,
+                voiceover_wav=voice_wav,
+                subtitle_ass=sub_paths["ass"],
+                out_mp4=final_mp4,
+                work_dir=work_dir,
+            )
+            qc = run_quality_checks(
+                video_path=final_mp4,
+                subtitle_srt=sub_paths["srt"],
+                script=script,
+                music_asset_id=render_meta["music_license"]["asset_id"],
+                min_duration_sec=30.0,
+                max_duration_sec=60.0,
+            )
+            self.assertTrue(qc.passed, msg=f"QC failures: {qc.failures} | metrics={json.dumps(qc.metrics)}")
+            self.assertEqual(qc.metrics["width"], 1080)
+            self.assertEqual(qc.metrics["height"], 1920)
+            self.assertGreater(qc.metrics["mean_volume_db"], -45.0)
+
+            # Negative QC check: missing/broken video must be rejected
+            bad_qc = run_quality_checks(
+                video_path=work_dir / "missing.mp4",
+                subtitle_srt=sub_paths["srt"],
+                script=script,
+                music_asset_id="synth_science_bed",
+            )
+            self.assertFalse(bad_qc.passed)
+
+    def test_resumable_job_state_persistence(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Database(Path(tmp) / "resume.db")
+            jid = db.create_job("du-test-001", "comedy", "2026-12-07T13:30:00Z")
+            db.update_job(jid, status="in_progress", current_stage="visualizing")
+            resumable = db.list_resumable_jobs()
+            self.assertEqual(len(resumable), 1)
+            self.assertEqual(resumable[0]["job_uid"], "du-test-001")
+            self.assertEqual(resumable[0]["current_stage"], "visualizing")
+
+    def test_github_cloud_state_export_and_secret_redaction(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "schedule_config.json").write_text(
+                json.dumps({"automation_enabled": True, "weekly_target": 2, "weekly_slots": [{"day": "Monday", "category": "mythology", "time_ist": "19:00"}]}),
+                encoding="utf-8",
+            )
+            settings = Settings.from_env(root)
+            settings.gemini_api_key = "SUPER_SECRET_GEMINI_KEY_123"
+            settings.youtube_token_json = '{"refresh_token": "SUPER_SECRET_REFRESH_TOKEN"}'
+            db = Database(root / "cloud.db")
+
+            synced = sync_repo_schedule_config(settings, db)
+            self.assertTrue(synced["automation_enabled"])
+            self.assertTrue(YouTubeUploader(settings, db).is_authorized())
+
+            out_state = root / "docs" / "state.json"
+            export_public_state(settings, db, out_state)
+            raw_exported = out_state.read_text(encoding="utf-8")
+            self.assertNotIn("SUPER_SECRET_GEMINI_KEY_123", raw_exported)
+            self.assertNotIn("SUPER_SECRET_REFRESH_TOKEN", raw_exported)
+            parsed = json.loads(raw_exported)
+            self.assertTrue(parsed["youtube"]["authorized"])
+
+
+if __name__ == "__main__":
+    unittest.main()

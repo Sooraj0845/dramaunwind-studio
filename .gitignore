@@ -1,0 +1,16 @@
+.env
+.secrets/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.db-journal
+data/
+renders/
+*.mp4
+*.wav
+*.mp3
+*.onnx
+*.onnx.json
+.pytest_cache/

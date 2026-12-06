@@ -1,0 +1,129 @@
+name: DramaUnwind Studio Autonomous Pipeline
+
+on:
+  schedule:
+    # 11:30 UTC = 5:00 PM IST daily (generates & schedules 7:00 PM IST Short ahead of time)
+    - cron: "30 11 * * *"
+    # 14:00 UTC = 7:30 PM IST Sundays (prepares Sunday 9:00 PM IST Science crossover Short)
+    - cron: "0 14 * * 0"
+  workflow_dispatch:
+    inputs:
+      category:
+        description: "Division to produce (auto uses schedule_config.json)"
+        required: true
+        default: "auto"
+        type: choice
+        options: ["auto", "mythology", "mystery", "comedy", "science"]
+      topic_seed:
+        description: "Optional custom Hinglish topic"
+        required: false
+        default: ""
+      allow_upload:
+        description: "Upload to YouTube if OAuth secret is set"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  produce-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Cache & download free Piper Hindi voice model
+        id: piper-cache
+        uses: actions/cache@v4
+        with:
+          path: data/models/piper
+          key: piper-hi-rohan-v1
+
+      - name: Fetch Piper Hindi ONNX model if cache miss
+        if: steps.piper-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p data/models/piper
+          curl -L -sS -o data/models/piper/hi_IN-rohan-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx
+          curl -L -sS -o data/models/piper/hi_IN-rohan-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx.json
+
+      - name: Restore persistent automation state (DB + docs/state.json)
+        run: |
+          git fetch origin automation-state || true
+          if git show-ref --verify --quiet refs/remotes/origin/automation-state; then
+            git checkout origin/automation-state -- data/dramaunwind.db || true
+          fi
+
+      - name: Run DramaUnwind Studio pipeline
+        env:
+          STRICT_ZERO_BUDGET: "true"
+          SCRIPT_PROVIDER_ORDER: "gemini_free,offline_template"
+          TTS_PROVIDER_ORDER: "edge_tts,piper"
+          VISUAL_PROVIDER_ORDER: "procedural_cinema,hf_free"
+          PIPER_MODEL_PATH: "data/models/piper/hi_IN-rohan-medium.onnx"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+        run: |
+          ARGS=(--sync-schedule --sync-analytics --export-state docs/state.json)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.category }}" != "auto" ]; then
+            ARGS+=(--category "${{ inputs.category }}")
+            if [ -n "${{ inputs.topic_seed }}" ]; then
+              ARGS+=(--topic "${{ inputs.topic_seed }}")
+            fi
+            if [ "${{ inputs.allow_upload }}" = "false" ]; then
+              ARGS+=(--no-upload)
+            fi
+          else
+            ARGS+=(--once)
+          fi
+          python -m app.scheduler.runner "${ARGS[@]}"
+
+      - name: Upload rendered Shorts as workflow artifact (7-day preview)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dramaunwind-renders-${{ github.run_number }}
+          path: data/renders/**/*_final.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Persist SQLite state & update GitHub Pages state.json
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Update docs/state.json on current branch for GitHub Pages
+          if [ -f docs/state.json ]; then
+            git add -f docs/state.json
+            git diff --cached --quiet || (git commit -m "chore: update dashboard state [skip ci]" && git push)
+          fi
+
+          # Save SQLite DB cleanly on dedicated automation-state branch
+          if [ -f data/dramaunwind.db ]; then
+            mkdir -p /tmp/state_backup
+            cp data/dramaunwind.db /tmp/state_backup/dramaunwind.db
+            git checkout --orphan automation-state-tmp
+            git rm -rf . >/dev/null 2>&1 || true
+            mkdir -p data
+            cp /tmp/state_backup/dramaunwind.db data/dramaunwind.db
+            git add -f data/dramaunwind.db
+            git commit -m "chore: persist pipeline state (run ${{ github.run_number }})"
+            git push -f origin automation-state-tmp:automation-state
+          fi
