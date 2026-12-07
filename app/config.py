@@ -47,6 +47,8 @@ class Settings:
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
     gemini_max_daily_requests: int = 40
+    gemini_tts_model: str = "gemini-2.5-flash-preview-tts"
+    gemini_tts_max_daily_requests: int = 60
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen2.5:3b"
 
@@ -56,6 +58,7 @@ class Settings:
     tts_speaking_rate: float = 1.02
 
     visual_provider_order: List[str] = field(default_factory=list)
+    flow_clips_dir: Path = Path("./assets/flow_clips")
     ai_horde_api_key: str = "0000000000"
     comfyui_url: str = "http://127.0.0.1:8188"
     hf_api_token: str = ""
@@ -106,10 +109,12 @@ class Settings:
             gemini_api_key=os.environ.get("GEMINI_API_KEY", ""),
             gemini_model=os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
             gemini_max_daily_requests=int(os.environ.get("GEMINI_MAX_DAILY_REQUESTS", "40")),
+            gemini_tts_model=os.environ.get("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts"),
+            gemini_tts_max_daily_requests=int(os.environ.get("GEMINI_TTS_MAX_DAILY_REQUESTS", "60")),
             ollama_base_url=os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434"),
             ollama_model=os.environ.get("OLLAMA_MODEL", "qwen2.5:3b"),
             tts_provider_order=_split_csv(
-                os.environ.get("TTS_PROVIDER_ORDER", "gtts,piper,edge_tts")
+                os.environ.get("TTS_PROVIDER_ORDER", "gemini_tts,gtts,piper,edge_tts")
             ),
             piper_exe_path=os.environ.get("PIPER_EXE_PATH", ""),
             piper_model_path=str(resolve_path("PIPER_MODEL_PATH", "./data/models/piper/hi_IN-rohan-medium.onnx")),
@@ -117,6 +122,7 @@ class Settings:
             visual_provider_order=_split_csv(
                 os.environ.get("VISUAL_PROVIDER_ORDER", "ai_horde,hf_free,animated_2d")
             ),
+            flow_clips_dir=resolve_path("FLOW_CLIPS_DIR", "./assets/flow_clips"),
             ai_horde_api_key=os.environ.get("AI_HORDE_API_KEY", "0000000000"),
             comfyui_url=os.environ.get("COMFYUI_URL", "http://127.0.0.1:8188"),
             hf_api_token=os.environ.get("HF_API_TOKEN", ""),

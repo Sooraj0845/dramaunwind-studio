@@ -1,12 +1,17 @@
-"""Free Hindi Voiceover (TTS) adapters: gTTS (Indian Hindi), Piper ONNX, Edge-TTS, Windows SAPI."""
+"""Expressive Hindi Voiceover (TTS) adapters: Gemini Multi-Voice Emotional TTS, gTTS, Piper ONNX, Edge-TTS."""
 
 from __future__ import annotations
 
 import asyncio
+import base64
 import importlib.util
+import json
 import shutil
 import subprocess
 import sys
+import time
+import urllib.error
+import urllib.request
 import wave
 from dataclasses import dataclass
 from pathlib import Path
@@ -19,7 +24,6 @@ from app.providers.sharma_niwas_renderer import BeatTiming
 
 
 CHARACTER_VOICE_PITCH: Dict[str, Tuple[float, float]] = {
-    # (pitch_factor, extra_speed)
     "Ramesh": (0.93, 1.03),
     "Seth": (0.88, 0.98),
     "Tripathi": (0.95, 1.02),
@@ -33,7 +37,35 @@ CHARACTER_VOICE_PITCH: Dict[str, Tuple[float, float]] = {
     "Dadi": (1.06, 0.96),
     "Golu": (1.22, 1.05),
     "Moti": (1.16, 1.05),
+    "Aunty": (1.11, 1.04),
     "Narrator": (1.00, 1.02),
+}
+
+GEMINI_VOICE_CAST: Dict[str, Tuple[str, str]] = {
+    "Ramesh": ("Charon", "a dramatic 45-year-old middle-class Indian father"),
+    "Sunita": ("Aoede", "a warm, quick-witted 42-year-old Indian mother"),
+    "Pintu": ("Puck", "an energetic 22-year-old Indian dreamer"),
+    "Ria": ("Zephyr", "a sarcastic, lively 16-year-old Indian teenage girl"),
+    "Golu": ("Leda", "an innocent, excited 8-year-old Indian boy"),
+    "Dadi": ("Kore", "a witty, sharp-tongued 72-year-old Indian grandmother"),
+    "Tripathi": ("Orus", "a pompous, self-important 55-year-old society secretary"),
+    "Pinky": ("Despina", "a glamorous, overly dramatic 38-year-old Indian aunty"),
+    "Tanya": ("Callirrhoe", "a smart, composed 21-year-old Indian CA student"),
+    "Iyer": ("Fenrir", "a polite, logical 30-year-old South Indian software engineer"),
+    "Raju": ("Umbriel", "a hurried, breathless 25-year-old Indian delivery boy"),
+    "Moti": ("Algenib", "a playful cartoon narrator mimicking a cheeky street dog"),
+    "Seth": ("Alnilam", "a deep, booming, swaggering 55-year-old rich builder"),
+    "Aunty": ("Laomedeia", "a chatty, gossipy, excitable middle-aged Indian society neighbor"),
+    "Narrator": ("Enceladus", "an engaging, high-energy Indian sitcom storyteller"),
+}
+
+EMOTION_DIRECTIONS: Dict[str, str] = {
+    "shock": "with sudden shocked disbelief, wide-eyed surprise, and rising pitch",
+    "steam": "angrily, loudly, and with comical exasperation",
+    "sweat": "nervously, hurriedly, and slightly panicked",
+    "smug": "playfully, smugly, and with a confident mischievous grin",
+    "freeze": "with punchy comedic cliffhanger emphasis",
+    "normal": "naturally, expressively, and conversationally",
 }
 
 
@@ -79,9 +111,92 @@ def _convert_to_wav_with_ffmpeg(src_path: Path, dst_wav: Path, ffmpeg_exe: str, 
 def _prepare_hindi_tts_text(text: str, for_piper: bool = False) -> str:
     cleaned = " ".join(text.split())
     if for_piper:
-        # Piper Hindi ONNX models pause cleanly on ASCII periods rather than danda
         cleaned = cleaned.replace("।", ".").replace("॥", ".")
     return cleaned
+
+
+class GeminiEmotionalTTSAdapter:
+    """Google AI Studio Gemini TTS free-tier adapter with per-character voice + acting emotion."""
+
+    name = "gemini_tts"
+
+    def __init__(self, settings: Settings, db: Database, ffmpeg_exe: str) -> None:
+        self.settings = settings
+        self.db = db
+        self.ffmpeg_exe = ffmpeg_exe
+
+    def synthesize(self, text: str, out_wav: Path, speaker: str = "Narrator", reaction: str = "normal") -> VoiceoverResult:
+        if not self.settings.gemini_api_key:
+            raise RuntimeError("GEMINI_API_KEY not configured.")
+        if not self.db.check_and_increment_quota("gemini_tts", self.settings.gemini_tts_max_daily_requests):
+            raise RuntimeError("Gemini TTS free daily quota cap reached (zero-budget guard).")
+
+        voice_name, persona = GEMINI_VOICE_CAST.get(speaker, GEMINI_VOICE_CAST["Narrator"])
+        emotion_cue = EMOTION_DIRECTIONS.get(reaction, EMOTION_DIRECTIONS["normal"])
+        prompt = (
+            f"Act as {persona} speaking authentic Indian Hindi {emotion_cue}. "
+            f"Speak ONLY the exact dialogue line clearly with genuine sitcom emotion:\n{text}"
+        )
+
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{self.settings.gemini_tts_model}:generateContent?key={self.settings.gemini_api_key}"
+        )
+        body = json.dumps(
+            {
+                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": {
+                    "responseModalities": ["AUDIO"],
+                    "speechConfig": {
+                        "voiceConfig": {
+                            "prebuiltVoiceConfig": {"voiceName": voice_name}
+                        }
+                    },
+                },
+            }
+        ).encode("utf-8")
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            raise RuntimeError(f"Gemini TTS HTTP {exc.code}: stopped safely without billing.") from exc
+        except Exception as exc:
+            sanitized = str(exc).replace(self.settings.gemini_api_key, "***")
+            raise RuntimeError(f"Gemini TTS failed: {sanitized}") from exc
+
+        part = payload["candidates"][0]["content"]["parts"][0]["inlineData"]
+        raw_audio = base64.b64decode(part["data"])
+        mime_type = str(part.get("mimeType", "audio/L16;rate=24000")).lower()
+
+        out_wav.parent.mkdir(parents=True, exist_ok=True)
+        raw_wav = out_wav.with_suffix(".gem_raw.wav")
+        if raw_audio[:4] == b"RIFF":
+            raw_wav.write_bytes(raw_audio)
+        else:
+            # Default Gemini TTS inline audio is signed 16-bit PCM mono at 24kHz
+            sr = 24000
+            if "rate=" in mime_type:
+                try:
+                    sr = int(mime_type.split("rate=")[1].split(";")[0].strip())
+                except Exception:
+                    sr = 24000
+            with wave.open(str(raw_wav), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(sr)
+                wf.writeframes(raw_audio)
+
+        _convert_to_wav_with_ffmpeg(raw_wav, out_wav, self.ffmpeg_exe, speed=1.0)
+        if raw_wav.exists():
+            raw_wav.unlink()
+
+        return VoiceoverResult(
+            audio_path=out_wav,
+            duration_sec=_wav_duration(out_wav),
+            provider_used=self.name,
+            sample_rate=24000,
+        )
 
 
 class GTTSAdapter:
@@ -126,9 +241,7 @@ class PiperTTSAdapter:
     def synthesize(self, text: str, out_wav: Path) -> VoiceoverResult:
         model_path = Path(self.settings.piper_model_path)
         if not model_path.exists():
-            raise FileNotFoundError(
-                f"Piper Hindi ONNX model not found at {model_path}. Download hi_IN-rohan-medium.onnx from HuggingFace rhasspy/piper-voices."
-            )
+            raise FileNotFoundError(f"Piper Hindi ONNX model not found at {model_path}.")
         piper_exe = self.settings.piper_exe_path or shutil.which("piper") or ""
         length_scale = max(0.7, min(1.4, 1.0 / max(self.settings.tts_speaking_rate, 0.5)))
         out_wav.parent.mkdir(parents=True, exist_ok=True)
@@ -141,27 +254,14 @@ class PiperTTSAdapter:
 
         raw_wav = out_wav.with_suffix(".piper_raw.wav")
         clean_text = _prepare_hindi_tts_text(text, for_piper=True)
-        cmd = base_cmd + [
-            "--model",
-            str(model_path),
-            "--length_scale",
-            f"{length_scale:.2f}",
-            "--output_file",
-            str(raw_wav),
-        ]
+        cmd = base_cmd + ["--model", str(model_path), "--length_scale", f"{length_scale:.2f}", "--output_file", str(raw_wav)]
         proc = subprocess.run(cmd, input=clean_text, capture_output=True, text=True, encoding="utf-8", timeout=120)
         if proc.returncode != 0 or not raw_wav.exists():
             raise RuntimeError(f"Piper TTS failed: {proc.stderr[-300:]}")
         _convert_to_wav_with_ffmpeg(raw_wav, out_wav, self.ffmpeg_exe, speed=1.0)
         if raw_wav.exists():
             raw_wav.unlink()
-        return VoiceoverResult(
-            audio_path=out_wav,
-            duration_sec=_wav_duration(out_wav),
-            provider_used=self.name,
-            sample_rate=24000,
-            warning="Piper offline Hindi voice used.",
-        )
+        return VoiceoverResult(audio_path=out_wav, duration_sec=_wav_duration(out_wav), provider_used=self.name, sample_rate=24000)
 
 
 class EdgeTTSAdapter:
@@ -191,12 +291,7 @@ class EdgeTTSAdapter:
         _convert_to_wav_with_ffmpeg(tmp_mp3, out_wav, self.ffmpeg_exe, speed=1.0)
         if tmp_mp3.exists():
             tmp_mp3.unlink()
-        return VoiceoverResult(
-            audio_path=out_wav,
-            duration_sec=_wav_duration(out_wav),
-            provider_used=self.name,
-            sample_rate=24000,
-        )
+        return VoiceoverResult(audio_path=out_wav, duration_sec=_wav_duration(out_wav), provider_used=self.name, sample_rate=24000)
 
 
 class WindowsSAPITTSAdapter:
@@ -232,29 +327,36 @@ class WindowsSAPITTSAdapter:
         )
         if proc.returncode != 0 or not out_wav.exists() or out_wav.stat().st_size < 1024:
             raise RuntimeError(f"Windows SAPI TTS failed: {proc.stderr[-300:]}")
-        return VoiceoverResult(
-            audio_path=out_wav,
-            duration_sec=_wav_duration(out_wav),
-            provider_used=self.name,
-            sample_rate=22050,
-            warning="Windows SAPI fallback used.",
-        )
+        return VoiceoverResult(audio_path=out_wav, duration_sec=_wav_duration(out_wav), provider_used=self.name, sample_rate=22050)
 
 
 class VoiceoverGenerator:
-    """Dispatches voiceover generation across configured free Hindi TTS providers."""
+    """Dispatches voiceover generation across configured free expressive Hindi TTS providers."""
 
     def __init__(self, settings: Settings, db: Database, ffmpeg_exe: str) -> None:
         self.settings = settings
         self.db = db
         self.ffmpeg_exe = ffmpeg_exe
 
-    def generate(self, text: str, out_wav: Path, category: str = "mythology") -> VoiceoverResult:
+    def generate(
+        self,
+        text: str,
+        out_wav: Path,
+        category: str = "mythology",
+        speaker: str = "Narrator",
+        reaction: str = "normal",
+    ) -> VoiceoverResult:
         errors: List[str] = []
         edge_voice = "hi-IN-SwaraNeural" if category == "comedy" else "hi-IN-MadhurNeural"
 
         for provider in self.settings.tts_provider_order:
             try:
+                if provider == "gemini_tts":
+                    res = GeminiEmotionalTTSAdapter(self.settings, self.db, self.ffmpeg_exe).synthesize(
+                        text, out_wav, speaker=speaker, reaction=reaction
+                    )
+                    self.db.log_event("INFO", "tts_generator", f"Voiceover via Gemini Emotional TTS ({speaker})")
+                    return res
                 if provider == "gtts":
                     res = GTTSAdapter(self.settings, self.ffmpeg_exe).synthesize(text, out_wav)
                     self.db.log_event("INFO", "tts_generator", "Voiceover generated via gTTS (Hindi India)")
@@ -286,19 +388,8 @@ class VoiceoverGenerator:
         tempo = max(0.55, min(1.8, speed / max(pitch, 0.6)))
         af = f"asetrate=24000*{pitch:.3f},aresample=24000,atempo={tempo:.3f},loudnorm=I=-15:TP=-1.5:LRA=9"
         cmd = [
-            self.ffmpeg_exe,
-            "-y",
-            "-i",
-            str(src_wav),
-            "-af",
-            af,
-            "-ac",
-            "1",
-            "-ar",
-            "24000",
-            "-sample_fmt",
-            "s16",
-            str(dst_wav),
+            self.ffmpeg_exe, "-y", "-i", str(src_wav), "-af", af,
+            "-ac", "1", "-ar", "24000", "-sample_fmt", "s16", str(dst_wav),
         ]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         if proc.returncode != 0:
@@ -308,7 +399,7 @@ class VoiceoverGenerator:
     def synthesize_episode_dialogue(
         self, episode: EpisodeSpec, work_dir: Path, target_min_sec: float = 45.5, target_max_sec: float = 57.0
     ) -> Tuple[VoiceoverResult, List[BeatTiming], float]:
-        """Synthesize per-character Hindi dialogue lines and pad comic pauses to 45-58s."""
+        """Synthesize per-character Hindi dialogue (uses natural Gemini acting when key is present)."""
         lines_dir = work_dir / "lines"
         lines_dir.mkdir(parents=True, exist_ok=True)
         line_wavs: List[Path] = []
@@ -316,15 +407,27 @@ class VoiceoverGenerator:
         used_provider = "unknown"
 
         for idx, beat in enumerate(episode["beats"], start=1):
+            if idx > 1 and "gemini_tts" in self.settings.tts_provider_order and self.settings.gemini_api_key:
+                # Pace free-tier Gemini TTS calls cleanly (~14 RPM max)
+                time.sleep(4.2)
             raw_wav = lines_dir / f"line_{idx:02d}_raw.wav"
             styled_wav = lines_dir / f"line_{idx:02d}_{beat['speaker']}.wav"
-            vo = self.generate(beat["hindi"], raw_wav, category="comedy")
+            vo = self.generate(
+                beat["hindi"],
+                raw_wav,
+                category="comedy",
+                speaker=beat["speaker"],
+                reaction=beat["reaction"],
+            )
             used_provider = vo.provider_used
-            dur = self._apply_character_voice(raw_wav, styled_wav, beat["speaker"])
+            if vo.provider_used == "gemini_tts":
+                shutil.copyfile(raw_wav, styled_wav)
+                dur = vo.duration_sec
+            else:
+                dur = self._apply_character_voice(raw_wav, styled_wav, beat["speaker"])
             line_wavs.append(styled_wav)
             raw_durs.append(dur)
 
-        # Target 45–58s Shorts window: insert natural comic reaction pauses + freeze-frame outro
         speech_sum = sum(raw_durs)
         freeze_tail = 4.0
         desired_total = max(target_min_sec, min(target_max_sec, speech_sum + len(raw_durs) * 0.65 + freeze_tail))
@@ -333,7 +436,6 @@ class VoiceoverGenerator:
         remaining_pad = max(0.0, desired_total - speech_sum - freeze_tail - per_gap * len(raw_durs))
         freeze_tail = min(8.0, freeze_tail + remaining_pad)
 
-        # Stitch audio segments cleanly at 24kHz mono PCM
         combined_wav = work_dir / "voiceover.wav"
         sr = 24000
         chunks: List[bytes] = []
@@ -361,7 +463,6 @@ class VoiceoverGenerator:
             chunks.append(gap_bytes)
             cursor += line_dur + (len(gap_bytes) / 2.0 / sr)
 
-        # Append freeze-frame outro silence so audio matches total video length cleanly
         tail_bytes = b"\x00" * (int(round(freeze_tail * sr)) * 2)
         chunks.append(tail_bytes)
         total_dur = round(cursor + freeze_tail, 2)

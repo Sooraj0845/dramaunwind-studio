@@ -17,8 +17,13 @@ from app.config import Settings
 from app.data import get_all_episodes, get_episode
 from app.db import Database
 from app.providers.script_providers import CATEGORIES, GeneratedScript, SceneSpec, ScriptGenerator
-from app.providers.sharma_niwas_renderer import BeatTiming, render_episode_thumbnail, render_episode_visuals
-from app.providers.tts_providers import _prepare_hindi_tts_text
+from app.providers.sharma_niwas_renderer import (
+    BeatTiming,
+    find_flow_clip_for_beat,
+    render_episode_thumbnail,
+    render_episode_visuals,
+)
+from app.providers.tts_providers import GEMINI_VOICE_CAST, GeminiEmotionalTTSAdapter, _prepare_hindi_tts_text
 from app.providers.visual_providers import Animated2DSceneEngine, ProceduralCinemaEngine
 from app.qc.validator import run_quality_checks
 from app.scheduler.runner import (
@@ -279,6 +284,43 @@ class DramaUnwindCoreTests(unittest.TestCase):
             self.assertTrue(qc.passed, msg=f"QC failures: {qc.failures}")
             self.assertEqual(qc.metrics["width"], 1080)
             self.assertEqual(qc.metrics["height"], 1920)
+
+    def test_flow_clip_ingestion_and_gemini_voice_cast(self) -> None:
+        import cv2
+
+        # Every speaker used across all 100 episodes must have a distinct Gemini cast voice
+        used_speakers = {b["speaker"] for ep in get_all_episodes() for b in ep["beats"]}
+        for sp in used_speakers:
+            self.assertIn(sp, GEMINI_VOICE_CAST)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            settings = Settings.from_env(root)
+            db = Database(root / "flow.db")
+            # Ensure GeminiEmotionalTTSAdapter fails safely when key is absent
+            with self.assertRaises(RuntimeError):
+                GeminiEmotionalTTSAdapter(settings, db, "ffmpeg").synthesize("नमस्ते", root / "out.wav", speaker="Dadi")
+
+            # Create a dummy Flow AI clip for ep003/scene_01.mp4 and verify lookup + rendering
+            ep3 = get_episode(3)
+            flow_clip = root / "assets" / "flow_clips" / "ep003" / "scene_01.mp4"
+            flow_clip.parent.mkdir(parents=True, exist_ok=True)
+            writer = cv2.VideoWriter(str(flow_clip), cv2.VideoWriter_fourcc(*"mp4v"), 15, (360, 640))
+            for _ in range(25):
+                writer.write(np.full((640, 360, 3), 120, dtype=np.uint8))
+            writer.release()
+
+            settings.flow_clips_dir = root / "assets" / "flow_clips"
+            found = find_flow_clip_for_beat(ep3, 1, "Ramesh", settings.flow_clips_dir)
+            self.assertEqual(found, flow_clip)
+
+            timings = [
+                BeatTiming(1, "Ramesh", ep3["beats"][0]["hindi"], "vine_boom", "shock", 0.0, 4.0)
+            ]
+            out_vis = render_episode_visuals(ep3, timings, 5.0, root / "vis.mp4", settings=settings, db=db)
+            self.assertTrue(out_vis.exists())
+            logs = db.list_logs(limit=5)
+            self.assertTrue(any("Using 1 Flow AI video clip" in l["message"] for l in logs))
 
 
 if __name__ == "__main__":
