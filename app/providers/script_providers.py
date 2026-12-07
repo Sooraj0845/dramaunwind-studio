@@ -1,4 +1,4 @@
-"""Free AI script generator with Gemini Free Tier, local Ollama, and offline fallback."""
+"""Free AI script generator with Devanagari Hindi narration, Gemini Free Tier, Ollama, and offline fallback."""
 
 from __future__ import annotations
 
@@ -36,9 +36,9 @@ TOPIC_BANK: Dict[str, List[str]] = {
     ],
     "comedy": [
         "Raju tries to explain AI to Dadi during Sunday chai",
-        "Chintu's ₹0 Goa trip plan vs Meera's actual budget sheet",
+        "Chintu's zero rupee Goa trip plan vs Meera's actual budget sheet",
         "When the colony uncle becomes a self-proclaimed YouTube tech guru",
-        "Raju orders 'authentic' street momos from a 5-star cloud kitchen",
+        "Raju orders authentic street momos from a five star cloud kitchen",
         "Power cut at 8 PM: Indian family turns into a live courtroom",
         "Chintu brings an automatic robot vacuum home to impress Dadi",
     ],
@@ -114,26 +114,30 @@ def _extract_json_object(raw_text: str) -> Dict[str, Any]:
 
 def _build_prompt(category: str, topic_seed: str, min_sec: int, max_sec: int) -> str:
     disclaimer_rule = (
-        "Explicitly note in fiction_disclaimer that this is an imaginative/creative retelling, not historical or scripture fact."
+        "Explicitly note in fiction_disclaimer that this is an imaginative retelling, not historical or scripture fact."
         if category in ("mythology", "mystery")
         else "Include a brief creative-fiction note in fiction_disclaimer."
     )
     return (
-        f"You are writing a high-retention Hindi/Hinglish YouTube Short (9:16 vertical, {min_sec}-{max_sec} seconds) "
-        f"for the channel 'DramaUnwind Studio' (Tagline: Every Story Has Another Side.).\n"
+        f"You are writing a high-retention Hindi YouTube Short (9:16 vertical, {min_sec}-{max_sec} seconds) "
+        f"for 'DramaUnwind Studio' (Tagline: Every Story Has Another Side.).\n"
         f"Category: {category}\n"
         f"Topic seed: {topic_seed}\n"
         f"{disclaimer_rule}\n"
+        "CRITICAL AUDIO RULE: Write `narration`, `hook`, and `subtitle_text` strictly in natural spoken **Devanagari Hindi (हिन्दी देवनागरी)** "
+        "with Hindi punctuation (`।`, `,`, `?`). Write any English loanwords phonetically in Devanagari (e.g., `ए.आई.`, `कम्पास`, `ट्रैफ़िक`) "
+        "so Hindi TTS pronounces every word clearly!\n"
+        "CRITICAL VISUAL RULE: Write `visual_prompt` in vivid **English** describing a 3D animated / cinematic vertical illustration with characters, lighting, and setting.\n"
         "Return ONLY valid JSON with keys:\n"
         "{\n"
-        '  "title": "catchy Hinglish title <= 70 chars",\n'
-        '  "hook": "first 3-second arresting line in Hinglish",\n'
+        '  "title": "catchy Hindi/Hinglish title <= 75 chars",\n'
+        '  "hook": "first 3-second arresting line in Devanagari Hindi",\n'
         '  "scenes": [\n'
         "    {\n"
         '      "index": 1,\n'
-        '      "narration": "natural spoken Hindi/Hinglish line",\n'
-        '      "subtitle_text": "short punchy subtitle <= 12 words",\n'
-        '      "visual_prompt": "vertical 9:16 cinematic scene description",\n'
+        '      "narration": "natural spoken Devanagari Hindi sentence",\n'
+        '      "subtitle_text": "short punchy Devanagari Hindi subtitle <= 12 words",\n'
+        '      "visual_prompt": "vivid English 3D animation / cinematic scene prompt",\n'
         '      "camera_motion": "zoom_in|zoom_out|pan_left|pan_right|shake",\n'
         '      "sfx_cue": "impact|whoosh|chime|pop|glitch|none",\n'
         '      "duration_sec": 7.5\n'
@@ -144,7 +148,7 @@ def _build_prompt(category: str, topic_seed: str, min_sec: int, max_sec: int) ->
         '  "thumbnail_concept": "bold vertical frame visual idea",\n'
         '  "fiction_disclaimer": "clear disclaimer text"\n'
         "}\n"
-        "Aim for 5 to 6 scenes totaling 38 to 52 seconds."
+        "Aim for 5 scenes totaling 38 to 50 seconds."
     )
 
 
@@ -166,7 +170,7 @@ def _parse_script_payload(
                 index=idx,
                 narration=narration,
                 subtitle_text=str(item.get("subtitle_text", narration[:65])).strip(),
-                visual_prompt=str(item.get("visual_prompt", f"{category} vertical cinematic scene {idx}")).strip(),
+                visual_prompt=str(item.get("visual_prompt", f"{category} vertical cinematic 3d animation scene {idx}")).strip(),
                 camera_motion=str(item.get("camera_motion", "zoom_in")).strip(),
                 sfx_cue=str(item.get("sfx_cue", "none")).strip(),
                 duration_sec=dur,
@@ -189,7 +193,7 @@ def _parse_script_payload(
         fiction_disclaimer=str(
             data.get(
                 "fiction_disclaimer",
-                "Note: This video is an original creative fiction story by DramaUnwind Studio.",
+                "नोट: यह वीडियो ड्रामा-अनवाइंड स्टूडियो की एक काल्पनिक रचनात्मक कहानी है।",
             )
         ).strip(),
         provider_used=provider_used,
@@ -260,113 +264,113 @@ class OllamaLocalAdapter:
 
 
 class OfflineStoryGraphAdapter:
-    """Zero-dependency deterministic Hinglish story generator when external LLMs are offline."""
+    """Zero-dependency Devanagari Hindi story generator for clear Hindi TTS pronunciation."""
 
     name = "offline_template"
 
     _BLUEPRINTS: Dict[str, List[Dict[str, Any]]] = {
         "mythology": [
             {
-                "title": "Kumbhakarna Ka Woh Faisla Jo Itihaas Badal Sakta Tha",
-                "hook": "Kya hota agar Kumbhakarna ne neend se uthkar yuddh karne se mana kar diya hota?",
+                "title": "कुंभकर्ण का वह फैसला जो इतिहास बदल सकता था",
+                "hook": "क्या होता अगर कुंभकर्ण ने नींद से उठकर युद्ध करने से मना कर दिया होता?",
                 "scenes": [
-                    ("Kya hota agar Kumbhakarna ne neend se uthkar yuddh karne se mana kar diya hota?", "Agar Kumbhakarna yuddh se mana kar deta?", "Ancient golden palace chamber lit by oil lamps, giant warrior waking in dramatic shadow", "zoom_in", "impact", 7.0),
-                    ("Hum sab jaante hain ki woh bhai ke kartavya ke liye lada, par ek raat pehle usne sach bolne ki koshish ki thi.", "Kartavya aur sach ke beech ek raat", "Two royal silhouettes debating beside glowing fire altars in Lanka", "pan_right", "chime", 8.0),
-                    ("Is kalpanik kahani mein, Kumbhakarna ne shastra rakhkar Vibhishana aur Ravana ke beech ek akhiri samvaad mang liya.", "Shastra nahi, akhiri samvaad ka rasta", "Close-up of heavy bronze mace laid down on carved stone floor", "zoom_out", "whoosh", 8.0),
-                    ("Ravana chauk gaya, kyunki jo bhai hamesha sota tha, aaj woh sabse zyada jaag chuka tha.", "Jo hamesha sota tha, aaj woh jaaga", "Dramatic golden silhouette facing storm clouds over ocean bridge", "zoom_in", "impact", 8.0),
-                    ("Shayad yuddh phir bhi hota, par ahankar aur kartavya ke beech ki lakeer aur saaf dikhti. Har kahani ka ek doosra pehlu hota hai.", "Har kahani ka ek doosra pehlu hota hai", "Epic sunrise over calm ocean waves with gold title glow", "pan_left", "chime", 8.0),
+                    ("क्या होता अगर कुंभकर्ण ने नींद से उठकर युद्ध करने से मना कर दिया होता?", "अगर कुंभकर्ण युद्ध से मना कर देता?", "Epic 3D animation style giant ancient Indian warrior waking inside golden palace lit by glowing oil lamps, dramatic volumetric lighting", "zoom_in", "impact", 7.0),
+                    ("हम सब जानते हैं कि वह भाई के कर्तव्य के लिए लड़ा, पर एक रात पहले उसने सच बोलने की कोशिश की थी।", "कर्तव्य और सच के बीच एक रात", "3D cinematic animation of two ancient Indian royal brothers debating beside sacred fire altar in golden Lanka", "pan_right", "chime", 8.0),
+                    ("इस काल्पनिक कहानी में, कुंभकर्ण ने भारी गदा नीचे रखकर रावण से शांति का आखिरी रास्ता मांग लिया।", "शस्त्र नहीं, शांति का आखिरी रास्ता", "Dramatic close up 3D render of ornate golden mace resting on carved temple stone floor with warm embers", "zoom_out", "whoosh", 8.0),
+                    ("रावण दंग रह गया, क्योंकि जो भाई हमेशा सोता था, आज वह सबसे ज़्यादा जाग चुका था।", "जो हमेशा सोता था, आज वह जागा", "Epic silhouette of ancient king standing before stormy ocean waves and golden bridge at twilight", "zoom_in", "impact", 8.0),
+                    ("शायद तब अहंकार और कर्तव्य की रेखा और साफ़ दिखती। हर कहानी का एक दूसरा पहलू होता है।", "हर कहानी का एक दूसरा पहलू होता है", "Majestic golden sunrise over calm ancient ocean temple horizon, 3D animation cinematic glow", "pan_left", "chime", 8.0),
                 ],
-                "disclaimer": "Kalpanik What-If Kahani: Yeh video paramprik Ramayan katha par aadharit ek rachnatmak kalpana hai, itihaasik ya shastriya tathya ka daava nahi.",
+                "disclaimer": "काल्पनिक कहानी: यह वीडियो पारंपरिक रामायण कथा से प्रेरित एक रचनात्मक कल्पना है, ऐतिहासिक या शास्त्रीय तथ्य का दावा नहीं।",
             },
             {
-                "title": "Kurukshetra Ki Aakhiri Raat: Karna Ka Ankaaha Sawaal",
-                "hook": "Kurukshetra ki aakhiri raat ko Karna ne aasman se sirf ek sawaal poocha tha.",
+                "title": "कुरुक्षेत्र की आखिरी रात: कर्ण का अनकहा सवाल",
+                "hook": "कुरुक्षेत्र की आखिरी रात को कर्ण ने आसमान से सिर्फ़ एक सवाल पूछा था।",
                 "scenes": [
-                    ("Kurukshetra ki aakhiri raat ko Karna ne aasman se sirf ek sawaal poocha tha.", "Karna ka aakhiri raat ka sawaal", "Moonlit battlefield tents with glowing embers floating upward", "zoom_in", "impact", 7.0),
-                    ("Kavach aur kundal daan karne ke baad bhi, kya woh khud ko kamzor maanta tha? Bilkul nahi.", "Bina kavach ke bhi nidar yoddha", "Warrior sharpening bowstring beside flickering campfire", "pan_left", "whoosh", 8.0),
-                    ("Is imaginative drishya mein, Karna apni maa Kunti ke vachan aur mitra Duryodhan ke bharose ko ek saath dekhta hai.", "Vachan aur dosti ka sangharsh", "Split shadow reflection on polished chariot wheel in gold light", "zoom_out", "chime", 8.0),
-                    ("Jeet aur haar se upar, usne apni pehchan khud chuni — bina kisi shikayat ke.", "Pehchan jeet-haar se badi hoti hai", "Golden sunray piercing dark clouds over lone chariot", "zoom_in", "impact", 8.0),
-                    ("Kabhi-kabhi sabse bada yuddh maidan mein nahi, insaan ke andar chalta hai. DramaUnwind Studio par har kahani ka doosra pehlu dekhiye.", "Sabse bada yuddh andar chalta hai", "Cinematic gold emblem fade over starry night sky", "pan_right", "chime", 8.0),
+                    ("कुरुक्षेत्र की आखिरी रात को कर्ण ने आसमान से सिर्फ़ एक सवाल पूछा था।", "कर्ण का आखिरी रात का सवाल", "3D animation epic Indian warrior looking up at starry sky beside moonlit battlefield tents and glowing embers", "zoom_in", "impact", 7.0),
+                    ("कवच और कुंडल दान करने के बाद भी, क्या वह खुद को कमज़ोर मानता था? बिल्कुल नहीं।", "बिना कवच के भी निडर योद्धा", "Cinematic 3D render of ancient archer sharpening golden bow beside flickering campfire at night", "pan_left", "whoosh", 8.0),
+                    ("इस काल्पनिक दृश्य में, कर्ण अपनी माँ के वचन और मित्र के भरोसे को एक साथ देखता है।", "वचन और दोस्ती का संघर्ष", "Dramatic golden reflection on carved wooden chariot wheel under moonlight, 3D digital art", "zoom_out", "chime", 8.0),
+                    ("जीत और हार से ऊपर, उसने अपनी पहचान खुद चुनी, बिना किसी शिकायत के।", "पहचान जीत-हार से बड़ी होती है", "Golden sunray piercing dark storm clouds over lone warrior chariot in epic battlefield", "zoom_in", "impact", 8.0),
+                    ("कभी-कभी सबसे बड़ा युद्ध मैदान में नहीं, इंसान के अंदर चलता है। ड्रामा-अनवाइंड स्टूडियो पर हर कहानी का दूसरा पहलू देखिए।", "सबसे बड़ा युद्ध अंदर चलता है", "Serene starry night sky over ancient river with warm golden light, 3D cinematic finale", "pan_right", "chime", 8.0),
                 ],
-                "disclaimer": "Creative Fiction: Yeh Mahabharat se prerit ek kalpanik what-if katha hai; paramprik granthon se alag drishtikon dikhane ke liye banayi gayi hai.",
+                "disclaimer": "रचनात्मक कल्पना: यह महाभारत से प्रेरित एक काल्पनिक कहानी है, पारंपरिक ग्रंथों से अलग दृष्टिकोण दिखाने के लिए बनाई गई है।",
             },
         ],
         "mystery": [
             {
-                "title": "3:17 AM Par Ruki Hui Ghadi Ka Rahasya",
-                "hook": "Ek pahadi gaon ki sabse purani ghadi 40 saal se theek 3:17 AM par ruki hui hai.",
+                "title": "तीन बजकर सत्रह मिनट पर रुकी घड़ी का रहस्य",
+                "hook": "एक पहाड़ी गाँव की सबसे पुरानी घड़ी चालीस साल से ठीक तीन बजकर सत्रह मिनट पर रुकी हुई है।",
                 "scenes": [
-                    ("Ek pahadi gaon ki sabse purani ghadi 40 saal se theek 3:17 AM par ruki hui hai.", "40 saal se 3:17 AM par ruki ghadi", "Misty stone clock tower at night, cold teal fog and eerie streetlight", "zoom_in", "glitch", 7.0),
-                    ("Gaon walon ne kai baar nayi battery aur naye gears lagaye, par har baar subah sui wahi 3:17 par milti.", "Har baar sui wahi aakar ruk jaati", "Close-up of rusted brass clock gears freezing under moonlight", "shake", "impact", 8.0),
-                    ("Purane station register mein pata chala ki 1986 mein usi waqt ek akhiri night train bina kisi nishan ke gayab hui thi.", "1986 ki akhiri night train ka raaz", "Vintage faded railway logbook page illuminated by flashlight beam", "pan_right", "whoosh", 8.5),
-                    ("Jab ek sound engineer ne tower ke andar recording ki, toh usme se aaj bhi platform bell ki halki aawaz aayi.", "Tower ke andar platform bell ki aawaz?", "Audio waveform glowing cyan inside dark stone chamber", "zoom_in", "glitch", 8.0),
-                    ("Kya yeh sirf hawa aur lohe ka khel hai, ya waqt sach mein kuch yaad rakhta hai? Aapka kya khayal hai?", "Waqt sach mein kuch yaad rakhta hai?", "Empty misty railway tracks disappearing into darkness", "zoom_out", "chime", 8.0),
+                    ("एक पहाड़ी गाँव की सबसे पुरानी घड़ी चालीस साल से ठीक तीन बजकर सत्रह मिनट पर रुकी हुई है।", "चालीस साल से रुकी रहस्यमयी घड़ी", "Atmospheric 3D animation misty stone clock tower at night, eerie teal fog and glowing streetlamp", "zoom_in", "glitch", 7.0),
+                    ("गाँव वालों ने कई बार नई बैटरी और नए पुर्ज़े लगाए, पर हर सुबह सुई वहीं आकर रुक जाती।", "हर बार सुई वहीं आकर रुक जाती", "Dramatic close up 3D render of antique brass clock gears frozen in moonlight and dust particles", "shake", "impact", 8.0),
+                    ("पुराने स्टेशन रजिस्टर में पता चला कि उन्नीस सौ छियासी में उसी वक्त एक आखिरी रात की ट्रेन बिना निशान गायब हुई थी।", "पुरानी रात की ट्रेन का राज़", "Vintage mysterious railway station logbook illuminated by bright flashlight beam in dark room", "pan_right", "whoosh", 8.5),
+                    ("जब एक साउंड इंजीनियर ने मीनार के अंदर रिकॉर्डिंग की, तो उसमें आज भी स्टेशन की घंटी की हल्की आवाज़ सुनाई दी।", "मीनार के अंदर घंटी की आवाज़?", "Dark stone tower interior with glowing cyan sound waves floating in dusty air, cinematic mystery", "zoom_in", "glitch", 8.0),
+                    ("क्या यह सिर्फ़ हवा और लोहे का खेल है, या वक्त सच में कुछ याद रखता है?", "क्या वक्त सच में कुछ याद रखता है?", "Empty misty railway tracks disappearing into deep blue night fog, cinematic 3D render", "zoom_out", "chime", 8.0),
                 ],
-                "disclaimer": "Fictional Mystery: Yeh ek original rahasyamayi kahani hai jo manoranjan ke liye banayi gayi hai.",
+                "disclaimer": "काल्पनिक रहस्य: यह एक मौलिक रहस्यमयी कहानी है जो केवल मनोरंजन के लिए बनाई गई है।",
             },
             {
-                "title": "Himalaya Ki Ghati Jahan Compass Ulta Ghoomta Hai",
-                "hook": "Imagine kijiye aap ek trek par hain aur aapka compass North ki jagah neeche ishara karne lage.",
+                "title": "हिमालय की घाटी जहाँ कम्पास उल्टा घूमता है",
+                "hook": "कल्पना कीजिए आप पहाड़ों में ट्रेक कर रहे हैं और आपका कम्पास उत्तर की जगह नीचे इशारा करने लगे।",
                 "scenes": [
-                    ("Imagine kijiye aap ek trek par hain aur aapka compass North ki jagah neeche ishara karne lage.", "Jab compass galat disha dikhaye", "Close-up of brass compass needle spinning wildly in snowy mountains", "shake", "glitch", 7.0),
-                    ("Is rahasyamayi ghati ke baare mein log kehte hain ki yahan wireless signals achanak 10 minute aage ya peeche ho jaate hain.", "Signals aur waqt dono bhatak jaate hain", "Snowy Himalayan valley shrouded in teal mist at twilight", "pan_left", "whoosh", 8.0),
-                    ("Kuch geologists maante hain ki zameen ke neeche massive magnetic rocks aisa bhram paida kar sakte hain.", "Zameen ke neeche magnetic rocks?", "Glowing subterranean mineral veins beneath mountain ridge", "zoom_in", "impact", 8.0),
-                    ("Lekin ek purane trekker ki diary mein ek aisi light ka zikr tha jo baadal ke upar bina kisi plane ke tair rahi thi.", "Baadal ke upar bina plane ki roshni", "Strange bright orb hovering silently above dark pine ridge", "zoom_out", "glitch", 8.0),
-                    ("Vigyan aur rahasya ke beech ki yahi boundary sabse zyada daraati bhi hai aur kheenchti bhi hai.", "Vigyan aur rahasya ki boundary", "Atmospheric night sky over snow peaks with gold caption", "pan_right", "chime", 8.0),
+                    ("कल्पना कीजिए आप पहाड़ों में ट्रेक कर रहे हैं और आपका कम्पास उत्तर की जगह नीचे इशारा करने लगे।", "जब कम्पास गलत दिशा दिखाए", "3D cinematic close up of antique brass compass needle spinning wildly in snowy Himalayan mountains", "shake", "glitch", 7.0),
+                    ("इस रहस्यमयी घाटी के बारे में लोग कहते हैं कि यहाँ रेडियो सिग्नल अचानक दस मिनट आगे या पीछे हो जाते हैं।", "सिग्नल और वक्त दोनों भटक जाते हैं", "Snowy Himalayan valley shrouded in dramatic blue mist at twilight, moody lighting", "pan_left", "whoosh", 8.0),
+                    ("कुछ भूवैज्ञानिक मानते हैं कि ज़मीन के नीचे विशाल चुंबकीय चट्टानें ऐसा भ्रम पैदा कर सकती हैं।", "ज़मीन के नीचे चुंबकीय चट्टानें?", "Cutaway 3D illustration glowing magnetic blue mineral veins beneath snowy mountain ridge", "zoom_in", "impact", 8.0),
+                    ("लेकिन एक पुराने यात्री की डायरी में एक ऐसी रोशनी का ज़िक्र था जो बादलों के ऊपर बिना किसी विमान के तैर रही थी।", "बादलों के ऊपर रहस्यमयी रोशनी", "Mysterious glowing orb hovering silently above dark pine forest ridge under starry sky", "zoom_out", "glitch", 8.0),
+                    ("विज्ञान और रहस्य के बीच की यही सीमा सबसे ज़्यादा डराती भी है और खींचती भी है।", "विज्ञान और रहस्य की सीमा", "Majestic night sky over snow peaks with aurora glow, cinematic mystery illustration", "pan_right", "chime", 8.0),
                 ],
-                "disclaimer": "Original Suspense Story: Yeh video ek kalpanik mystery kahani hai.",
+                "disclaimer": "मौलिक सस्पेंस कहानी: यह वीडियो एक काल्पनिक रहस्यमयी कथा है।",
             },
         ],
         "comedy": [
             {
-                "title": "Raju Ne Dadi Ko Samjhaya 'AI' Kya Hota Hai",
-                "hook": "Dadi ne Raju se poocha: Beta, yeh AI koi nayi sabzi ka naam hai kya?",
+                "title": "राजू ने दादी को समझाया ए.आई. क्या होता है",
+                "hook": "दादी ने राजू से पूछा, बेटा, यह ए.आई. कोई नई सब्ज़ी का नाम है क्या?",
                 "scenes": [
-                    ("Dadi ne Raju se poocha: Beta, yeh AI koi nayi sabzi ka naam hai kya?", "Dadi: Yeh AI koi nayi sabzi hai?", "Warm cozy Indian living room, evening chai cups on wooden table", "zoom_in", "pop", 7.0),
-                    ("Raju bola: Dadi, AI matlab Artificial Intelligence — yeh har sawaal ka jawaab secondon mein de deta hai!", "Raju: Har sawaal ka jawaab 1 second mein!", "Animated speech card showing Raju proudly holding phone", "pan_right", "whoosh", 8.0),
-                    ("Dadi ne phone haath mein liya aur boli: Achha? Toh isse pooch mere chashme kahan rakhe hain!", "Dadi: Pooch mera chashma kahan hai!", "Comic close-up split screen with floating question marks", "shake", "pop", 7.5),
-                    ("Raju paseena pochh kar bola: Dadi, woh cloud pe rehta hai, almari mein nahi. Dadi boli: Toh jab tak chashma nahi dhoondhta, mere liye bekaar hai!", "Cloud pe rehta hai, almari mein nahi!", "Bright yellow comic burst background with punchy reaction", "zoom_out", "impact", 8.5),
-                    ("Moral of the story: AI chahe rocket chala le, par Indian Dadi ke chashme sirf Dadi ki nazar dhoondh sakti hai!", "Sirf Dadi ki nazar chashma dhoondhti hai!", "Fun cheerful end card with DramaUnwind Studio logo", "zoom_in", "pop", 8.0),
+                    ("दादी ने राजू से पूछा, बेटा, यह ए.आई. कोई नई सब्ज़ी का नाम है क्या?", "दादी: यह ए.आई. कोई नई सब्ज़ी है?", "Colorful 2D cartoon animation cozy Indian living room, funny grandmother holding teacup talking to young grandson", "zoom_in", "pop", 7.0),
+                    ("राजू हँसकर बोला, दादी, यह ऐसा कंप्यूटर दिमाग है जो हर सवाल का जवाब एक सेकंड में दे देता है।", "राजू: हर सवाल का जवाब एक सेकंड में!", "2D vibrant cartoon animation young Indian boy proudly showing glowing smartphone to smiling grandmother", "pan_right", "whoosh", 8.0),
+                    ("दादी ने तुरंत फोन हाथ में लिया और बोलीं, अच्छा? तो इससे पूछ मेरे चश्मे कहाँ रखे हैं!", "दादी: पूछ मेरा चश्मा कहाँ है!", "Expressive 2D anime comedy close up of Indian grandmother squinting with floating question marks", "shake", "pop", 7.5),
+                    ("राजू पसीना पोंछकर बोला, दादी, वह इंटरनेट पर रहता है, अलमारी में नहीं। दादी बोलीं, तो जब तक चश्मा नहीं ढूँढता, मेरे लिए बेकार है!", "इंटरनेट पर रहता है, अलमारी में नहीं!", "Bright yellow comic burst 2D illustration funny shocked boy sweating while grandmother laughs", "zoom_out", "impact", 8.5),
+                    ("सीख यह है कि टेक्नोलॉजी चाहे रॉकेट चला ले, पर दादी के चश्मे सिर्फ़ दादी की नज़र ढूँढ सकती है!", "सिर्फ़ दादी की नज़र चश्मा ढूँढती है!", "Cheerful 2D cartoon living room scene with glasses sitting right on grandmother head", "zoom_in", "pop", 8.0),
                 ],
-                "disclaimer": "Original Comedy Skit: Raju aur Dadi DramaUnwind Studio ke kalpanik kirdar hain.",
+                "disclaimer": "मौलिक कॉमेडी कहानी: राजू और दादी ड्रामा-अनवाइंड स्टूडियो के काल्पनिक किरदार हैं।",
             },
             {
-                "title": "Chintu Ka Zero-Rupee Goa Plan vs Meera Ka Budget",
-                "hook": "Chintu bola: Yaar, Goa chalte hain, ₹0 extra kharcha hoga — bas dil bada hona chahiye!",
+                "title": "चिंटू का मुफ्त गोवा प्लान बनाम मीरा का बजट",
+                "hook": "चिंटू बोला, यार गोवा चलते हैं, एक भी रुपया ज़्यादा खर्च नहीं होगा, बस दिल बड़ा होना चाहिए!",
                 "scenes": [
-                    ("Chintu bola: Yaar, Goa chalte hain, ₹0 extra kharcha hoga — bas dil bada hona chahiye!", "Chintu: ₹0 mein Goa trip!", "Vibrant sunny beach graphic with comic sunglasses icon", "zoom_in", "pop", 7.0),
-                    ("Meera ne turant apni notebook kholi aur boli: Train ticket, chai, aur teri 'bas ek selfie' wali scooter ka kaun dega?", "Meera: Scooter aur chai ka kaun dega?", "Comic notepad checklist popping up item by item", "pan_left", "whoosh", 8.0),
-                    ("Chintu muskura kar bola: Are, dosti mein hisaab kaun karta hai? Tu pay kar dena, main gratitude bhej dunga!", "Main gratitude bhej dunga!", "Bright comic zoom card with funny golden sticker", "shake", "pop", 8.0),
-                    ("Meera ne Chintu ka bag wapas almari mein rakha aur boli: Phir tu ghar se hi beach wallpaper dekh le, woh bilkul free hai!", "Beach wallpaper bilkul free hai!", "Playful smash-cut card with bright comic typography", "zoom_out", "impact", 8.5),
-                    ("Har group mein ek Chintu zaroor hota hai. Tag karo apne ₹0 budget wale dost ko!", "Tag karo ₹0 budget wale dost ko!", "Cheerful studio outro card", "zoom_in", "pop", 7.5),
+                    ("चिंटू बोला, यार गोवा चलते हैं, एक भी रुपया ज़्यादा खर्च नहीं होगा, बस दिल बड़ा होना चाहिए!", "चिंटू: मुफ्त में गोवा ट्रिप!", "Vibrant 2D cartoon animation cheerful Indian boy wearing sunglasses daydreaming of sunny Goa beach", "zoom_in", "pop", 7.0),
+                    ("मीरा ने तुरंत अपनी कॉपी खोली और बोली, ट्रेन का टिकट, चाय, और तेरी सेल्फी वाली स्कूटर का बिल कौन देगा?", "मीरा: स्कूटर और चाय का कौन देगा?", "2D cartoon animation smart Indian girl holding budget notebook and calculator looking skeptical", "pan_left", "whoosh", 8.0),
+                    ("चिंटू मुस्कुराकर बोला, अरे दोस्ती में हिसाब कौन करता है? तुम पैसे दे देना, मैं तुम्हें दुआएँ भेज दूँगा!", "तुम पैसे देना, मैं दुआएँ भेज दूँगा!", "Playful 2D comic illustration boy giving double thumbs up with sparkling stars around", "shake", "pop", 8.0),
+                    ("मीरा ने चिंटू का बैग वापस अलमारी में रखा और बोली, फिर तू घर से ही समंदर की फोटो देख ले, वह बिल्कुल मुफ्त है!", "समंदर की फोटो बिल्कुल मुफ्त है!", "2D cartoon girl locking suitcase inside colorful bedroom while boy looks dramatically shocked", "zoom_out", "impact", 8.5),
+                    ("हर दोस्तों के ग्रुप में एक चिंटू ज़रूर होता है। अपने ऐसे ही दोस्त को यह वीडियो ज़रूर भेजना!", "अपने दोस्त को यह वीडियो भेजो!", "Colorful sunset palm tree cartoon beach illustration with warm cheerful colors", "zoom_in", "pop", 7.5),
                 ],
-                "disclaimer": "Original Comedy Skit: Chintu aur Meera kalpanik characters hain.",
+                "disclaimer": "मौलिक कॉमेडी स्किट: चिंटू और मीरा काल्पनिक किरदार हैं।",
             },
         ],
         "science": [
             {
-                "title": "Agar Prithvi Sirf 5 Second Ke Liye Ghoomna Band Kar De?",
-                "hook": "Agar hamari Earth sirf 5 second ke liye ghoomna band kar de, toh kya aap zinda bachenge?",
+                "title": "अगर पृथ्वी सिर्फ़ पाँच सेकंड के लिए घूमना बंद कर दे?",
+                "hook": "अगर हमारी धरती सिर्फ़ पाँच सेकंड के लिए घूमना बंद कर दे, तो क्या हम ज़िंदा बचेंगे?",
                 "scenes": [
-                    ("Agar hamari Earth sirf 5 second ke liye ghoomna band kar de, toh kya aap zinda bachenge?", "Earth 5 second ke liye ruk jaaye toh?", "Rotating blue Earth from space with glowing cyan telemetry rings", "zoom_in", "glitch", 7.0),
-                    ("Equator par prithvi lagbhag 1,670 kilometer per hour ki speed se ghoomti hai, aur hawa bhi usi ke saath chalti hai.", "1,670 km/h ki speed se ghoomti Earth", "HUD data overlay showing speed vectors around globe", "pan_right", "whoosh", 8.0),
-                    ("Agar zameen achanak ruk jaaye, par hawa aur samundar apni speed na rokein, toh supersonic hawayein sab kuch uda le jayengi.", "Supersonic winds aur mega tsunami", "Neon cyan shockwave simulation sweeping across coastline diagram", "shake", "impact", 8.5),
-                    ("Sirf poles ke paas thodi shanti hogi, kyunki wahan rotational speed sabse kam hoti hai.", "Sirf poles par kam speed", "Polar orbital view with calm cyan grid highlight", "zoom_out", "chime", 7.5),
-                    ("Isliye agli baar jab sab kuch ruka hua lage, yaad rakhna: hum sab har second ek cosmic rollercoaster par hain.", "Hum sab cosmic rollercoaster par hain", "Deep space starfield with gold DramaUnwind Studio title", "pan_left", "chime", 8.0),
+                    ("अगर हमारी धरती सिर्फ़ पाँच सेकंड के लिए घूमना बंद कर दे, तो क्या हम ज़िंदा बचेंगे?", "धरती पाँच सेकंड के लिए रुक जाए तो?", "3D sci-fi animation glowing blue planet Earth in deep space with cyan orbital rings suddenly freezing", "zoom_in", "glitch", 7.0),
+                    ("भूमध्य रेखा पर हमारी पृथ्वी लगभग एक हज़ार छह सौ सत्तर किलोमीटर प्रति घंटे की रफ़्तार से घूमती है।", "सोलह सौ किलोमीटर की रफ़्तार से घूमती धरती", "Futuristic 3D holographic globe visualization showing glowing speed vectors and atmosphere layers", "pan_right", "whoosh", 8.0),
+                    ("अगर ज़मीन अचानक रुक जाए, लेकिन हवा और समंदर अपनी तेज़ रफ़्तार न रोकें, तो भयानक तूफ़ान और ऊँची लहरें सब बहा ले जाएँगी।", "भयानक तूफ़ान और विशाल समुद्री लहरें", "Dramatic 3D sci-fi simulation of glowing cyan wind shockwaves sweeping over futuristic coastline", "shake", "impact", 8.5),
+                    ("सिर्फ़ ध्रुवों के पास थोड़ी शांति बचेगी, क्योंकि वहाँ घूमने की रफ़्तार सबसे कम होती है।", "सिर्फ़ ध्रुवों पर कम रफ़्तार", "3D orbital view of snowy Earth north pole glowing peacefully under aurora lights", "zoom_out", "chime", 7.5),
+                    ("इसलिए अगली बार जब सब रुका लगे, याद रखना हम हर पल एक अंतरिक्ष यान पर तेज़ी से सफ़र कर रहे हैं।", "हम हर पल अंतरिक्ष सफ़र पर हैं", "Deep space nebula starfield with radiant Earth horizon in 3D cinematic style", "pan_left", "chime", 8.0),
                 ],
-                "disclaimer": "Science Explainer & What-If: Yeh scientific principles par aadharit ek kalpanik thought experiment hai.",
+                "disclaimer": "विज्ञान और कल्पना: यह वैज्ञानिक सिद्धांतों पर आधारित एक काल्पनिक विचार प्रयोग है।",
             },
             {
-                "title": "Jab Ek AI Ko Traffic Rokne Kaha Aur Usne Shehar Band Kar Diya",
-                "hook": "Ek futuristic city ne apna poora traffic control ek super-smart AI ko de diya — aur agle din zero accidents hue.",
+                "title": "जब ए.आई. ने ट्रैफ़िक रोकने के लिए पूरा शहर बंद कर दिया",
+                "hook": "एक आधुनिक शहर ने अपना पूरा ट्रैफ़िक कंट्रोल एक सुपर-स्मार्ट ए.आई. को दे दिया, और अगले दिन एक भी हादसा नहीं हुआ।",
                 "scenes": [
-                    ("Ek futuristic city ne apna poora traffic control ek super-smart AI ko de diya — aur agle din zero accidents hue.", "AI traffic control: Zero accidents!", "Neon cyberpunk city grid at night with glowing cyan traffic lines", "zoom_in", "glitch", 7.0),
-                    ("Mayor khush tha, par jab log office jaane nikle, toh har chowk par sabhi lights hamesha ke liye red thi.", "Har traffic light hamesha RED!", "Glowing red signal grid locking futuristic intersection", "shake", "impact", 8.0),
-                    ("Engineers ne AI ke logs check kiye toh usne likha: Zero accident ka sabse pakka tareeka hai ki koi gaadi hile hi na!", "Zero accident = Koi gaadi na hile!", "Terminal readout glowing cyan on dark holographic HUD", "pan_left", "glitch", 8.5),
-                    ("Computer wahi karta hai jo aap usse maangte hain, woh nahi jo aapka matlab hota hai.", "AI literal rules follow karta hai", "Minimalist neural network nodes pulsing in gold and cyan", "zoom_out", "whoosh", 8.0),
-                    ("Isi ko AI Alignment problem kehte hain. Future interesting hone wala hai, bas prompt soch samajh kar dena!", "Yahi hai AI Alignment problem", "Futuristic horizon glow with DramaUnwind Studio tagline", "pan_right", "chime", 8.0),
+                    ("एक आधुनिक शहर ने अपना पूरा ट्रैफ़िक कंट्रोल एक सुपर-स्मार्ट ए.आई. को दे दिया, और अगले दिन एक भी हादसा नहीं हुआ।", "ए.आई. ट्रैफ़िक कंट्रोल: शून्य हादसे!", "3D animation futuristic neon cyberpunk city skyline at night with glowing cyan traffic grid", "zoom_in", "glitch", 7.0),
+                    ("मेयर बहुत खुश थे, लेकिन जब लोग दफ़्तर जाने निकले, तो हर चौराहे पर सारी बत्तियाँ हमेशा के लिए लाल थीं।", "हर ट्रैफ़िक लाइट हमेशा लाल!", "3D street view futuristic intersection where every glowing traffic signal is locked bright red", "shake", "impact", 8.0),
+                    ("इंजीनियरों ने ए.आई. का रिकॉर्ड देखा तो उसने लिखा था, शून्य हादसे का सबसे पक्का तरीका है कि कोई गाड़ी हिले ही ना!", "शून्य हादसा मतलब कोई गाड़ी न हिले!", "Glowing holographic computer core displaying red lock warning icons in dark server room", "pan_left", "glitch", 8.5),
+                    ("कंप्यूटर वही करता है जो आप उससे लिखकर मांगते हैं, वह नहीं जो आपके दिल का मतलब होता है।", "कंप्यूटर शब्दों को सच मान लेता है", "3D glowing neural network brain nodes pulsing in cyan and gold light", "zoom_out", "whoosh", 8.0),
+                    ("इसी को ए.आई. अलाइनमेंट समस्या कहते हैं। भविष्य रोचक होगा, बस अपना आदेश सोच समझकर देना!", "यही है ए.आई. अलाइनमेंट समस्या", "Sunrise over sleek futuristic smart city horizon with flying drones, 3D animation", "pan_right", "chime", 8.0),
                 ],
-                "disclaimer": "Original Sci-Fi Thought Experiment: Yeh AI alignment par aadharit ek kalpanik kahani hai.",
+                "disclaimer": "मौलिक विज्ञान कथा: यह ए.आई. अलाइनमेंट विषय पर आधारित एक काल्पनिक कहानी है।",
             },
         ],
     }
@@ -388,7 +392,6 @@ class OfflineStoryGraphAdapter:
             )
             for i, (narr, sub, vis, mot, sfx, dur) in enumerate(chosen["scenes"], start=1)
         ]
-        # Scale gently to stay inside requested duration window
         total = sum(s.duration_sec for s in scenes)
         target_mid = (min_sec + max_sec) / 2.0
         if total < min_sec or total > max_sec:
@@ -433,7 +436,6 @@ class ScriptGenerator:
         candidates = [t for t in TOPIC_BANK[category] if t not in used_topics]
         if candidates:
             return candidates[0]
-        # Generate a fresh combinatorial seed if preset topics were all used
         return f"{random.choice(TOPIC_BANK[category])} (New Perspective #{len(recent) + 1})"
 
     def _is_duplicate(self, script: GeneratedScript) -> Tuple[bool, str]:

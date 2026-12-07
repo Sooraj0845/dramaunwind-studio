@@ -13,7 +13,8 @@ numpy>=1.26.0
 opencv-python-headless>=4.10.0
 Pillow>=10.4.0
 
-# Free TTS Options (Install Piper binary + ONNX Hindi voice, or optional edge-tts)
+# Free TTS Options (gTTS Indian Hindi, Piper offline ONNX, optional edge-tts)
+gTTS>=2.5.3
 piper-tts>=1.2.0
 edge-tts>=6.1.12
 

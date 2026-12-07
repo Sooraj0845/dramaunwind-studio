@@ -1,4 +1,4 @@
-"""Free and open-source Hindi/Hinglish Voiceover (TTS) adapters."""
+"""Free Hindi Voiceover (TTS) adapters: gTTS (Indian Hindi), Piper ONNX, Edge-TTS, Windows SAPI."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import sys
 import wave
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Optional
+from typing import List
 
 from app.config import Settings
 from app.db import Database
@@ -32,12 +32,16 @@ def _wav_duration(path: Path) -> float:
         return round(frames / float(rate), 3) if rate else 0.0
 
 
-def _convert_to_wav_with_ffmpeg(src_path: Path, dst_wav: Path, ffmpeg_exe: str) -> None:
+def _convert_to_wav_with_ffmpeg(src_path: Path, dst_wav: Path, ffmpeg_exe: str, speed: float = 1.0) -> None:
+    tempo = max(0.8, min(1.3, speed))
+    af = f"atempo={tempo:.2f},loudnorm=I=-16:TP=-1.5:LRA=11" if abs(tempo - 1.0) > 0.02 else "loudnorm=I=-16:TP=-1.5:LRA=11"
     cmd = [
         ffmpeg_exe,
         "-y",
         "-i",
         str(src_path),
+        "-af",
+        af,
         "-ac",
         "1",
         "-ar",
@@ -51,13 +55,52 @@ def _convert_to_wav_with_ffmpeg(src_path: Path, dst_wav: Path, ffmpeg_exe: str) 
         raise RuntimeError(f"FFmpeg audio conversion failed: {proc.stderr[-300:]}")
 
 
+def _prepare_hindi_tts_text(text: str, for_piper: bool = False) -> str:
+    cleaned = " ".join(text.split())
+    if for_piper:
+        # Piper Hindi ONNX models pause cleanly on ASCII periods rather than danda
+        cleaned = cleaned.replace("।", ".").replace("॥", ".")
+    return cleaned
+
+
+class GTTSAdapter:
+    """Free Google Translate Indian Hindi TTS (no API key required)."""
+
+    name = "gtts"
+
+    def __init__(self, settings: Settings, ffmpeg_exe: str) -> None:
+        self.settings = settings
+        self.ffmpeg_exe = ffmpeg_exe
+
+    def synthesize(self, text: str, out_wav: Path) -> VoiceoverResult:
+        if importlib.util.find_spec("gtts") is None:
+            raise RuntimeError("gTTS package is not installed.")
+        from gtts import gTTS  # type: ignore
+
+        clean_text = _prepare_hindi_tts_text(text, for_piper=False)
+        tmp_mp3 = out_wav.with_suffix(".gtts.mp3")
+        out_wav.parent.mkdir(parents=True, exist_ok=True)
+        tts = gTTS(text=clean_text, lang="hi", tld="co.in", slow=False)
+        tts.save(str(tmp_mp3))
+        _convert_to_wav_with_ffmpeg(tmp_mp3, out_wav, self.ffmpeg_exe, speed=self.settings.tts_speaking_rate)
+        if tmp_mp3.exists():
+            tmp_mp3.unlink()
+        return VoiceoverResult(
+            audio_path=out_wav,
+            duration_sec=_wav_duration(out_wav),
+            provider_used=self.name,
+            sample_rate=24000,
+        )
+
+
 class PiperTTSAdapter:
-    """Offline Piper TTS adapter (free ONNX Hindi voice models)."""
+    """Offline Piper TTS adapter (free ONNX Hindi voice models for Devanagari Hindi)."""
 
     name = "piper"
 
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings, ffmpeg_exe: str) -> None:
         self.settings = settings
+        self.ffmpeg_exe = ffmpeg_exe
 
     def synthesize(self, text: str, out_wav: Path) -> VoiceoverResult:
         model_path = Path(self.settings.piper_model_path)
@@ -75,28 +118,33 @@ class PiperTTSAdapter:
         else:
             raise FileNotFoundError("Piper executable not found on PATH and piper Python module not installed.")
 
+        raw_wav = out_wav.with_suffix(".piper_raw.wav")
+        clean_text = _prepare_hindi_tts_text(text, for_piper=True)
         cmd = base_cmd + [
             "--model",
             str(model_path),
             "--length_scale",
             f"{length_scale:.2f}",
             "--output_file",
-            str(out_wav),
+            str(raw_wav),
         ]
-        proc = subprocess.run(cmd, input=text, capture_output=True, text=True, encoding="utf-8", timeout=120)
-        if proc.returncode != 0 or not out_wav.exists():
+        proc = subprocess.run(cmd, input=clean_text, capture_output=True, text=True, encoding="utf-8", timeout=120)
+        if proc.returncode != 0 or not raw_wav.exists():
             raise RuntimeError(f"Piper TTS failed: {proc.stderr[-300:]}")
+        _convert_to_wav_with_ffmpeg(raw_wav, out_wav, self.ffmpeg_exe, speed=1.0)
+        if raw_wav.exists():
+            raw_wav.unlink()
         return VoiceoverResult(
             audio_path=out_wav,
             duration_sec=_wav_duration(out_wav),
             provider_used=self.name,
-            sample_rate=22050,
-            warning="Piper Hindi voice is clear and offline, with modest emotional range.",
+            sample_rate=24000,
+            warning="Piper offline Hindi voice used.",
         )
 
 
 class EdgeTTSAdapter:
-    """Free Microsoft Edge neural Hindi TTS (no API key, subject to public endpoint availability)."""
+    """Free Microsoft Edge neural Hindi TTS (subject to cloud IP availability)."""
 
     name = "edge_tts"
 
@@ -119,7 +167,7 @@ class EdgeTTSAdapter:
             await communicate.save(str(tmp_mp3))
 
         asyncio.run(_run())
-        _convert_to_wav_with_ffmpeg(tmp_mp3, out_wav, self.ffmpeg_exe)
+        _convert_to_wav_with_ffmpeg(tmp_mp3, out_wav, self.ffmpeg_exe, speed=1.0)
         if tmp_mp3.exists():
             tmp_mp3.unlink()
         return VoiceoverResult(
@@ -131,7 +179,7 @@ class EdgeTTSAdapter:
 
 
 class WindowsSAPITTSAdapter:
-    """Offline Windows System.Speech fallback (uses locally installed Windows voices)."""
+    """Offline Windows System.Speech fallback."""
 
     name = "windows_sapi"
 
@@ -168,12 +216,12 @@ class WindowsSAPITTSAdapter:
             duration_sec=_wav_duration(out_wav),
             provider_used=self.name,
             sample_rate=22050,
-            warning="Windows SAPI fallback used; install Hindi speech pack or Piper for authentic Hindi pronunciation.",
+            warning="Windows SAPI fallback used.",
         )
 
 
 class VoiceoverGenerator:
-    """Dispatches voiceover generation across configured free TTS providers."""
+    """Dispatches voiceover generation across configured free Hindi TTS providers."""
 
     def __init__(self, settings: Settings, db: Database, ffmpeg_exe: str) -> None:
         self.settings = settings
@@ -186,17 +234,24 @@ class VoiceoverGenerator:
 
         for provider in self.settings.tts_provider_order:
             try:
+                if provider == "gtts":
+                    res = GTTSAdapter(self.settings, self.ffmpeg_exe).synthesize(text, out_wav)
+                    self.db.log_event("INFO", "tts_generator", "Voiceover generated via gTTS (Hindi India)")
+                    return res
                 if provider == "piper":
-                    return PiperTTSAdapter(self.settings).synthesize(text, out_wav)
+                    res = PiperTTSAdapter(self.settings, self.ffmpeg_exe).synthesize(text, out_wav)
+                    self.db.log_event("INFO", "tts_generator", "Voiceover generated via Piper Hindi ONNX")
+                    return res
                 if provider == "edge_tts":
-                    return EdgeTTSAdapter(self.settings, self.ffmpeg_exe).synthesize(text, out_wav, voice=edge_voice)
+                    res = EdgeTTSAdapter(self.settings, self.ffmpeg_exe).synthesize(text, out_wav, voice=edge_voice)
+                    self.db.log_event("INFO", "tts_generator", f"Voiceover generated via Edge-TTS ({edge_voice})")
+                    return res
                 if provider == "windows_sapi":
                     return WindowsSAPITTSAdapter(self.settings).synthesize(text, out_wav)
             except Exception as exc:
                 errors.append(f"{provider}: {exc}")
                 self.db.log_event("WARN", "tts_generator", f"TTS provider {provider} unavailable", {"error": str(exc)})
 
-        # Final local OS fallback attempt if not already tried
         if "windows_sapi" not in self.settings.tts_provider_order:
             try:
                 return WindowsSAPITTSAdapter(self.settings).synthesize(text, out_wav)

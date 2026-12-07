@@ -18,10 +18,10 @@ class SubtitleCue:
 
 
 ASS_STYLE_MAP: Dict[str, str] = {
-    "mythology": "Style: Default,Arial,62,&H0037AFD4,&H00FFFFFF,&H00080A14,&H80000000,1,0,0,0,100,100,1,0,1,4,2,2,70,70,220,1",
-    "mystery": "Style: Default,Arial,58,&H00FFFFFF,&H00FFFFFF,&H002020B0,&H99000000,1,0,0,0,100,100,1,0,3,4,0,2,70,70,220,1",
-    "comedy": "Style: Default,Arial,64,&H0000E5FF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,105,105,0,0,1,5,3,2,65,65,240,1",
-    "science": "Style: Default,Arial,58,&H00FFF066,&H00FFFFFF,&H00281408,&H80000000,1,0,0,0,100,100,1,0,1,3,2,2,70,70,220,1",
+    "mythology": "Style: Default,Noto Sans Devanagari,56,&H006EF5FF,&H00FFFFFF,&H00000000,&HB0080A14,1,0,0,0,100,100,0,0,3,14,0,2,70,70,250,1",
+    "mystery": "Style: Default,Noto Sans Devanagari,54,&H00FFFFFF,&H00FFFFFF,&H00121280,&HB0120808,1,0,0,0,100,100,0,0,3,14,0,2,70,70,250,1",
+    "comedy": "Style: Default,Noto Sans Devanagari,58,&H0000E5FF,&H00FFFFFF,&H00000000,&HB0000000,1,0,0,0,102,102,0,0,3,14,0,2,65,65,260,1",
+    "science": "Style: Default,Noto Sans Devanagari,54,&H00FFF066,&H00FFFFFF,&H00101828,&HB008101C,1,0,0,0,100,100,0,0,3,14,0,2,70,70,250,1",
 }
 
 

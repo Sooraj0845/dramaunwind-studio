@@ -16,7 +16,8 @@ from app.audio.sfx_and_music import LicenseRegistry, synthesize_music_bed, synth
 from app.config import Settings
 from app.db import Database
 from app.providers.script_providers import CATEGORIES, ScriptGenerator
-from app.providers.visual_providers import ProceduralCinemaEngine
+from app.providers.tts_providers import _prepare_hindi_tts_text
+from app.providers.visual_providers import Animated2DSceneEngine, ProceduralCinemaEngine
 from app.qc.validator import run_quality_checks
 from app.scheduler.runner import (
     compute_next_publish_slots,
@@ -65,6 +66,9 @@ class DramaUnwindCoreTests(unittest.TestCase):
                 story_id, script = gen.generate_unique_script(cat)
                 self.assertGreater(story_id, 0)
                 self.assertGreaterEqual(len(script.scenes), 3)
+                # Verify proper Devanagari Hindi characters exist for clear Hindi TTS
+                self.assertRegex(script.full_voiceover_text(), r"[\u0900-\u097F]")
+                self.assertIn(".", _prepare_hindi_tts_text("यह टेस्ट है।", for_piper=True))
                 if cat in ("mythology", "mystery"):
                     self.assertTrue(len(script.fiction_disclaimer) >= 15)
 

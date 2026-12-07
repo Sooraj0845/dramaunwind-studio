@@ -43,26 +43,26 @@ STYLE_PROFILES: Dict[str, EditStyleProfile] = {
     "mythology": EditStyleProfile(
         transition="dissolve",
         transition_duration=0.45,
-        color_filter="eq=contrast=1.08:saturation=1.18:brightness=0.01",
-        music_volume=0.16,
+        color_filter="eq=contrast=1.06:saturation=1.15:brightness=0.02",
+        music_volume=0.08,
     ),
     "mystery": EditStyleProfile(
         transition="fadeblack",
         transition_duration=0.40,
-        color_filter="eq=contrast=1.18:saturation=0.72:brightness=-0.04",
-        music_volume=0.20,
+        color_filter="eq=contrast=1.14:saturation=0.82:brightness=-0.02",
+        music_volume=0.09,
     ),
     "comedy": EditStyleProfile(
         transition="wipeleft",
         transition_duration=0.25,
-        color_filter="eq=contrast=1.12:saturation=1.28:brightness=0.03",
-        music_volume=0.15,
+        color_filter="eq=contrast=1.08:saturation=1.22:brightness=0.04",
+        music_volume=0.08,
     ),
     "science": EditStyleProfile(
         transition="hlslice",
         transition_duration=0.30,
-        color_filter="eq=contrast=1.15:saturation=1.12:brightness=0.0",
-        music_volume=0.17,
+        color_filter="eq=contrast=1.10:saturation=1.12:brightness=0.02",
+        music_volume=0.08,
     ),
 }
 
@@ -197,18 +197,22 @@ def render_short_video(
     escaped_ass = _escape_ffmpeg_filter_path(subtitle_ass)
     filter_parts.append(f"{v_chain}{profile.color_filter},ass='{escaped_ass}'[vout]")
 
-    # Audio chain: voice normalization + ducked music + timed SFX cues
-    filter_parts.append(f"[{voice_idx}:a]aresample=44100,volume=1.15[voice]")
+    # Audio chain: crisp vocal clarity + subtle ducked music bed (normalize=0 keeps voice unattenuated)
+    filter_parts.append(
+        f"[{voice_idx}:a]aresample=44100,highpass=f=85,acompressor=threshold=-18dB:ratio=3:attack=5:release=60,volume=1.35[voice]"
+    )
     filter_parts.append(f"[{music_idx}:a]aresample=44100,volume={profile.music_volume}[music]")
     mix_inputs = "[voice][music]"
     mix_count = 2
     for idx, (sfx_idx, start_sec) in enumerate(sfx_inputs):
         delay_ms = max(0, int(round(start_sec * 1000)))
-        filter_parts.append(f"[{sfx_idx}:a]aresample=44100,adelay={delay_ms}|{delay_ms},volume=0.45[sfx{idx}]")
+        filter_parts.append(f"[{sfx_idx}:a]aresample=44100,adelay={delay_ms}|{delay_ms},volume=0.25[sfx{idx}]")
         mix_inputs += f"[sfx{idx}]"
         mix_count += 1
 
-    filter_parts.append(f"{mix_inputs}amix=inputs={mix_count}:duration=first:dropout_transition=2,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
+    filter_parts.append(
+        f"{mix_inputs}amix=inputs={mix_count}:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
+    )
 
     cmd.extend(
         [

@@ -40,8 +40,8 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
-      - name: Install FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install FFmpeg & Hindi Devanagari fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core fonts-lohit-deva
 
       - name: Install Python dependencies
         run: pip install -r requirements.txt
@@ -71,8 +71,9 @@ jobs:
         env:
           STRICT_ZERO_BUDGET: "true"
           SCRIPT_PROVIDER_ORDER: "gemini_free,offline_template"
-          TTS_PROVIDER_ORDER: "edge_tts,piper"
-          VISUAL_PROVIDER_ORDER: "procedural_cinema,hf_free"
+          TTS_PROVIDER_ORDER: "gtts,piper,edge_tts"
+          VISUAL_PROVIDER_ORDER: "ai_horde,hf_free,animated_2d"
+          AI_HORDE_API_KEY: "0000000000"
           PIPER_MODEL_PATH: "data/models/piper/hi_IN-rohan-medium.onnx"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
