@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-07T16:27:56.177275+00:00",
+  "generated_at_utc": "2026-12-07T16:46:07.490971+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -211,6 +211,27 @@
   ],
   "jobs": [
     {
+      "id": 9,
+      "job_uid": "sn-ep002-417736",
+      "category": "comedy",
+      "scheduled_publish_at": "2026-12-09T07:30:00Z",
+      "status": "completed",
+      "current_stage": "scheduled_public",
+      "story_id": 9,
+      "voice_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep002-417736/voiceover.wav",
+      "subtitle_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep002-417736/subtitles/subtitles.srt",
+      "visual_manifest_json": null,
+      "video_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep002-417736/sn-ep002-417736_final.mp4",
+      "qc_report_json": "{\"passed\": true, \"checks\": {\"file_exists\": true, \"has_video_stream\": true, \"has_audio_stream\": true, \"resolution_1080x1920\": true, \"aspect_ratio_9_16\": true, \"duration_valid\": true, \"audio_not_silent\": true, \"visual_continuity\": true, \"subtitles_valid\": true, \"fiction_disclaimer_present\": true, \"audio_license_approved\": true}, \"failures\": [], \"metrics\": {\"duration_sec\": 45.5, \"width\": 1080, \"height\": 1920, \"mean_volume_db\": -15.5, \"subtitle_cues\": 8, \"decoded_frame_count\": 1365}}",
+      "youtube_video_id": "ENGrE1xGTWk",
+      "youtube_url": "https://www.youtube.com/shorts/ENGrE1xGTWk",
+      "upload_hash": "3003e76371948547284a86b6a1c52e091525303494506c632614679d1543c667",
+      "retry_count": 0,
+      "error_message": null,
+      "created_at": "2026-12-07T16:44:47.906900+00:00",
+      "updated_at": "2026-12-07T16:46:06.968298+00:00"
+    },
+    {
       "id": 8,
       "job_uid": "sn-ep001-e8248c",
       "category": "comedy",
@@ -383,37 +404,109 @@
     {
       "provider": "youtube_upload",
       "usage_date": "2026-12-07",
-      "request_count": 2,
+      "request_count": 3,
       "daily_limit": 5
     }
   ],
   "analytics": [
     {
-      "id": 6,
+      "id": 10,
       "youtube_video_id": "GIen9kUqSVY",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-07T16:27:55.981660+00:00"
+      "captured_at": "2026-12-07T16:46:07.232974+00:00"
     },
     {
-      "id": 5,
+      "id": 9,
       "youtube_video_id": "TqXU6QtXnx8",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-07T16:27:55.980972+00:00"
+      "captured_at": "2026-12-07T16:46:07.231914+00:00"
     },
     {
-      "id": 4,
+      "id": 8,
       "youtube_video_id": "nEpeV9hCyME",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "captured_at": "2026-12-07T16:46:07.230708+00:00"
+    },
+    {
+      "id": 7,
+      "youtube_video_id": "ENGrE1xGTWk",
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-07T16:27:55.980007+00:00"
+      "captured_at": "2026-12-07T16:46:07.229146+00:00"
     }
   ],
   "logs": [
+    {
+      "id": 37,
+      "level": "INFO",
+      "component": "notifier",
+      "message": "Sharma Niwas Scheduled: Ep 2 – WiFi Ka Password -> https://www.youtube.com/shorts/ENGrE1xGTWk",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:46:06.972158+00:00"
+    },
+    {
+      "id": 36,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:44:51.671295+00:00"
+    },
+    {
+      "id": 35,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:44:51.149041+00:00"
+    },
+    {
+      "id": 34,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:44:50.695306+00:00"
+    },
+    {
+      "id": 33,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:44:50.128121+00:00"
+    },
+    {
+      "id": 32,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:44:49.620658+00:00"
+    },
+    {
+      "id": 31,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:44:49.166210+00:00"
+    },
+    {
+      "id": 30,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:44:48.547490+00:00"
+    },
     {
       "id": 29,
       "level": "INFO",
