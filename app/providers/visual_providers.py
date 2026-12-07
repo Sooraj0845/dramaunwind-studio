@@ -195,51 +195,53 @@ class AIHordeVisualAdapter:
         self.settings = settings
         self.db = db
 
-    def generate_scene_images(self, script: GeneratedScript, work_dir: Path) -> Dict[int, Path]:
+    def generate_prompts_batch(
+        self, prompts: Dict[int, str], work_dir: Path, timeout_sec: float = 135.0
+    ) -> Dict[int, Path]:
+        """Submit paced portrait image requests (avoids 429) and poll concurrently."""
         api_key = (self.settings.ai_horde_api_key or "0000000000").strip()
         hdrs = {
             "apikey": api_key,
-            "Client-Agent": "DramaUnwindStudio:2.0:automation",
+            "Client-Agent": "DramaUnwindStudio:2.5:automation",
             "Content-Type": "application/json",
-            "User-Agent": "DramaUnwindStudio/2.0",
+            "User-Agent": "DramaUnwindStudio/2.5",
         }
-        style_prefix = {
-            "mythology": "epic 3d animation style, indian mythology cinematic lighting, rich gold warm glow, vertical portrait, ",
-            "mystery": "atmospheric 3d animation mystery style, moody volumetric fog, dramatic cinematic lighting, vertical portrait, ",
-            "comedy": "vibrant 2d cartoon anime animation style, expressive warm lighting, colorful indian setting, vertical portrait, ",
-            "science": "futuristic 3d sci-fi animation style, vibrant cosmic lighting, ultra detailed, vertical portrait, ",
-        }.get(script.category, "cinematic 3d animation style, ")
-
         submitted: Dict[int, str] = {}
-        for scene in script.scenes:
-            prompt = f"{style_prefix}{scene.visual_prompt} ### blurry, ugly, deformed, watermark, text, words, signature, lowres"
+        for idx, (sc_idx, raw_prompt) in enumerate(prompts.items()):
+            if idx > 0:
+                time.sleep(1.2)
             payload = json.dumps(
                 {
-                    "prompt": prompt[:950],
-                    "params": {"width": 448, "height": 704, "steps": 20, "n": 1},
+                    "prompt": f"{raw_prompt[:880]} ### blurry, ugly, deformed, watermark, text, words, signature, lowres, extra limbs",
+                    "params": {"width": 448, "height": 704, "steps": 22, "n": 1},
                     "nsfw": False,
                     "r2": True,
                 }
             ).encode("utf-8")
-            req = urllib.request.Request(f"{self.base_url}/generate/async", data=payload, headers=hdrs, method="POST")
-            try:
-                res = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8"))
-                if res.get("id"):
-                    submitted[scene.index] = res["id"]
-            except Exception as exc:
-                self.db.log_event("WARN", "ai_horde", f"Submit skipped for scene {scene.index}", {"error": str(exc)})
+            for attempt in range(2):
+                req = urllib.request.Request(f"{self.base_url}/generate/async", data=payload, headers=hdrs, method="POST")
+                try:
+                    res = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8"))
+                    if res.get("id"):
+                        submitted[sc_idx] = res["id"]
+                    break
+                except Exception as exc:
+                    if "429" in str(exc) and attempt == 0:
+                        time.sleep(3.5)
+                        continue
+                    self.db.log_event("WARN", "ai_horde", f"Submit skipped for scene {sc_idx}", {"error": str(exc)})
+                    break
 
         results: Dict[int, Path] = {}
         pending = dict(submitted)
-        deadline = time.time() + 110.0
-
+        deadline = time.time() + timeout_sec
         while pending and time.time() < deadline:
             time.sleep(5)
             for sc_idx, gid in list(pending.items()):
                 try:
                     chk = json.loads(
                         urllib.request.urlopen(
-                            urllib.request.Request(f"{self.base_url}/generate/check/{gid}", headers={"User-Agent": "DramaUnwindStudio/2.0"}),
+                            urllib.request.Request(f"{self.base_url}/generate/check/{gid}", headers={"User-Agent": "DramaUnwindStudio/2.5"}),
                             timeout=15,
                         ).read().decode("utf-8")
                     )
@@ -249,14 +251,14 @@ class AIHordeVisualAdapter:
                     if chk.get("done"):
                         st = json.loads(
                             urllib.request.urlopen(
-                                urllib.request.Request(f"{self.base_url}/generate/status/{gid}", headers={"User-Agent": "DramaUnwindStudio/2.0"}),
+                                urllib.request.Request(f"{self.base_url}/generate/status/{gid}", headers={"User-Agent": "DramaUnwindStudio/2.5"}),
                                 timeout=20,
                             ).read().decode("utf-8")
                         )
                         gens = st.get("generations") or []
                         if gens and gens[0].get("img"):
                             img_bytes = urllib.request.urlopen(
-                                urllib.request.Request(gens[0]["img"], headers={"User-Agent": "DramaUnwindStudio/2.0"}),
+                                urllib.request.Request(gens[0]["img"], headers={"User-Agent": "DramaUnwindStudio/2.5"}),
                                 timeout=30,
                             ).read()
                             out_webp = work_dir / f"scene_{sc_idx}_horde.webp"
@@ -267,6 +269,17 @@ class AIHordeVisualAdapter:
                 except Exception:
                     continue
         return results
+
+    def generate_scene_images(self, script: GeneratedScript, work_dir: Path) -> Dict[int, Path]:
+        style_prefix = {
+            "mythology": "epic 3d pixar disney animation style, indian mythology cinematic lighting, rich gold warm glow, vertical portrait, ",
+            "mystery": "atmospheric 3d pixar animation mystery style, moody volumetric fog, dramatic cinematic lighting, vertical portrait, ",
+            "comedy": "3d pixar disney animated comedy movie still, expressive cartoon faces, vibrant warm lighting, colorful indian setting, vertical portrait, ",
+            "science": "futuristic 3d pixar sci-fi animation style, vibrant cosmic lighting, ultra detailed, vertical portrait, ",
+        }.get(script.category, "3d pixar animation style, ")
+
+        prompts = {scene.index: f"{style_prefix}{scene.visual_prompt}" for scene in script.scenes}
+        return self.generate_prompts_batch(prompts, work_dir)
 
 
 class HuggingFaceFreeImageAdapter:

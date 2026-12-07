@@ -315,10 +315,19 @@ class PipelineOrchestrator:
             sub_paths = write_episode_subtitles(episode, timings, total_dur, work_dir / "subtitles")
             self.db.update_job(job_id, subtitle_path=str(sub_paths["srt"]))
 
-            # Stage 4: Flat-vector 2D sitcom animation
+            # Stage 4: 3D Pixar-style AI + 2.5D meme animation
             self.db.update_job(job_id, current_stage="visualizing")
-            raw_visual_mp4 = render_episode_visuals(episode, timings, total_dur, work_dir / "visual_2d.mp4")
-            thumb_path = render_episode_thumbnail(episode, work_dir / "thumbnail.png")
+            raw_visual_mp4 = render_episode_visuals(
+                episode,
+                timings,
+                total_dur,
+                work_dir / "visual_3d.mp4",
+                settings=self.settings,
+                db=self.db,
+                voiceover_wav=vo_res.audio_path,
+            )
+            hero_img = next(work_dir.glob("scene_*_horde.webp"), None) or next(work_dir.glob("scene_*_hf.png"), None)
+            thumb_path = render_episode_thumbnail(episode, work_dir / "thumbnail.png", hero_image=hero_img)
 
             # Stage 5 & 6: Final render with meme SFX + QC
             final_mp4 = work_dir / f"{job_uid}_final.mp4"

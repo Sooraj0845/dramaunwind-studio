@@ -1,8 +1,9 @@
-"""Flat-Vector 2D Sitcom Animator for Sharma Niwas (1080x1920 vertical 9:16)."""
+"""3D Pixar-Style AI + 2.5D Meme Motion Sitcom Animator for Sharma Niwas (1080x1920 9:16)."""
 
 from __future__ import annotations
 
 import math
+import wave
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -10,30 +11,66 @@ from typing import Dict, List, Optional, Tuple
 import cv2
 import numpy as np
 
+from app.config import Settings
 from app.data import EpisodeSpec
+from app.db import Database
+from app.providers.visual_providers import AIHordeVisualAdapter, HuggingFaceFreeImageAdapter
 
 
 WIDTH = 1080
 HEIGHT = 1920
 FPS = 30
 
-
-# Character visual specs in BGR matching Pages 2–4 of the Sharma Niwas Bible
 CHARACTER_STYLES: Dict[str, Dict[str, object]] = {
-    "Ramesh": {"color": (130, 130, 130), "shirt": (240, 240, 240), "skin": (150, 185, 225), "glasses": True, "moustache": "thick", "role": "RAMESH (PAPA)"},
-    "Sunita": {"color": (50, 210, 250), "shirt": (45, 200, 245), "skin": (155, 190, 230), "bindi": True, "dabba": True, "role": "SUNITA (MAMA)"},
-    "Pintu": {"color": (20, 135, 250), "shirt": (25, 135, 250), "skin": (155, 190, 230), "earphone": True, "hoodie": True, "role": "PINTU"},
-    "Ria": {"color": (150, 185, 20), "shirt": (150, 185, 20), "skin": (160, 195, 235), "head_glasses": True, "phone": True, "role": "RIA"},
-    "Golu": {"color": (240, 155, 50), "shirt": (240, 155, 50), "skin": (165, 200, 238), "kid": True, "role": "GOLU"},
-    "Dadi": {"color": (245, 245, 245), "shirt": (240, 240, 245), "skin": (150, 180, 218), "red_border": True, "glasses": True, "chai": True, "role": "DADI (KAMLA)"},
-    "Tripathi": {"color": (190, 240, 255), "shirt": (190, 235, 250), "skin": (145, 180, 220), "jacket": True, "moustache": "tiny", "whistle": True, "role": "SEC. TRIPATHI"},
-    "Pinky": {"color": (150, 100, 240), "shirt": (150, 100, 240), "skin": (165, 200, 238), "head_glasses": True, "bindi": True, "role": "PINKY AUNTY"},
-    "Tanya": {"color": (250, 155, 180), "shirt": (245, 245, 245), "skin": (165, 200, 238), "glasses": True, "bob": True, "role": "TANYA"},
-    "Iyer": {"color": (85, 190, 65), "shirt": (245, 245, 245), "skin": (135, 170, 210), "lanyard": True, "coffee": True, "role": "MR. IYER"},
-    "Raju": {"color": (80, 80, 245), "shirt": (75, 75, 240), "skin": (145, 180, 220), "helmet": True, "role": "RAJU BHAIYA"},
-    "Moti": {"color": (70, 155, 215), "shirt": (40, 50, 220), "skin": (70, 155, 215), "dog": True, "role": "MOTI"},
-    "Seth": {"color": (250, 250, 250), "shirt": (248, 248, 248), "skin": (145, 180, 220), "gold_chain": True, "sunglasses": True, "role": "SETH DHANRAJ"},
-    "Narrator": {"color": (55, 195, 245), "shirt": (70, 80, 120), "skin": (155, 190, 230), "role": "SHARMA NIWAS"},
+    "Ramesh": {"color": (160, 165, 175), "role": "RAMESH (PAPA)"},
+    "Sunita": {"color": (50, 215, 250), "role": "SUNITA (MAMA)"},
+    "Pintu": {"color": (30, 145, 255), "role": "PINTU"},
+    "Ria": {"color": (165, 205, 45), "role": "RIA"},
+    "Golu": {"color": (250, 170, 65), "role": "GOLU"},
+    "Dadi": {"color": (245, 245, 245), "role": "DADI (KAMLA)"},
+    "Tripathi": {"color": (190, 240, 255), "role": "SEC. TRIPATHI"},
+    "Pinky": {"color": (165, 110, 245), "role": "PINKY AUNTY"},
+    "Tanya": {"color": (250, 175, 200), "role": "TANYA"},
+    "Iyer": {"color": (95, 210, 85), "role": "MR. IYER"},
+    "Raju": {"color": (85, 85, 250), "role": "RAJU BHAIYA"},
+    "Moti": {"color": (70, 175, 235), "role": "MOTI"},
+    "Seth": {"color": (60, 210, 255), "role": "SETH DHANRAJ"},
+    "Narrator": {"color": (65, 200, 250), "role": "SHARMA NIWAS"},
+}
+
+CHARACTER_3D_PROMPTS: Dict[str, str] = {
+    "Ramesh": "tall thin 45 year old Indian father with thick black moustache, round glasses, white half-sleeve shirt and grey trousers",
+    "Sunita": "warm 42 year old Indian mother with round face, red bindi, flower in hair bun, bright yellow saree holding shiny steel tiffin dabba",
+    "Pintu": "22 year old Indian guy with messy hair, light stubble, oversized bright orange hoodie, one earphone in ear",
+    "Ria": "16 year old Indian teenage girl with side braid, round glasses on head, teal kurti holding smartphone",
+    "Golu": "cute 8 year old Indian boy with round face, tiny tuft of hair, blue shirt, oversized schoolbag, playful grin",
+    "Dadi": "tiny expressive 72 year old Indian grandmother in white saree with red border, spectacles on chain, steel chai cup",
+    "Tripathi": "chubby 55 year old Indian society secretary in cream kurta and black jacket, tiny moustache, silver whistle around neck",
+    "Pinky": "glamorous 38 year old Indian woman in shiny pink designer saree with sunglasses on head posing dramatically",
+    "Tanya": "smart 21 year old Indian woman with neat bob cut, glasses, crisp white shirt carrying lavender book tote",
+    "Iyer": "30 year old South Indian software engineer with curly hair, white shirt with green lanyard, small tilak, holding filter coffee cup",
+    "Raju": "25 year old Indian delivery boy in bright red uniform and helmet carrying thermal bag",
+    "Moti": "chubby golden-brown Indian street dog with one floppy ear and red collar looking mischievous",
+    "Seth": "rich 55 year old Indian builder in white safari suit, thick gold chain and huge dark sunglasses",
+    "Narrator": "lively Indian middle-class family comedy scene",
+}
+
+LOCATION_3D_PROMPTS: Dict[str, str] = {
+    "gate": "outside 50 year old 3-story cream Indian apartment building with cracked plaster wall, green rooftop water tank, hanging clotheslines, morning sun",
+    "living_room": "cozy colorful Indian middle-class living room with wooden sofa, ceiling fan, warm golden lighting",
+    "terrace": "sunny Indian apartment rooftop terrace with green water tank, clotheslines, town skyline",
+    "iyer_flat": "tidy techie Indian apartment desk with glowing laptop, sticky note, steaming filter coffee cup",
+    "tripathi_flat": "classic Indian society secretary drawing room with sofa, plate of biscuits, framed notice board",
+    "pinky_flat": "flashy colorful Indian apartment living room with fancy decor and bright cushions",
+    "staircase": "vintage Indian apartment stairwell with painted cream walls and metal railing",
+    "cafe": "cozy neighborhood Indian cafe table with coffee cups and menu cards",
+    "compound": "open courtyard inside Indian residential society with potted plants and iron gate",
+    "office": "bustling Indian government office desk stacked with tall paper file bundles and wall clock",
+    "train": "colorful Indian railway platform and train compartment interior with steel tiffins",
+    "wedding": "vibrant Indian wedding venue decorated with marigold flowers, fairy lights, festive colors",
+    "cricket": "sunny Indian neighborhood cricket pitch with wooden wickets and joyful crowd",
+    "mansion": "luxurious grand Indian bungalow living room with chandelier and marble floor",
+    "courtroom": "dramatic Indian district courtroom with wooden witness box, judge bench, sunlight beams",
 }
 
 
@@ -48,224 +85,105 @@ class BeatTiming:
     end_sec: float
 
 
-def _draw_bg(location: str) -> np.ndarray:
-    """Draw warm mustard/teal/maroon/cream flat-vector 2D sitcom backdrop."""
-    # Warm sky or wall gradient
-    canvas = np.zeros((HEIGHT, WIDTH, 3), dtype=np.uint8)
-    if location in ("gate", "terrace", "compound", "cricket", "train"):
-        top = np.array([235, 205, 155], dtype=np.float32)  # Warm sky blue-cream
-        bot = np.array([150, 210, 245], dtype=np.float32)  # Warm horizon gold
-    elif location in ("courtroom", "office"):
-        top = np.array([155, 190, 220], dtype=np.float32)
-        bot = np.array([95, 130, 165], dtype=np.float32)
-    else:
-        top = np.array([175, 225, 245], dtype=np.float32)  # Warm cream indoor wall
-        bot = np.array([125, 175, 205], dtype=np.float32)
+def _build_3d_pixar_prompts(episode: EpisodeSpec) -> Dict[int, str]:
+    loc_desc = LOCATION_3D_PROMPTS.get(episode["location"], "colorful Indian apartment setting")
+    prompts: Dict[int, str] = {}
+    for idx, beat in enumerate(episode["beats"], start=1):
+        char_desc = CHARACTER_3D_PROMPTS.get(beat["speaker"], CHARACTER_3D_PROMPTS["Narrator"])
+        expr = {
+            "shock": "hilarious wide-eyed jaw-drop shocked expression, dramatic lighting",
+            "steam": "angry comical furious face, exaggerated cartoon reaction",
+            "sweat": "nervous panicking comedic expression, sweat drop",
+            "smug": "confident mischievous funny smirk",
+            "freeze": "dramatic cinematic freeze-frame comedy pose",
+        }.get(beat["reaction"], "expressive funny animated talking face")
+        prompts[idx] = (
+            f"3D Pixar Disney animated comedy movie still, {char_desc}, {expr}, "
+            f"set in {loc_desc}, vibrant cinematic warm colors, detailed textures, vertical 9:16 framing"
+        )
+    return prompts
 
+
+def _compute_audio_energy_envelope(voiceover_wav: Optional[Path], total_frames: int) -> np.ndarray:
+    """Compute per-frame normalized audio amplitude (0..1) for live equalizer bars."""
+    if not voiceover_wav or not voiceover_wav.exists():
+        t = np.linspace(0, 20, total_frames)
+        return np.abs(np.sin(t)) * 0.65
+    try:
+        with wave.open(str(voiceover_wav), "rb") as wf:
+            pcm = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32)
+        if pcm.size == 0:
+            return np.zeros(total_frames, dtype=np.float32)
+        chunk_size = max(1, pcm.size // total_frames)
+        env = np.zeros(total_frames, dtype=np.float32)
+        for i in range(total_frames):
+            seg = pcm[i * chunk_size : (i + 1) * chunk_size]
+            if seg.size > 0:
+                env[i] = float(np.sqrt(np.mean(seg ** 2)))
+        peak = float(np.percentile(env, 95)) or 1.0
+        return np.clip(env / peak, 0.05, 1.0)
+    except Exception:
+        return np.full(total_frames, 0.4, dtype=np.float32)
+
+
+def _sharpen_and_upscale(img_bgr: np.ndarray) -> np.ndarray:
+    up = cv2.resize(img_bgr, (WIDTH, HEIGHT), interpolation=cv2.INTER_LANCZOS4)
+    blur = cv2.GaussianBlur(up, (0, 0), 1.4)
+    return cv2.addWeighted(up, 1.28, blur, -0.28, 0)
+
+
+def _draw_anime_speed_lines(frame: np.ndarray, t: float, color: Tuple[int, int, int]) -> None:
+    """Overlay dynamic manga/anime radial action lines around the outer frame."""
+    cx, cy = WIDTH // 2, int(HEIGHT * 0.48)
+    for k in range(28):
+        ang = (k * (2 * math.pi / 28.0)) + math.sin(t * 16) * 0.04
+        r_in = int(430 + 60 * ((k + int(t * 24)) % 3))
+        r_out = 1180
+        x1, y1 = int(cx + r_in * math.cos(ang)), int(cy + r_in * math.sin(ang))
+        x2, y2 = int(cx + r_out * math.cos(ang)), int(cy + r_out * math.sin(ang))
+        cv2.line(frame, (x1, y1), (x2, y2), color, 3 if k % 2 == 0 else 2, cv2.LINE_AA)
+
+
+def _draw_fallback_rich_backdrop(episode: EpisodeSpec, speaker: str, t: float) -> np.ndarray:
+    """Rich colorful gradient backdrop used only if offline (zero network)."""
+    canvas = np.zeros((HEIGHT, WIDTH, 3), dtype=np.uint8)
+    top = np.array([195, 145, 75], dtype=np.float32)
+    bot = np.array([35, 30, 55], dtype=np.float32)
     y_ratio = np.linspace(0.0, 1.0, HEIGHT, dtype=np.float32)[:, None, None]
     canvas[:] = (top * (1.0 - y_ratio) + bot * y_ratio).astype(np.uint8)
-
-    # Ground / floor band
-    floor_color = (70, 115, 145) if location in ("living_room", "tripathi_flat", "pinky_flat", "iyer_flat", "courtroom") else (105, 145, 115)
-    cv2.rectangle(canvas, (0, HEIGHT - 540), (WIDTH, HEIGHT), floor_color, -1)
-    cv2.line(canvas, (0, HEIGHT - 540), (WIDTH, HEIGHT - 540), (30, 30, 35), 5)
-
-    # Signature 3-floor Sharma Niwas building + green water tank + clotheslines on exterior scenes
-    if location in ("gate", "compound", "terrace"):
-        # 50-year-old cracked cream building
-        cv2.rectangle(canvas, (150, 380), (WIDTH - 150, HEIGHT - 540), (195, 228, 245), -1)
-        cv2.rectangle(canvas, (150, 380), (WIDTH - 150, HEIGHT - 540), (30, 30, 35), 5)
-        # Green water tank on top!
-        cv2.rectangle(canvas, (390, 245), (690, 380), (75, 155, 70), -1)
-        cv2.rectangle(canvas, (390, 245), (690, 380), (25, 35, 25), 5)
-        # Balcony windows across 3 floors
-        for fy in (460, 740, 1020):
-            for wx in (240, 480, 720):
-                cv2.rectangle(canvas, (wx, fy), (wx + 120, fy + 160), (130, 130, 50), -1)
-                cv2.rectangle(canvas, (wx, fy), (wx + 120, fy + 160), (30, 30, 35), 4)
-        # Crack on cream wall
-        cv2.polylines(canvas, [np.array([[220, 420], [250, 520], [235, 630], [260, 720]])], False, (85, 95, 110), 4)
-        # Clothesline
-        cv2.line(canvas, (150, 690), (WIDTH - 150, 710), (40, 40, 45), 3)
-        cv2.rectangle(canvas, (300, 695), (370, 790), (50, 210, 245), -1)
-        cv2.rectangle(canvas, (640, 702), (710, 795), (150, 100, 240), -1)
-    elif location == "cricket":
-        cv2.rectangle(canvas, (0, HEIGHT - 540), (WIDTH, HEIGHT), (65, 165, 75), -1)
-        for sx in (510, 540, 570):
-            cv2.line(canvas, (sx, HEIGHT - 660), (sx, HEIGHT - 520), (40, 180, 230), 6)
-    elif location == "courtroom":
-        cv2.rectangle(canvas, (220, 450), (WIDTH - 220, 780), (55, 80, 135), -1)
-        cv2.rectangle(canvas, (220, 450), (WIDTH - 220, 780), (30, 30, 35), 5)
-        cv2.rectangle(canvas, (140, 920), (WIDTH - 140, 1180), (55, 85, 145), -1)
-        cv2.rectangle(canvas, (140, 920), (WIDTH - 140, 1180), (30, 30, 35), 5)
-    else:
-        # Cozy interior window & wall frame
-        cv2.rectangle(canvas, (110, 310), (410, 620), (235, 220, 175), -1)
-        cv2.rectangle(canvas, (110, 310), (410, 620), (35, 35, 40), 5)
-        cv2.line(canvas, (260, 310), (260, 620), (35, 35, 40), 4)
-        cv2.line(canvas, (110, 465), (410, 465), (35, 35, 40), 4)
-        # Wall painting / clock
-        cv2.circle(canvas, (810, 430), 85, (245, 245, 245), -1, cv2.LINE_AA)
-        cv2.circle(canvas, (810, 430), 85, (35, 35, 40), 5, cv2.LINE_AA)
-        cv2.line(canvas, (810, 430), (810, 375), (35, 35, 40), 4)
-        cv2.line(canvas, (810, 430), (855, 445), (40, 40, 200), 4)
-
+    glow_r = int(280 + 35 * math.sin(t * 4))
+    cv2.circle(canvas, (WIDTH // 2, int(HEIGHT * 0.44)), glow_r, (65, 200, 250), 4, cv2.LINE_AA)
+    cv2.putText(canvas, speaker.upper(), (WIDTH // 2 - 160, int(HEIGHT * 0.46)), cv2.FONT_HERSHEY_DUPLEX, 2.1, (255, 255, 255), 4, cv2.LINE_AA)
     return canvas
 
 
-def _draw_moti(frame: np.ndarray, cx: int, cy: int, scale: float, t: float, speaking: bool) -> None:
-    """Draw Moti the golden-brown street dog with floppy ear and red collar."""
-    s = scale
-    bob = int(math.sin(t * math.pi * 6) * 10 * s) if speaking else 0
-    y = cy + bob
-    # Body
-    cv2.ellipse(frame, (cx, int(y + 70 * s)), (int(115 * s), int(70 * s)), 0, 0, 360, (70, 155, 215), -1, cv2.LINE_AA)
-    cv2.ellipse(frame, (cx, int(y + 70 * s)), (int(115 * s), int(70 * s)), 0, 0, 360, (25, 25, 30), 4, cv2.LINE_AA)
-    # Wagging tail
-    wag = int(math.sin(t * math.pi * 12) * 28 * s)
-    cv2.line(frame, (int(cx + 100 * s), int(y + 50 * s)), (int(cx + 150 * s), int(y + 10 * s + wag)), (70, 155, 215), max(4, int(14 * s)), cv2.LINE_AA)
-    # Red collar
-    cv2.rectangle(frame, (int(cx - 80 * s), int(y + 15 * s)), (int(cx - 10 * s), int(y + 38 * s)), (40, 40, 225), -1)
-    # Head + floppy ear
-    hx, hy = int(cx - 55 * s), int(y - 25 * s)
-    cv2.circle(frame, (hx, hy), int(62 * s), (70, 155, 215), -1, cv2.LINE_AA)
-    cv2.circle(frame, (hx, hy), int(62 * s), (25, 25, 30), 4, cv2.LINE_AA)
-    cv2.ellipse(frame, (int(hx + 45 * s), int(hy + 12 * s)), (int(22 * s), int(48 * s)), -15, 0, 360, (45, 110, 165), -1, cv2.LINE_AA)
-    cv2.ellipse(frame, (int(hx + 45 * s), int(hy + 12 * s)), (int(22 * s), int(48 * s)), -15, 0, 360, (25, 25, 30), 3, cv2.LINE_AA)
-    # Eyes + nose + smirk/bark
-    cv2.circle(frame, (int(hx - 20 * s), int(hy - 12 * s)), int(12 * s), (255, 255, 255), -1, cv2.LINE_AA)
-    cv2.circle(frame, (int(hx - 20 * s), int(hy - 12 * s)), int(6 * s), (20, 20, 25), -1, cv2.LINE_AA)
-    cv2.circle(frame, (int(hx - 48 * s), int(hy + 10 * s)), int(10 * s), (25, 25, 30), -1, cv2.LINE_AA)
-    if speaking:
-        cv2.ellipse(frame, (int(hx - 25 * s), int(hy + 32 * s)), (int(18 * s), int(14 * s)), 0, 0, 360, (60, 50, 190), -1, cv2.LINE_AA)
+def _fetch_episode_ai_images(
+    episode: EpisodeSpec, work_dir: Path, settings: Optional[Settings], db: Optional[Database]
+) -> Dict[int, Path]:
+    if settings is None or db is None:
+        return {}
+    images: Dict[int, Path] = {}
+    prompts = _build_3d_pixar_prompts(episode)
 
-
-def _draw_character(
-    frame: np.ndarray,
-    speaker: str,
-    cx: int,
-    cy: int,
-    scale: float,
-    t: float,
-    speaking: bool,
-    reaction: str,
-) -> None:
-    """Draw a flat-vector 2D Sharma Niwas character with signature clothes, props, and reactions."""
-    style = CHARACTER_STYLES.get(speaker, CHARACTER_STYLES["Narrator"])
-    if style.get("dog"):
-        _draw_moti(frame, cx, cy + int(90 * scale), scale, t, speaking)
-        return
-
-    s = scale * (0.82 if style.get("kid") else 1.0)
-    bob = int(math.sin(t * math.pi * 6) * 7 * s) if speaking else int(math.sin(t * math.pi * 2) * 3 * s)
-    if reaction == "shock":
-        bob += int(math.sin(t * 45) * 6)
-
-    hy = cy + bob
-    shirt_bgr = style["shirt"]  # type: ignore[assignment]
-    skin_bgr = style["skin"]    # type: ignore[assignment]
-    accent_bgr = style["color"] # type: ignore[assignment]
-
-    # Torso + thick flat-vector outline
-    torso_w = int((135 if speaker == "Tripathi" else 112) * s)
-    cv2.ellipse(frame, (cx, int(hy + 185 * s)), (torso_w, int(145 * s)), 0, 180, 360, shirt_bgr, -1, cv2.LINE_AA)
-    cv2.ellipse(frame, (cx, int(hy + 185 * s)), (torso_w, int(145 * s)), 0, 180, 360, (25, 25, 30), 4, cv2.LINE_AA)
-
-    if style.get("jacket"):
-        cv2.rectangle(frame, (cx - int(75 * s), int(hy + 65 * s)), (cx + int(75 * s), int(hy + 185 * s)), (35, 35, 42), -1)
-    if style.get("red_border"):
-        cv2.line(frame, (cx - int(65 * s), int(hy + 80 * s)), (cx + int(40 * s), int(hy + 180 * s)), (45, 45, 215), max(4, int(10 * s)))
-    if style.get("lanyard"):
-        cv2.line(frame, (cx - int(30 * s), int(hy + 65 * s)), (cx, int(hy + 145 * s)), (85, 190, 65), 6)
-        cv2.line(frame, (cx + int(30 * s), int(hy + 65 * s)), (cx, int(hy + 145 * s)), (85, 190, 65), 6)
-    if style.get("gold_chain"):
-        cv2.ellipse(frame, (cx, int(hy + 90 * s)), (int(42 * s), int(28 * s)), 0, 0, 180, (40, 200, 250), max(4, int(8 * s)))
-    if style.get("whistle"):
-        cv2.circle(frame, (cx, int(hy + 118 * s)), int(14 * s), (200, 210, 220), -1, cv2.LINE_AA)
-
-    # Head
-    cv2.circle(frame, (cx, hy), int(86 * s), skin_bgr, -1, cv2.LINE_AA)
-    cv2.circle(frame, (cx, hy), int(86 * s), (25, 25, 30), 4, cv2.LINE_AA)
-
-    # Hair styles
-    hair_color = (225, 225, 230) if speaker == "Dadi" else (30, 28, 32)
-    if style.get("bob"):
-        cv2.ellipse(frame, (cx, int(hy - 20 * s)), (int(92 * s), int(65 * s)), 0, 170, 370, hair_color, -1, cv2.LINE_AA)
-    elif speaker == "Golu":
-        cv2.ellipse(frame, (cx, int(hy - 55 * s)), (int(48 * s), int(25 * s)), 0, 180, 360, hair_color, -1, cv2.LINE_AA)
-        cv2.circle(frame, (cx, int(hy - 95 * s)), int(18 * s), hair_color, -1, cv2.LINE_AA)
-    elif speaker in ("Sunita", "Pinky", "Dadi"):
-        cv2.ellipse(frame, (cx, int(hy - 36 * s)), (int(84 * s), int(52 * s)), 0, 180, 360, hair_color, -1, cv2.LINE_AA)
-        cv2.circle(frame, (cx + int(68 * s), int(hy - 55 * s)), int(24 * s), hair_color, -1, cv2.LINE_AA)
-    else:
-        cv2.ellipse(frame, (cx, int(hy - 38 * s)), (int(84 * s), int(52 * s)), 0, 180, 360, hair_color, -1, cv2.LINE_AA)
-
-    if style.get("helmet"):
-        cv2.ellipse(frame, (cx, int(hy - 25 * s)), (int(94 * s), int(70 * s)), 0, 180, 360, (55, 55, 235), -1, cv2.LINE_AA)
-        cv2.ellipse(frame, (cx, int(hy - 25 * s)), (int(94 * s), int(70 * s)), 0, 180, 360, (25, 25, 30), 4, cv2.LINE_AA)
-
-    # Big expressive eyes (wider on shock!)
-    blink = (int(t * 30) % 52) < 3 and reaction != "shock"
-    eye_r = int((18 if reaction == "shock" else 14) * s)
-    for ex in (cx - int(30 * s), cx + int(30 * s)):
-        ey = int(hy - 12 * s)
-        if blink:
-            cv2.line(frame, (ex - int(12 * s), ey), (ex + int(12 * s), ey), (25, 25, 30), 4, cv2.LINE_AA)
-        else:
-            cv2.circle(frame, (ex, ey), eye_r, (255, 255, 255), -1, cv2.LINE_AA)
-            cv2.circle(frame, (ex, ey), eye_r, (25, 25, 30), 3, cv2.LINE_AA)
-            cv2.circle(frame, (ex + (3 if speaking else 0), ey), int(7 * s), (20, 20, 25), -1, cv2.LINE_AA)
-        if style.get("glasses"):
-            cv2.circle(frame, (ex, ey), int(23 * s), (35, 35, 45), 3, cv2.LINE_AA)
-        if style.get("sunglasses"):
-            cv2.rectangle(frame, (ex - int(25 * s), ey - int(14 * s)), (ex + int(25 * s), ey + int(14 * s)), (20, 20, 25), -1)
-    if style.get("glasses") or style.get("sunglasses"):
-        cv2.line(frame, (cx - int(8 * s), int(hy - 12 * s)), (cx + int(8 * s), int(hy - 12 * s)), (30, 30, 35), 4)
-    if style.get("head_glasses"):
-        for gx in (cx - int(24 * s), cx + int(24 * s)):
-            cv2.circle(frame, (gx, int(hy - 65 * s)), int(16 * s), (30, 30, 35), 4, cv2.LINE_AA)
-
-    if style.get("bindi"):
-        cv2.circle(frame, (cx, int(hy - 32 * s)), int(8 * s), (40, 40, 225), -1, cv2.LINE_AA)
-
-    # Moustache
-    if style.get("moustache") == "thick":
-        cv2.ellipse(frame, (cx, int(hy + 22 * s)), (int(32 * s), int(11 * s)), 0, 180, 360, (25, 25, 30), -1, cv2.LINE_AA)
-    elif style.get("moustache") == "tiny":
-        cv2.rectangle(frame, (cx - int(14 * s), int(hy + 16 * s)), (cx + int(14 * s), int(hy + 24 * s)), (25, 25, 30), -1)
-
-    # Mouth (jaw drop vs lip-sync vs smile)
-    if reaction == "shock":
-        cv2.ellipse(frame, (cx, int(hy + 44 * s)), (int(22 * s), int(26 * s)), 0, 0, 360, (45, 35, 145), -1, cv2.LINE_AA)
-    elif speaking:
-        open_h = int((7 + 13 * abs(math.sin(t * math.pi * 11))) * s)
-        cv2.ellipse(frame, (cx, int(hy + 38 * s)), (int(20 * s), open_h), 0, 0, 360, (45, 35, 145), -1, cv2.LINE_AA)
-    else:
-        cv2.ellipse(frame, (cx, int(hy + 34 * s)), (int(18 * s), int(9 * s)), 0, 0, 180, (35, 35, 45), 3, cv2.LINE_AA)
-
-    # Signature props
-    if style.get("dabba"):
-        cv2.rectangle(frame, (cx + int(85 * s), int(hy + 90 * s)), (cx + int(155 * s), int(hy + 175 * s)), (210, 215, 225), -1)
-        cv2.rectangle(frame, (cx + int(85 * s), int(hy + 90 * s)), (cx + int(155 * s), int(hy + 175 * s)), (30, 30, 35), 3)
-    if style.get("chai") or style.get("coffee"):
-        cv2.rectangle(frame, (cx - int(145 * s), int(hy + 100 * s)), (cx - int(95 * s), int(hy + 165 * s)), (220, 225, 230), -1)
-        cv2.rectangle(frame, (cx - int(145 * s), int(hy + 100 * s)), (cx - int(95 * s), int(hy + 165 * s)), (30, 30, 35), 3)
-    if style.get("phone"):
-        cv2.rectangle(frame, (cx + int(95 * s), int(hy + 30 * s)), (cx + int(140 * s), int(hy + 115 * s)), (35, 35, 45), -1)
-        cv2.rectangle(frame, (cx + int(102 * s), int(hy + 38 * s)), (cx + int(133 * s), int(hy + 102 * s)), accent_bgr, -1)
-
-    # Exaggerated 2D cartoon reactions (steam from ears, sweat drop, !?!)
-    if reaction == "steam":
-        for side in (-1, 1):
-            puff_x = cx + side * int((115 + 22 * math.sin(t * 18)) * s)
-            puff_y = int(hy - 20 * s - abs(math.sin(t * 12)) * 25 * s)
-            cv2.circle(frame, (puff_x, puff_y), int(22 * s), (250, 250, 255), -1, cv2.LINE_AA)
-            cv2.circle(frame, (puff_x, puff_y), int(22 * s), (40, 40, 45), 2, cv2.LINE_AA)
-    elif reaction == "sweat":
-        sy = int(hy - 45 * s + ((t * 90) % 30) * s)
-        cv2.circle(frame, (cx + int(82 * s), sy), int(12 * s), (255, 195, 80), -1, cv2.LINE_AA)
-    elif reaction == "shock":
-        cv2.putText(frame, "!?!", (cx + int(95 * s), int(hy - 65 * s)), cv2.FONT_HERSHEY_DUPLEX, 1.5 * s, (45, 45, 235), 4, cv2.LINE_AA)
+    for provider in settings.visual_provider_order:
+        if provider == "ai_horde":
+            try:
+                batch = AIHordeVisualAdapter(settings, db).generate_prompts_batch(prompts, work_dir, timeout_sec=140.0)
+                images.update(batch)
+                if len(images) == len(prompts):
+                    return images
+            except Exception as exc:
+                db.log_event("WARN", "sharma_visuals", "AI Horde batch skipped", {"error": str(exc)})
+        elif provider == "hf_free" and settings.hf_api_token:
+            hf = HuggingFaceFreeImageAdapter(settings, db)
+            for idx, prompt in prompts.items():
+                if idx in images:
+                    continue
+                try:
+                    images[idx] = hf.generate_image(prompt, work_dir / f"scene_{idx}_hf.png")
+                except Exception as exc:
+                    db.log_event("WARN", "sharma_visuals", "HF image skipped", {"error": str(exc)})
+    return images
 
 
 def render_episode_visuals(
@@ -273,13 +191,24 @@ def render_episode_visuals(
     timings: List[BeatTiming],
     total_duration_sec: float,
     out_mp4: Path,
+    settings: Optional[Settings] = None,
+    db: Optional[Database] = None,
+    voiceover_wav: Optional[Path] = None,
 ) -> Path:
-    """Render complete synchronized 1080x1920 2D flat-vector sitcom episode video."""
+    """Render 1080x1920 3D Pixar-style animated episode with meme zooms, anime speed-lines & audio bars."""
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
-    bg_base = _draw_bg(episode["location"])
-    total_frames = max(int(round(total_duration_sec * FPS)), FPS)
+    ai_paths = _fetch_episode_ai_images(episode, out_mp4.parent, settings, db)
 
-    # Freeze-frame on last 4.0 seconds (punchline + "Next: ..." banner + Moti/Dadi cameo)
+    # Load and upscale AI frames; reuse nearest AI frame if any single beat timed out
+    upscaled_frames: Dict[int, np.ndarray] = {}
+    for idx, p in sorted(ai_paths.items()):
+        img = cv2.imread(str(p))
+        if img is not None:
+            upscaled_frames[idx] = _sharpen_and_upscale(img)
+
+    fallback_img = next(iter(upscaled_frames.values()), None)
+    total_frames = max(int(round(total_duration_sec * FPS)), FPS)
+    energy_env = _compute_audio_energy_envelope(voiceover_wav, total_frames)
     freeze_start_sec = max(total_duration_sec - 4.0, timings[-1].start_sec + 1.0 if timings else total_duration_sec - 4.0)
 
     fourcc = cv2.VideoWriter_fourcc(*"mp4v")
@@ -288,10 +217,6 @@ def render_episode_visuals(
         raise RuntimeError(f"OpenCV VideoWriter failed to open {out_mp4}")
 
     try:
-        # Collect main recurring co-star for visual chemistry
-        cast_order = [b.speaker for b in timings if b.speaker != "Narrator"]
-        co_star_default = cast_order[1] if len(cast_order) > 1 else "Dadi"
-
         for f_idx in range(total_frames):
             cur_sec = f_idx / float(FPS)
             is_freeze = cur_sec >= freeze_start_sec
@@ -302,53 +227,80 @@ def render_episode_visuals(
                     active_beat = bt
                     break
 
-            speaker = active_beat.speaker
-            other = next((s for s in cast_order if s != speaker), co_star_default)
+            beat_len = max(0.5, active_beat.end_sec - active_beat.start_sec)
+            bt_progress = min(1.0, max(0.0, (cur_sec - active_beat.start_sec) / beat_len))
 
-            frame = bg_base.copy()
-            anim_t = freeze_start_sec if is_freeze else cur_sec
-
-            # Draw listening co-star on left, active speaker centered/right
-            if speaker != "Narrator":
-                if other and other != speaker:
-                    _draw_character(frame, other, int(WIDTH * 0.25), int(HEIGHT * 0.57), 1.05, anim_t, False, "normal")
-                _draw_character(
-                    frame,
-                    speaker,
-                    int(WIDTH * 0.64),
-                    int(HEIGHT * 0.54),
-                    1.38,
-                    anim_t,
-                    speaking=not is_freeze,
-                    reaction=active_beat.reaction,
-                )
+            src_img = upscaled_frames.get(active_beat.index, fallback_img)
+            if src_img is None:
+                frame = _draw_fallback_rich_backdrop(episode, active_beat.speaker, cur_sec)
             else:
-                _draw_character(frame, co_star_default, int(WIDTH * 0.34), int(HEIGHT * 0.56), 1.15, anim_t, False, "normal")
-                _draw_character(frame, "Dadi", int(WIDTH * 0.68), int(HEIGHT * 0.56), 1.15, anim_t, False, active_beat.reaction)
+                # Dynamic 2.5D Ken Burns + punch-zoom on shock/boom beats
+                if is_freeze:
+                    zoom = 1.14
+                    crop_w = int(WIDTH / zoom)
+                    crop_h = int(HEIGHT / zoom)
+                    dx = (WIDTH - crop_w) // 2
+                    dy = (HEIGHT - crop_h) // 2
+                else:
+                    if active_beat.reaction == "shock" or active_beat.sfx in ("vine_boom", "glass_shatter"):
+                        # Fast punch-in zoom!
+                        zoom = 1.02 + 0.18 * (1.0 - (1.0 - bt_progress) ** 3)
+                    elif active_beat.index % 2 == 0:
+                        zoom = 1.14 - 0.10 * bt_progress
+                    else:
+                        zoom = 1.03 + 0.11 * bt_progress
 
-            # Top Episode Badge
-            cv2.rectangle(frame, (45, 58), (WIDTH - 45, 128), (22, 24, 34), -1)
-            cv2.rectangle(frame, (45, 58), (WIDTH - 45, 128), (55, 195, 245), 3)
-            ep_label = f"SHARMA NIWAS  |  EP {episode['ep']:02d}  |  ARC {episode['arc']}"
-            cv2.putText(frame, ep_label, (85, 105), cv2.FONT_HERSHEY_DUPLEX, 0.92, (55, 195, 245), 2, cv2.LINE_AA)
+                    crop_w = int(WIDTH / zoom)
+                    crop_h = int(HEIGHT / zoom)
+                    pan_dir = 1 if active_beat.index % 2 == 1 else -1
+                    dx = int((WIDTH - crop_w) / 2 + pan_dir * (bt_progress - 0.5) * 32)
+                    dy = int((HEIGHT - crop_h) / 2 + math.sin(bt_progress * math.pi) * 14)
 
-            # Speaker colour tag above caption area
-            sp_style = CHARACTER_STYLES.get(speaker, CHARACTER_STYLES["Narrator"])
+                    if active_beat.reaction in ("shock", "steam") and bt_progress < 0.35:
+                        dx += int(math.sin(f_idx * 2.7) * 14)
+                        dy += int(math.cos(f_idx * 3.1) * 14)
+
+                    dx = max(0, min(WIDTH - crop_w, dx))
+                    dy = max(0, min(HEIGHT - crop_h, dy))
+                frame = cv2.resize(src_img[dy : dy + crop_h, dx : dx + crop_w], (WIDTH, HEIGHT), interpolation=cv2.INTER_LINEAR)
+
+            # Manga/Anime speed-lines on shock, boom, or whistle beats!
+            if not is_freeze and (active_beat.reaction in ("shock", "steam") or active_beat.sfx in ("vine_boom", "whistle_blow", "glass_shatter")):
+                _draw_anime_speed_lines(frame, cur_sec, (65, 215, 255) if active_beat.reaction == "shock" else (70, 70, 245))
+
+            # Top dark translucent header bar for crisp visibility
+            overlay = frame.copy()
+            cv2.rectangle(overlay, (0, 0), (WIDTH, 215), (10, 12, 20), -1)
+            cv2.addWeighted(overlay, 0.55, frame, 0.45, 0, frame)
+
+            # Episode Badge
+            cv2.rectangle(frame, (45, 52), (WIDTH - 45, 118), (22, 24, 34), -1)
+            cv2.rectangle(frame, (45, 52), (WIDTH - 45, 118), (55, 195, 245), 3)
+            cv2.putText(frame, f"SHARMA NIWAS  |  EP {episode['ep']:02d}  |  ARC {episode['arc']}", (85, 97), cv2.FONT_HERSHEY_DUPLEX, 0.92, (55, 195, 245), 2, cv2.LINE_AA)
+
+            # Active Speaker Tag + Live Audio Equalizer Waveform Bars
+            sp_style = CHARACTER_STYLES.get(active_beat.speaker, CHARACTER_STYLES["Narrator"])
             sp_color = sp_style["color"]  # type: ignore[assignment]
             sp_name = str(sp_style["role"])
-            cv2.rectangle(frame, (70, 146), (520, 202), (22, 24, 34), -1)
-            cv2.rectangle(frame, (70, 146), (520, 202), sp_color, 3)
-            cv2.putText(frame, sp_name, (94, 185), cv2.FONT_HERSHEY_DUPLEX, 0.85, sp_color, 2, cv2.LINE_AA)
+            cv2.rectangle(frame, (45, 136), (520, 194), (20, 22, 32), -1)
+            cv2.rectangle(frame, (45, 136), (520, 194), sp_color, 3)
+            cv2.putText(frame, sp_name, (72, 176), cv2.FONT_HERSHEY_DUPLEX, 0.85, sp_color, 2, cv2.LINE_AA)
 
-            # Freeze-frame comic punchline & Dadi/Moti loop cameo!
+            amp = float(energy_env[f_idx]) if not is_freeze else 0.1
+            for b_i in range(10):
+                bx = 560 + b_i * 46
+                bh = int(10 + 38 * amp * (0.55 + 0.45 * abs(math.sin(cur_sec * 16 + b_i * 0.8))))
+                cv2.rectangle(frame, (bx, 188 - bh), (bx + 26, 188), sp_color, -1)
+
+            # Freeze-frame high-contrast comic ending with "NEXT EPISODE" gold banner
             if is_freeze:
-                # Slight comic border flash + Moti/Dadi cameo corner badge
-                cv2.rectangle(frame, (20, 20), (WIDTH - 20, HEIGHT - 20), (55, 195, 245), 8)
-                cameo_char = "Moti" if episode["sign_off"] == "moti" else "Dadi"
-                _draw_character(frame, cameo_char, int(WIDTH * 0.84), int(HEIGHT * 0.77), 0.68, cur_sec, True, "smug")
-                cv2.rectangle(frame, (60, 235), (WIDTH - 60, 325), (30, 32, 46), -1)
-                cv2.rectangle(frame, (60, 235), (WIDTH - 60, 325), (55, 195, 245), 3)
-                cv2.putText(frame, "NEXT EPISODE COMING UP ->", (175, 293), cv2.FONT_HERSHEY_DUPLEX, 1.05, (55, 195, 245), 2, cv2.LINE_AA)
+                gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+                frame = cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)
+                frame = cv2.convertScaleAbs(frame, alpha=1.18, beta=-12)
+                cv2.rectangle(frame, (18, 18), (WIDTH - 18, HEIGHT - 18), (55, 195, 245), 10)
+                cv2.rectangle(frame, (60, 250), (WIDTH - 60, 355), (18, 20, 30), -1)
+                cv2.rectangle(frame, (60, 250), (WIDTH - 60, 355), (55, 195, 245), 4)
+                cv2.putText(frame, "NEXT EPISODE COMING UP ->", (165, 318), cv2.FONT_HERSHEY_DUPLEX, 1.08, (55, 195, 245), 3, cv2.LINE_AA)
 
             writer.write(frame)
     finally:
@@ -357,15 +309,20 @@ def render_episode_visuals(
     return out_mp4
 
 
-def render_episode_thumbnail(episode: EpisodeSpec, out_png: Path) -> Path:
-    """Create crisp 1080x1920 vertical episode thumbnail."""
-    canvas = _draw_bg(episode["location"])
-    lead = next((b["speaker"] for b in episode["beats"] if b["speaker"] != "Narrator"), "Ramesh")
-    _draw_character(canvas, lead, WIDTH // 2, int(HEIGHT * 0.53), 1.65, 0.2, True, "shock")
-    cv2.rectangle(canvas, (35, 35), (WIDTH - 35, HEIGHT - 35), (55, 195, 245), 8)
-    cv2.rectangle(canvas, (70, 90), (WIDTH - 70, 200), (20, 22, 32), -1)
-    cv2.rectangle(canvas, (70, 90), (WIDTH - 70, 200), (55, 195, 245), 4)
-    cv2.putText(canvas, f"SHARMA NIWAS  EP {episode['ep']:02d}", (145, 162), cv2.FONT_HERSHEY_DUPLEX, 1.35, (55, 195, 245), 3, cv2.LINE_AA)
+def render_episode_thumbnail(episode: EpisodeSpec, out_png: Path, hero_image: Optional[Path] = None) -> Path:
+    """Create crisp 1080x1920 3D Pixar-style vertical episode thumbnail."""
+    canvas = None
+    if hero_image and hero_image.exists():
+        loaded = cv2.imread(str(hero_image))
+        if loaded is not None:
+            canvas = _sharpen_and_upscale(loaded)
+    if canvas is None:
+        canvas = _draw_fallback_rich_backdrop(episode, f"EP {episode['ep']:02d}", 0.5)
+
+    cv2.rectangle(canvas, (30, 30), (WIDTH - 30, HEIGHT - 30), (55, 195, 245), 8)
+    cv2.rectangle(canvas, (65, 80), (WIDTH - 65, 190), (16, 18, 28), -1)
+    cv2.rectangle(canvas, (65, 80), (WIDTH - 65, 190), (55, 195, 245), 4)
+    cv2.putText(canvas, f"SHARMA NIWAS  EP {episode['ep']:02d}", (135, 152), cv2.FONT_HERSHEY_DUPLEX, 1.35, (55, 195, 245), 3, cv2.LINE_AA)
     out_png.parent.mkdir(parents=True, exist_ok=True)
     cv2.imwrite(str(out_png), canvas)
     return out_png
