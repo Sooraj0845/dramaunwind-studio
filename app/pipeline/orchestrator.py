@@ -9,13 +9,15 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 from app.config import Settings
+from app.data import get_episode
 from app.db import Database
 from app.providers.script_providers import GeneratedScript, SceneSpec, ScriptGenerator
+from app.providers.sharma_niwas_renderer import render_episode_thumbnail, render_episode_visuals
 from app.providers.tts_providers import VoiceoverGenerator
 from app.providers.visual_providers import SceneVisualAsset, VisualGenerator
 from app.qc.validator import run_quality_checks
-from app.video.renderer import render_short_video, resolve_ffmpeg_exe
-from app.video.subtitles import write_subtitles
+from app.video.renderer import render_short_video, render_sharma_niwas_episode, resolve_ffmpeg_exe
+from app.video.subtitles import write_episode_subtitles, write_subtitles
 from app.youtube.uploader import YouTubeUploader, compute_upload_hash
 
 
@@ -235,4 +237,147 @@ class PipelineOrchestrator:
             )
             self.db.log_event("ERROR", "pipeline", f"Job {job['job_uid']} failed", {"error": str(exc)})
             self._notify("Pipeline Failed", f"Job {job['job_uid']}: {exc}")
+            return self.db.get_job(job_id) or {}
+
+    def run_sharma_niwas_episode(
+        self,
+        episode_number: int,
+        scheduled_publish_at_utc: str,
+        allow_upload: bool = True,
+    ) -> Dict[str, Any]:
+        """Produce, QC, and schedule one episode (1-100) of the Sharma Niwas 2D sitcom series."""
+        episode = get_episode(episode_number)
+        job_uid = f"sn-ep{episode_number:03d}-{uuid.uuid4().hex[:6]}"
+        job_id = self.db.create_job(job_uid, "comedy", scheduled_publish_at_utc)
+        work_dir = self.settings.output_dir / job_uid
+        work_dir.mkdir(parents=True, exist_ok=True)
+        self.db.update_job(job_id, status="in_progress", current_stage="scripting")
+
+        try:
+            scenes = [
+                SceneSpec(
+                    index=i,
+                    narration=b["hindi"],
+                    subtitle_text=b["hindi"],
+                    visual_prompt=f"Sharma Niwas {episode['location']} {b['speaker']}",
+                    camera_motion="zoom_in",
+                    sfx_cue=b["sfx"],
+                    duration_sec=6.0,
+                )
+                for i, b in enumerate(episode["beats"], start=1)
+            ]
+            yt_title = f"Sharma Niwas {episode['title']} | Hindi Comedy #Shorts"
+            script = GeneratedScript(
+                category="comedy",
+                topic_seed=f"Sharma Niwas Ep {episode_number}",
+                title=yt_title[:95],
+                hook=episode["hook"],
+                scenes=scenes,
+                description=(
+                    f"{episode['title']} (Arc {episode['arc']}: {episode['arc_title']})\n"
+                    f"{episode['next_hook']}\n\n"
+                    "Sharma Niwas — 100 Episodes 2D Hinglish/Hindi Family Sitcom.\n"
+                    "DramaUnwind Studio — Every Story Has Another Side."
+                ),
+                hashtags=["#Shorts", "#SharmaNiwas", "#DramaUnwindStudio", "#HindiComedy", "#2DAnimation", "#DesiSitcom"],
+                thumbnail_concept=f"2D cartoon thumbnail for {episode['title']}",
+                fiction_disclaimer="Sharma Niwas is an original 2D animated fictional family sitcom by DramaUnwind Studio.",
+                provider_used=f"sharma_niwas_ep_{episode_number:03d}",
+            )
+            c_hash = script.content_hash()
+            if not self.db.story_hash_exists(c_hash):
+                story_id = self.db.save_story(
+                    "comedy",
+                    script.topic_seed,
+                    script.title,
+                    script.hook,
+                    c_hash,
+                    script.to_dict(),
+                    script.provider_used,
+                )
+            else:
+                existing = [r for r in self.db.list_recent_stories(limit=120) if r["content_hash"] == c_hash]
+                story_id = existing[0]["id"] if existing else None
+            if story_id:
+                self.db.update_job(job_id, story_id=story_id)
+            (work_dir / "script.json").write_text(json.dumps(script.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
+
+            # Stage 2: Per-character Hindi voice synthesis
+            self.db.update_job(job_id, current_stage="voicing")
+            ffmpeg_exe = resolve_ffmpeg_exe()
+            vo_res, timings, total_dur = VoiceoverGenerator(self.settings, self.db, ffmpeg_exe).synthesize_episode_dialogue(
+                episode, work_dir
+            )
+            self.db.update_job(job_id, voice_path=str(vo_res.audio_path))
+
+            # Stage 3: Millisecond-synced Hindi captions
+            self.db.update_job(job_id, current_stage="subtitling")
+            sub_paths = write_episode_subtitles(episode, timings, total_dur, work_dir / "subtitles")
+            self.db.update_job(job_id, subtitle_path=str(sub_paths["srt"]))
+
+            # Stage 4: Flat-vector 2D sitcom animation
+            self.db.update_job(job_id, current_stage="visualizing")
+            raw_visual_mp4 = render_episode_visuals(episode, timings, total_dur, work_dir / "visual_2d.mp4")
+            thumb_path = render_episode_thumbnail(episode, work_dir / "thumbnail.png")
+
+            # Stage 5 & 6: Final render with meme SFX + QC
+            final_mp4 = work_dir / f"{job_uid}_final.mp4"
+            self.db.update_job(job_id, current_stage="rendering")
+            render_meta = render_sharma_niwas_episode(
+                episode=episode,
+                timings=timings,
+                total_duration_sec=total_dur,
+                visual_mp4=raw_visual_mp4,
+                voiceover_wav=vo_res.audio_path,
+                subtitle_ass=sub_paths["ass"],
+                out_mp4=final_mp4,
+                work_dir=work_dir,
+            )
+            self.db.update_job(job_id, current_stage="qc_checking", video_path=str(final_mp4))
+            qc = run_quality_checks(
+                video_path=final_mp4,
+                subtitle_srt=sub_paths["srt"],
+                script=script,
+                music_asset_id=render_meta["music_license"]["asset_id"],
+                min_duration_sec=40.0,
+                max_duration_sec=60.0,
+            )
+            self.db.update_job(job_id, qc_report_json=json.dumps(qc.to_dict()))
+            if not qc.passed:
+                raise RuntimeError("Quality Control rejected Sharma Niwas episode: " + ", ".join(qc.failures))
+
+            # Stage 7: YouTube upload
+            uploader = YouTubeUploader(self.settings, self.db)
+            if not allow_upload or not uploader.is_authorized():
+                self.db.update_job(job_id, status="ready_for_upload", current_stage="ready_for_upload")
+                return self.db.get_job(job_id) or {}
+
+            self.db.update_job(job_id, current_stage="uploading")
+            upload_hash = compute_upload_hash(final_mp4, script.title)
+            up_res = uploader.upload_video(
+                video_path=final_mp4,
+                title=script.title,
+                description=f"{script.description}\n\n{' '.join(script.hashtags)}",
+                tags=script.hashtags,
+                category="comedy",
+                publish_at_utc_iso=scheduled_publish_at_utc,
+                thumbnail_path=thumb_path if thumb_path.exists() else None,
+            )
+            self.db.update_job(
+                job_id,
+                status="completed",
+                current_stage="scheduled_public",
+                youtube_video_id=up_res.video_id,
+                youtube_url=up_res.video_url,
+                upload_hash=upload_hash,
+            )
+            if episode_number >= int(self.db.get_setting("sharma_niwas_next_ep", 1)):
+                self.db.set_setting("sharma_niwas_next_ep", min(101, episode_number + 1))
+            self._notify("Sharma Niwas Scheduled", f"{episode['title']} -> {up_res.video_url}")
+            return self.db.get_job(job_id) or {}
+
+        except Exception as exc:
+            self.db.update_job(job_id, status="failed", retry_count=1, error_message=str(exc))
+            self.db.log_event("ERROR", "pipeline", f"Sharma Niwas Ep {episode_number} failed", {"error": str(exc)})
+            self._notify("Pipeline Failed", f"Sharma Niwas Ep {episode_number}: {exc}")
             return self.db.get_job(job_id) or {}

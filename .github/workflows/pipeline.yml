@@ -2,20 +2,26 @@ name: DramaUnwind Studio Autonomous Pipeline
 
 on:
   schedule:
-    # 11:30 UTC = 5:00 PM IST daily (generates & schedules 7:00 PM IST Short ahead of time)
-    - cron: "30 11 * * *"
-    # 14:00 UTC = 7:30 PM IST Sundays (prepares Sunday 9:00 PM IST Science crossover Short)
-    - cron: "0 14 * * 0"
+    # Twice daily for 50 days = 100 episodes of Sharma Niwas:
+    # 05:00 UTC = 10:30 AM IST (prepares & schedules 1:00 PM IST slot)
+    - cron: "0 5 * * *"
+    # 11:00 UTC = 4:30 PM IST (prepares & schedules 7:00 PM IST slot)
+    - cron: "0 11 * * *"
   workflow_dispatch:
     inputs:
+      episode_number:
+        description: "Sharma Niwas episode number (0 = auto next sequential Ep 1-100)"
+        required: true
+        default: "0"
+        type: string
       category:
-        description: "Division to produce (auto uses schedule_config.json)"
+        description: "Fallback division if running standalone (auto uses schedule_config.json)"
         required: true
         default: "auto"
         type: choice
         options: ["auto", "mythology", "mystery", "comedy", "science"]
       topic_seed:
-        description: "Optional custom Hinglish topic"
+        description: "Optional custom Hinglish topic (standalone mode)"
         required: false
         default: ""
       allow_upload:
@@ -60,7 +66,7 @@ jobs:
           curl -L -sS -o data/models/piper/hi_IN-rohan-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx
           curl -L -sS -o data/models/piper/hi_IN-rohan-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx.json
 
-      - name: Restore persistent automation state (DB + docs/state.json)
+      - name: Restore persistent automation state (DB)
         run: |
           git fetch origin automation-state || true
           if git show-ref --verify --quiet refs/remotes/origin/automation-state; then
@@ -82,7 +88,13 @@ jobs:
           NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
         run: |
           ARGS=(--sync-schedule --sync-analytics --export-state docs/state.json)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.category }}" != "auto" ]; then
+          EP_NUM="${{ inputs.episode_number }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$EP_NUM" ] && [ "$EP_NUM" != "0" ]; then
+            ARGS+=(--episode "$EP_NUM")
+            if [ "${{ inputs.allow_upload }}" = "false" ]; then
+              ARGS+=(--no-upload)
+            fi
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.category }}" != "auto" ]; then
             ARGS+=(--category "${{ inputs.category }}")
             if [ -n "${{ inputs.topic_seed }}" ]; then
               ARGS+=(--topic "${{ inputs.topic_seed }}")
@@ -110,13 +122,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Update docs/state.json on current branch for GitHub Pages
           if [ -f docs/state.json ]; then
             git add -f docs/state.json
             git diff --cached --quiet || (git commit -m "chore: update dashboard state [skip ci]" && git push)
           fi
 
-          # Save SQLite DB cleanly on dedicated automation-state branch
           if [ -f data/dramaunwind.db ]; then
             mkdir -p /tmp/state_backup
             cp data/dramaunwind.db /tmp/state_backup/dramaunwind.db

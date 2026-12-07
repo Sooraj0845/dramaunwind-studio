@@ -113,7 +113,7 @@ class AutomationScheduler:
         self._thread: Optional[threading.Thread] = None
 
     def run_tick(self, allow_upload: bool = True) -> Dict[str, Any]:
-        """Resume interrupted jobs and trigger the next scheduled slot if missing."""
+        """Resume interrupted jobs and trigger the next scheduled slot (Sharma Niwas 2/day or standard)."""
         resumed = self.orchestrator.resume_pending_jobs(allow_upload=allow_upload)
         cfg = self.db.get_setting("schedule_config", {})
         if not cfg.get("automation_enabled", False):
@@ -123,14 +123,39 @@ class AutomationScheduler:
         if not slots:
             return {"resumed": resumed, "triggered_new": False, "reason": "no_slots_configured"}
 
-        next_slot = slots[0]
-        existing = self.db.list_jobs(limit=30)
-        already_queued = any(
-            j["scheduled_publish_at"] == next_slot["publish_at_utc"] and j["category"] == next_slot["category"]
-            for j in existing
-        )
-        if already_queued:
-            return {"resumed": resumed, "triggered_new": False, "reason": "next_slot_already_prepared"}
+        existing = self.db.list_jobs(limit=60)
+        # Pick the earliest upcoming slot that does not yet have a completed/ready job
+        next_slot = None
+        for candidate in slots:
+            taken = any(
+                j["scheduled_publish_at"] == candidate["publish_at_utc"]
+                and j["status"] in ("completed", "ready_for_upload", "in_progress", "queued")
+                for j in existing
+            )
+            if not taken:
+                next_slot = candidate
+                break
+
+        if next_slot is None:
+            return {"resumed": resumed, "triggered_new": False, "reason": "all_upcoming_slots_prepared"}
+
+        if cfg.get("series_mode") == "sharma_niwas":
+            next_ep = int(self.db.get_setting("sharma_niwas_next_ep", 1))
+            if next_ep > 100:
+                return {"resumed": resumed, "triggered_new": False, "reason": "sharma_niwas_100_episodes_completed"}
+            job = self.orchestrator.run_sharma_niwas_episode(
+                episode_number=next_ep,
+                scheduled_publish_at_utc=next_slot["publish_at_utc"],
+                allow_upload=allow_upload,
+            )
+            return {
+                "resumed": resumed,
+                "triggered_new": True,
+                "series": "sharma_niwas",
+                "episode": next_ep,
+                "job_uid": job.get("job_uid"),
+                "status": job.get("status"),
+            }
 
         job = self.orchestrator.create_and_run_job(
             category=next_slot["category"],
@@ -162,6 +187,7 @@ class AutomationScheduler:
 def main() -> None:
     parser = argparse.ArgumentParser(description="DramaUnwind Studio Scheduler CLI")
     parser.add_argument("--once", action="store_true", help="Run one scheduled tick.")
+    parser.add_argument("--episode", type=int, default=0, help="Run a specific Sharma Niwas episode (1-100).")
     parser.add_argument("--category", choices=("mythology", "mystery", "comedy", "science"), help="Force-run a specific category.")
     parser.add_argument("--topic", default=None, help="Optional topic seed for manual run.")
     parser.add_argument("--no-upload", action="store_true", help="Produce & QC without uploading to YouTube.")
@@ -178,7 +204,17 @@ def main() -> None:
     allow_upload = not args.no_upload
     scheduler = AutomationScheduler(settings, db)
 
-    if args.category:
+    if args.episode > 0:
+        cfg = db.get_setting("schedule_config", {})
+        slots = compute_next_publish_slots(cfg, tz_name=settings.youtube_default_timezone)
+        pub_utc = slots[0]["publish_at_utc"] if slots else "2099-01-01T13:30:00Z"
+        result = scheduler.orchestrator.run_sharma_niwas_episode(
+            episode_number=args.episode,
+            scheduled_publish_at_utc=pub_utc,
+            allow_upload=allow_upload,
+        )
+        print(json.dumps({"manual_episode": args.episode, "job_uid": result.get("job_uid"), "status": result.get("status")}))
+    elif args.category:
         cfg = db.get_setting("schedule_config", {})
         slots = compute_next_publish_slots(cfg, tz_name=settings.youtube_default_timezone)
         match = next((s for s in slots if s["category"] == args.category), slots[0] if slots else None)

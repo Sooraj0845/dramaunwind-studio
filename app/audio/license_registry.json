@@ -26,6 +26,14 @@
       "approved_for_monetization": true
     },
     {
+      "id": "synth_sitcom_bed",
+      "category": "sitcom",
+      "source": "DramaUnwind Procedural Audio Synthesizer (Original Code)",
+      "license": "CC0-1.0 / Original Work",
+      "attribution_required": false,
+      "approved_for_monetization": true
+    },
+    {
       "id": "synth_science_bed",
       "category": "science",
       "source": "DramaUnwind Procedural Audio Synthesizer (Original Code)",

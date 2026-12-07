@@ -1,17 +1,24 @@
 {
   "automation_enabled": true,
-  "publish_time_ist": "19:00",
-  "weekly_target": 8,
-  "min_duration_sec": 35,
+  "series_mode": "sharma_niwas",
+  "publish_time_ist": "13:00",
+  "weekly_target": 14,
+  "min_duration_sec": 45,
   "max_duration_sec": 58,
   "weekly_slots": [
-    { "day": "Monday", "category": "mythology", "time_ist": "19:00" },
-    { "day": "Tuesday", "category": "mystery", "time_ist": "19:00" },
+    { "day": "Monday", "category": "comedy", "time_ist": "13:00" },
+    { "day": "Monday", "category": "comedy", "time_ist": "19:00" },
+    { "day": "Tuesday", "category": "comedy", "time_ist": "13:00" },
+    { "day": "Tuesday", "category": "comedy", "time_ist": "19:00" },
+    { "day": "Wednesday", "category": "comedy", "time_ist": "13:00" },
     { "day": "Wednesday", "category": "comedy", "time_ist": "19:00" },
-    { "day": "Thursday", "category": "science", "time_ist": "19:00" },
-    { "day": "Friday", "category": "mythology", "time_ist": "19:00" },
-    { "day": "Saturday", "category": "mystery", "time_ist": "19:00" },
-    { "day": "Sunday", "category": "comedy", "time_ist": "19:00" },
-    { "day": "Sunday", "category": "science", "time_ist": "21:00" }
+    { "day": "Thursday", "category": "comedy", "time_ist": "13:00" },
+    { "day": "Thursday", "category": "comedy", "time_ist": "19:00" },
+    { "day": "Friday", "category": "comedy", "time_ist": "13:00" },
+    { "day": "Friday", "category": "comedy", "time_ist": "19:00" },
+    { "day": "Saturday", "category": "comedy", "time_ist": "13:00" },
+    { "day": "Saturday", "category": "comedy", "time_ist": "19:00" },
+    { "day": "Sunday", "category": "comedy", "time_ist": "13:00" },
+    { "day": "Sunday", "category": "comedy", "time_ist": "19:00" }
   ]
 }

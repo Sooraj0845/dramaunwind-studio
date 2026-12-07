@@ -10,10 +10,31 @@ import sys
 import wave
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List
+from typing import Dict, List, Tuple
 
 from app.config import Settings
+from app.data import EpisodeSpec
 from app.db import Database
+from app.providers.sharma_niwas_renderer import BeatTiming
+
+
+CHARACTER_VOICE_PITCH: Dict[str, Tuple[float, float]] = {
+    # (pitch_factor, extra_speed)
+    "Ramesh": (0.93, 1.03),
+    "Seth": (0.88, 0.98),
+    "Tripathi": (0.95, 1.02),
+    "Iyer": (0.97, 1.04),
+    "Pintu": (1.01, 1.06),
+    "Raju": (1.03, 1.06),
+    "Sunita": (1.08, 1.03),
+    "Pinky": (1.12, 1.04),
+    "Tanya": (1.09, 1.03),
+    "Ria": (1.14, 1.06),
+    "Dadi": (1.06, 0.96),
+    "Golu": (1.22, 1.05),
+    "Moti": (1.16, 1.05),
+    "Narrator": (1.00, 1.02),
+}
 
 
 @dataclass
@@ -259,3 +280,105 @@ class VoiceoverGenerator:
                 errors.append(f"windows_sapi: {exc}")
 
         raise RuntimeError("No working free TTS provider produced valid audio. Errors: " + " | ".join(errors))
+
+    def _apply_character_voice(self, src_wav: Path, dst_wav: Path, speaker: str) -> float:
+        pitch, speed = CHARACTER_VOICE_PITCH.get(speaker, (1.0, 1.02))
+        tempo = max(0.55, min(1.8, speed / max(pitch, 0.6)))
+        af = f"asetrate=24000*{pitch:.3f},aresample=24000,atempo={tempo:.3f},loudnorm=I=-15:TP=-1.5:LRA=9"
+        cmd = [
+            self.ffmpeg_exe,
+            "-y",
+            "-i",
+            str(src_wav),
+            "-af",
+            af,
+            "-ac",
+            "1",
+            "-ar",
+            "24000",
+            "-sample_fmt",
+            "s16",
+            str(dst_wav),
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        if proc.returncode != 0:
+            raise RuntimeError(f"Character voice modulation failed: {proc.stderr[-250:]}")
+        return _wav_duration(dst_wav)
+
+    def synthesize_episode_dialogue(
+        self, episode: EpisodeSpec, work_dir: Path, target_min_sec: float = 45.5, target_max_sec: float = 57.0
+    ) -> Tuple[VoiceoverResult, List[BeatTiming], float]:
+        """Synthesize per-character Hindi dialogue lines and pad comic pauses to 45-58s."""
+        lines_dir = work_dir / "lines"
+        lines_dir.mkdir(parents=True, exist_ok=True)
+        line_wavs: List[Path] = []
+        raw_durs: List[float] = []
+        used_provider = "unknown"
+
+        for idx, beat in enumerate(episode["beats"], start=1):
+            raw_wav = lines_dir / f"line_{idx:02d}_raw.wav"
+            styled_wav = lines_dir / f"line_{idx:02d}_{beat['speaker']}.wav"
+            vo = self.generate(beat["hindi"], raw_wav, category="comedy")
+            used_provider = vo.provider_used
+            dur = self._apply_character_voice(raw_wav, styled_wav, beat["speaker"])
+            line_wavs.append(styled_wav)
+            raw_durs.append(dur)
+
+        # Target 45–58s Shorts window: insert natural comic reaction pauses + freeze-frame outro
+        speech_sum = sum(raw_durs)
+        freeze_tail = 4.0
+        desired_total = max(target_min_sec, min(target_max_sec, speech_sum + len(raw_durs) * 0.65 + freeze_tail))
+        gap_budget = max(0.0, desired_total - speech_sum - freeze_tail)
+        per_gap = min(2.8, max(0.28, gap_budget / max(len(raw_durs), 1)))
+        remaining_pad = max(0.0, desired_total - speech_sum - freeze_tail - per_gap * len(raw_durs))
+        freeze_tail = min(8.0, freeze_tail + remaining_pad)
+
+        # Stitch audio segments cleanly at 24kHz mono PCM
+        combined_wav = work_dir / "voiceover.wav"
+        sr = 24000
+        chunks: List[bytes] = []
+        timings: List[BeatTiming] = []
+        cursor = 0.0
+        gap_bytes = b"\x00" * (int(round(per_gap * sr)) * 2)
+
+        for idx, (beat, wav_p, line_dur) in enumerate(zip(episode["beats"], line_wavs, raw_durs), start=1):
+            with wave.open(str(wav_p), "rb") as wf:
+                frames = wf.readframes(wf.getnframes())
+            start_s = round(cursor, 2)
+            end_s = round(cursor + line_dur, 2)
+            timings.append(
+                BeatTiming(
+                    index=idx,
+                    speaker=beat["speaker"],
+                    hindi=beat["hindi"],
+                    sfx=beat["sfx"],
+                    reaction=beat["reaction"],
+                    start_sec=start_s,
+                    end_sec=end_s,
+                )
+            )
+            chunks.append(frames)
+            chunks.append(gap_bytes)
+            cursor += line_dur + (len(gap_bytes) / 2.0 / sr)
+
+        # Append freeze-frame outro silence so audio matches total video length cleanly
+        tail_bytes = b"\x00" * (int(round(freeze_tail * sr)) * 2)
+        chunks.append(tail_bytes)
+        total_dur = round(cursor + freeze_tail, 2)
+
+        with wave.open(str(combined_wav), "wb") as out_wf:
+            out_wf.setnchannels(1)
+            out_wf.setsampwidth(2)
+            out_wf.setframerate(sr)
+            out_wf.writeframes(b"".join(chunks))
+
+        return (
+            VoiceoverResult(
+                audio_path=combined_wav,
+                duration_sec=total_dur,
+                provider_used=used_provider,
+                sample_rate=sr,
+            ),
+            timings,
+            total_dur,
+        )

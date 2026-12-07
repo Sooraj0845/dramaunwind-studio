@@ -12,7 +12,9 @@ from pathlib import Path
 from typing import Dict, List
 
 from app.audio.sfx_and_music import synthesize_music_bed, synthesize_sfx
+from app.data import EpisodeSpec
 from app.providers.script_providers import GeneratedScript
+from app.providers.sharma_niwas_renderer import BeatTiming
 from app.providers.visual_providers import SceneVisualAsset
 
 
@@ -253,4 +255,92 @@ def render_short_video(
         "media_info": final_info,
         "music_license": music_meta,
         "style_profile": script.category,
+    }
+
+
+def render_sharma_niwas_episode(
+    episode: EpisodeSpec,
+    timings: List[BeatTiming],
+    total_duration_sec: float,
+    visual_mp4: Path,
+    voiceover_wav: Path,
+    subtitle_ass: Path,
+    out_mp4: Path,
+    work_dir: Path,
+) -> Dict[str, object]:
+    """Assemble Sharma Niwas 2D sitcom video with synced character Hindi, meme SFX, music bed, and captions."""
+    ffmpeg_exe = resolve_ffmpeg_exe()
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    music_wav = work_dir / "music_bed.wav"
+    music_meta = synthesize_music_bed("sitcom", total_duration_sec + 1.0, music_wav)
+
+    cmd: List[str] = [ffmpeg_exe, "-y", "-i", str(visual_mp4), "-i", str(voiceover_wav), "-i", str(music_wav)]
+    sfx_inputs: List[tuple[int, float]] = []
+    for bt in timings:
+        if bt.sfx and bt.sfx != "none":
+            sfx_path = work_dir / f"sfx_{bt.index}_{bt.sfx}.wav"
+            synthesize_sfx(bt.sfx, sfx_path)
+            sfx_idx = 3 + len(sfx_inputs)
+            cmd.extend(["-i", str(sfx_path)])
+            # Place impact/punchline SFX right at end of punchline or reaction start
+            trigger_sec = bt.start_sec if bt.sfx in ("whoosh", "whistle_blow") else max(0.1, bt.end_sec - 0.15)
+            sfx_inputs.append((sfx_idx, trigger_sec))
+
+    escaped_ass = _escape_ffmpeg_filter_path(subtitle_ass)
+    filter_parts: List[str] = [
+        f"[0:v]scale=1080:1920,fps=30,eq=contrast=1.06:saturation=1.18:brightness=0.02,ass='{escaped_ass}'[vout]",
+        "[1:a]aresample=44100,highpass=f=85,acompressor=threshold=-18dB:ratio=3:attack=5:release=60,volume=1.38[voice]",
+        "[2:a]aresample=44100,volume=0.08[music]",
+    ]
+    mix_inputs = "[voice][music]"
+    mix_count = 2
+    for idx, (sfx_idx, start_sec) in enumerate(sfx_inputs):
+        delay_ms = max(0, int(round(start_sec * 1000)))
+        filter_parts.append(f"[{sfx_idx}:a]aresample=44100,adelay={delay_ms}|{delay_ms},volume=0.28[sfx{idx}]")
+        mix_inputs += f"[sfx{idx}]"
+        mix_count += 1
+
+    filter_parts.append(
+        f"{mix_inputs}amix=inputs={mix_count}:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
+    )
+
+    cmd.extend(
+        [
+            "-filter_complex",
+            ";".join(filter_parts),
+            "-map",
+            "[vout]",
+            "-map",
+            "[aout]",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "20",
+            "-pix_fmt",
+            "yuv420p",
+            "-r",
+            "30",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-movflags",
+            "+faststart",
+            "-shortest",
+            str(out_mp4),
+        ]
+    )
+
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+    if proc.returncode != 0 or not out_mp4.exists():
+        raise RuntimeError(f"Sharma Niwas FFmpeg render failed: {proc.stderr[-600:]}")
+
+    final_info = probe_media_info(out_mp4, ffmpeg_exe)
+    return {
+        "video_path": str(out_mp4),
+        "media_info": final_info,
+        "music_license": music_meta,
+        "style_profile": "sitcom",
     }

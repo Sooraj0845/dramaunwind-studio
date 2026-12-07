@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List
 
+from app.data import EpisodeSpec
+from app.providers.sharma_niwas_renderer import BeatTiming
 from app.providers.script_providers import GeneratedScript
 
 
@@ -100,4 +102,55 @@ def write_subtitles(script: GeneratedScript, total_audio_duration: float, out_di
     ass_path = out_dir / "subtitles.ass"
     ass_path.write_text(ass_header + "\n".join(ass_events) + "\n", encoding="utf-8")
 
+    return {"srt": srt_path, "ass": ass_path}
+
+
+def write_episode_subtitles(
+    episode: EpisodeSpec, timings: List[BeatTiming], total_duration_sec: float, out_dir: Path
+) -> Dict[str, Path]:
+    """Write exact millisecond-synced Hindi captions + Next Episode freeze-frame caption."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cues: List[SubtitleCue] = [
+        SubtitleCue(index=bt.index, start_sec=bt.start_sec, end_sec=bt.end_sec, text=bt.hindi)
+        for bt in timings
+    ]
+    freeze_start = max(total_duration_sec - 4.0, (timings[-1].end_sec + 0.05) if timings else 0.0)
+    if freeze_start < total_duration_sec - 0.5:
+        cues.append(
+            SubtitleCue(
+                index=len(cues) + 1,
+                start_sec=round(freeze_start, 2),
+                end_sec=round(total_duration_sec - 0.1, 2),
+                text=episode["next_hook"],
+            )
+        )
+
+    srt_lines = [
+        f"{c.index}\n{_fmt_srt_time(c.start_sec)} --> {_fmt_srt_time(c.end_sec)}\n{c.text}\n"
+        for c in cues
+    ]
+    srt_path = out_dir / "subtitles.srt"
+    srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
+
+    style_line = ASS_STYLE_MAP["comedy"]
+    ass_header = (
+        "[Script Info]\n"
+        "ScriptType: v4.00+\n"
+        "PlayResX: 1080\n"
+        "PlayResY: 1920\n"
+        "WrapStyle: 2\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
+        "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        f"{style_line}\n\n"
+        "[Events]\n"
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+    )
+    ass_events = [
+        f"Dialogue: 0,{_fmt_ass_time(c.start_sec)},{_fmt_ass_time(c.end_sec)},Default,,0,0,0,,{c.text}"
+        for c in cues
+    ]
+    ass_path = out_dir / "subtitles.ass"
+    ass_path.write_text(ass_header + "\n".join(ass_events) + "\n", encoding="utf-8")
     return {"srt": srt_path, "ass": ass_path}

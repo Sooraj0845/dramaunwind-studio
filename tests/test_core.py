@@ -14,8 +14,10 @@ import numpy as np
 
 from app.audio.sfx_and_music import LicenseRegistry, synthesize_music_bed, synthesize_sfx
 from app.config import Settings
+from app.data import get_all_episodes, get_episode
 from app.db import Database
-from app.providers.script_providers import CATEGORIES, ScriptGenerator
+from app.providers.script_providers import CATEGORIES, GeneratedScript, SceneSpec, ScriptGenerator
+from app.providers.sharma_niwas_renderer import BeatTiming, render_episode_thumbnail, render_episode_visuals
 from app.providers.tts_providers import _prepare_hindi_tts_text
 from app.providers.visual_providers import Animated2DSceneEngine, ProceduralCinemaEngine
 from app.qc.validator import run_quality_checks
@@ -24,8 +26,8 @@ from app.scheduler.runner import (
     export_public_state,
     sync_repo_schedule_config,
 )
-from app.video.renderer import render_short_video
-from app.video.subtitles import write_subtitles
+from app.video.renderer import render_short_video, render_sharma_niwas_episode
+from app.video.subtitles import write_episode_subtitles, write_subtitles
 from app.youtube.uploader import YouTubeUploader
 
 
@@ -197,6 +199,86 @@ class DramaUnwindCoreTests(unittest.TestCase):
             self.assertNotIn("SUPER_SECRET_REFRESH_TOKEN", raw_exported)
             parsed = json.loads(raw_exported)
             self.assertTrue(parsed["youtube"]["authorized"])
+
+    def test_sharma_niwas_all_100_episodes_complete(self) -> None:
+        episodes = get_all_episodes()
+        self.assertEqual([e["ep"] for e in episodes], list(range(1, 101)))
+        titles = {e["title"] for e in episodes}
+        self.assertEqual(len(titles), 100)
+        for ep in episodes:
+            self.assertGreaterEqual(len(ep["beats"]), 5)
+            self.assertTrue(ep["next_hook"].startswith("Next:"))
+            for beat in ep["beats"]:
+                self.assertRegex(beat["hindi"], r"[\u0900-\u097F]")
+        ep100 = get_episode(100)
+        self.assertEqual(ep100["arc"], 5)
+
+    def test_sharma_niwas_2d_sitcom_render_and_qc(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            work_dir = root / "ep1"
+            ep1 = get_episode(1)
+            total_dur = 46.0
+            timings = []
+            cursor = 0.0
+            step = (total_dur - 4.0) / len(ep1["beats"])
+            for idx, b in enumerate(ep1["beats"], start=1):
+                timings.append(
+                    BeatTiming(
+                        index=idx,
+                        speaker=b["speaker"],
+                        hindi=b["hindi"],
+                        sfx=b["sfx"],
+                        reaction=b["reaction"],
+                        start_sec=round(cursor, 2),
+                        end_sec=round(cursor + step - 0.3, 2),
+                    )
+                )
+                cursor += step
+
+            voice_wav = _create_test_voice_wav(work_dir / "voiceover.wav", duration_sec=total_dur)
+            sub_paths = write_episode_subtitles(ep1, timings, total_dur, work_dir / "subtitles")
+            vis_mp4 = render_episode_visuals(ep1, timings, total_dur, work_dir / "visual_2d.mp4")
+            thumb = render_episode_thumbnail(ep1, work_dir / "thumbnail.png")
+            self.assertTrue(thumb.exists())
+
+            final_mp4 = work_dir / "ep01_final.mp4"
+            render_meta = render_sharma_niwas_episode(
+                episode=ep1,
+                timings=timings,
+                total_duration_sec=total_dur,
+                visual_mp4=vis_mp4,
+                voiceover_wav=voice_wav,
+                subtitle_ass=sub_paths["ass"],
+                out_mp4=final_mp4,
+                work_dir=work_dir,
+            )
+            script = GeneratedScript(
+                category="comedy",
+                topic_seed="Sharma Niwas Ep 1",
+                title=f"Sharma Niwas {ep1['title']}",
+                hook=ep1["hook"],
+                scenes=[
+                    SceneSpec(i, b["hindi"], b["hindi"], "2d", "zoom_in", b["sfx"], step)
+                    for i, b in enumerate(ep1["beats"], start=1)
+                ],
+                description="Sharma Niwas Ep 1",
+                hashtags=["#Shorts", "#SharmaNiwas"],
+                thumbnail_concept="2D sitcom",
+                fiction_disclaimer="Original 2D sitcom",
+                provider_used="sharma_niwas_ep_001",
+            )
+            qc = run_quality_checks(
+                video_path=final_mp4,
+                subtitle_srt=sub_paths["srt"],
+                script=script,
+                music_asset_id=render_meta["music_license"]["asset_id"],
+                min_duration_sec=40.0,
+                max_duration_sec=60.0,
+            )
+            self.assertTrue(qc.passed, msg=f"QC failures: {qc.failures}")
+            self.assertEqual(qc.metrics["width"], 1080)
+            self.assertEqual(qc.metrics["height"], 1920)
 
 
 if __name__ == "__main__":
