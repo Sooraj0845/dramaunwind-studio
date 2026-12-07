@@ -6,8 +6,8 @@ __pycache__/
 *.pyo
 *.db
 *.db-journal
-data/
-renders/
+/data/
+/renders/
 *.mp4
 *.wav
 *.mp3
