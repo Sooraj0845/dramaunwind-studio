@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-07T10:29:03.028560+00:00",
+  "generated_at_utc": "2026-12-07T16:27:56.177275+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -45,20 +45,36 @@
   },
   "schedule": {
     "automation_enabled": true,
-    "publish_time_ist": "19:00",
-    "weekly_target": 8,
-    "min_duration_sec": 35,
+    "series_mode": "sharma_niwas",
+    "publish_time_ist": "13:00",
+    "weekly_target": 14,
+    "min_duration_sec": 45,
     "max_duration_sec": 58,
     "weekly_slots": [
       {
         "day": "Monday",
-        "category": "mythology",
+        "category": "comedy",
+        "time_ist": "13:00"
+      },
+      {
+        "day": "Monday",
+        "category": "comedy",
         "time_ist": "19:00"
       },
       {
         "day": "Tuesday",
-        "category": "mystery",
+        "category": "comedy",
+        "time_ist": "13:00"
+      },
+      {
+        "day": "Tuesday",
+        "category": "comedy",
         "time_ist": "19:00"
+      },
+      {
+        "day": "Wednesday",
+        "category": "comedy",
+        "time_ist": "13:00"
       },
       {
         "day": "Wednesday",
@@ -67,43 +83,64 @@
       },
       {
         "day": "Thursday",
-        "category": "science",
+        "category": "comedy",
+        "time_ist": "13:00"
+      },
+      {
+        "day": "Thursday",
+        "category": "comedy",
         "time_ist": "19:00"
       },
       {
         "day": "Friday",
-        "category": "mythology",
+        "category": "comedy",
+        "time_ist": "13:00"
+      },
+      {
+        "day": "Friday",
+        "category": "comedy",
         "time_ist": "19:00"
       },
       {
         "day": "Saturday",
-        "category": "mystery",
-        "time_ist": "19:00"
+        "category": "comedy",
+        "time_ist": "13:00"
       },
       {
-        "day": "Sunday",
+        "day": "Saturday",
         "category": "comedy",
         "time_ist": "19:00"
       },
       {
         "day": "Sunday",
-        "category": "science",
-        "time_ist": "21:00"
+        "category": "comedy",
+        "time_ist": "13:00"
+      },
+      {
+        "day": "Sunday",
+        "category": "comedy",
+        "time_ist": "19:00"
       }
     ]
   },
   "upcoming_calendar": [
     {
-      "day": "Monday",
-      "category": "mythology",
-      "publish_at_ist": "2026-12-07T19:00:00+05:30",
-      "publish_at_utc": "2026-12-07T13:30:00Z"
+      "day": "Tuesday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-08T13:00:00+05:30",
+      "publish_at_utc": "2026-12-08T07:30:00Z"
     },
     {
       "day": "Tuesday",
-      "category": "mystery",
+      "category": "comedy",
       "publish_at_ist": "2026-12-08T19:00:00+05:30",
       "publish_at_utc": "2026-12-08T13:30:00Z"
+    },
+    {
+      "day": "Wednesday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-09T13:00:00+05:30",
+      "publish_at_utc": "2026-12-09T07:30:00Z"
     },
     {
       "day": "Wednesday",
@@ -113,21 +150,45 @@
     },
     {
       "day": "Thursday",
-      "category": "science",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-10T13:00:00+05:30",
+      "publish_at_utc": "2026-12-10T07:30:00Z"
+    },
+    {
+      "day": "Thursday",
+      "category": "comedy",
       "publish_at_ist": "2026-12-10T19:00:00+05:30",
       "publish_at_utc": "2026-12-10T13:30:00Z"
     },
     {
       "day": "Friday",
-      "category": "mythology",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-11T13:00:00+05:30",
+      "publish_at_utc": "2026-12-11T07:30:00Z"
+    },
+    {
+      "day": "Friday",
+      "category": "comedy",
       "publish_at_ist": "2026-12-11T19:00:00+05:30",
       "publish_at_utc": "2026-12-11T13:30:00Z"
     },
     {
       "day": "Saturday",
-      "category": "mystery",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-12T13:00:00+05:30",
+      "publish_at_utc": "2026-12-12T07:30:00Z"
+    },
+    {
+      "day": "Saturday",
+      "category": "comedy",
       "publish_at_ist": "2026-12-12T19:00:00+05:30",
       "publish_at_utc": "2026-12-12T13:30:00Z"
+    },
+    {
+      "day": "Sunday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-13T13:00:00+05:30",
+      "publish_at_utc": "2026-12-13T07:30:00Z"
     },
     {
       "day": "Sunday",
@@ -136,13 +197,40 @@
       "publish_at_utc": "2026-12-13T13:30:00Z"
     },
     {
-      "day": "Sunday",
-      "category": "science",
-      "publish_at_ist": "2026-12-13T21:00:00+05:30",
-      "publish_at_utc": "2026-12-13T15:30:00Z"
+      "day": "Monday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-14T13:00:00+05:30",
+      "publish_at_utc": "2026-12-14T07:30:00Z"
+    },
+    {
+      "day": "Monday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-14T19:00:00+05:30",
+      "publish_at_utc": "2026-12-14T13:30:00Z"
     }
   ],
   "jobs": [
+    {
+      "id": 8,
+      "job_uid": "sn-ep001-e8248c",
+      "category": "comedy",
+      "scheduled_publish_at": "2026-12-08T07:30:00Z",
+      "status": "completed",
+      "current_stage": "scheduled_public",
+      "story_id": 8,
+      "voice_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep001-e8248c/voiceover.wav",
+      "subtitle_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep001-e8248c/subtitles/subtitles.srt",
+      "visual_manifest_json": null,
+      "video_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep001-e8248c/sn-ep001-e8248c_final.mp4",
+      "qc_report_json": "{\"passed\": true, \"checks\": {\"file_exists\": true, \"has_video_stream\": true, \"has_audio_stream\": true, \"resolution_1080x1920\": true, \"aspect_ratio_9_16\": true, \"duration_valid\": true, \"audio_not_silent\": true, \"visual_continuity\": true, \"subtitles_valid\": true, \"fiction_disclaimer_present\": true, \"audio_license_approved\": true}, \"failures\": [], \"metrics\": {\"duration_sec\": 45.5, \"width\": 1080, \"height\": 1920, \"mean_volume_db\": -15.4, \"subtitle_cues\": 8, \"decoded_frame_count\": 1365}}",
+      "youtube_video_id": "nEpeV9hCyME",
+      "youtube_url": "https://www.youtube.com/shorts/nEpeV9hCyME",
+      "upload_hash": "ce0715e7399334b2e1a69ecbac771852562e076f137d19a929f62c08839ff739",
+      "retry_count": 0,
+      "error_message": null,
+      "created_at": "2026-12-07T16:27:32.693002+00:00",
+      "updated_at": "2026-12-07T16:27:55.743280+00:00"
+    },
     {
       "id": 7,
       "job_uid": "du-66949d6ca9",
@@ -295,29 +383,101 @@
     {
       "provider": "youtube_upload",
       "usage_date": "2026-12-07",
-      "request_count": 1,
+      "request_count": 2,
       "daily_limit": 5
     }
   ],
   "analytics": [
     {
-      "id": 3,
+      "id": 6,
       "youtube_video_id": "GIen9kUqSVY",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-07T10:29:02.857661+00:00"
+      "captured_at": "2026-12-07T16:27:55.981660+00:00"
     },
     {
-      "id": 2,
+      "id": 5,
       "youtube_video_id": "TqXU6QtXnx8",
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "captured_at": "2026-12-07T16:27:55.980972+00:00"
+    },
+    {
+      "id": 4,
+      "youtube_video_id": "nEpeV9hCyME",
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-07T10:29:02.854486+00:00"
+      "captured_at": "2026-12-07T16:27:55.980007+00:00"
     }
   ],
   "logs": [
+    {
+      "id": 29,
+      "level": "INFO",
+      "component": "notifier",
+      "message": "Sharma Niwas Scheduled: Ep 1 – Naya Kirayedaar -> https://www.youtube.com/shorts/nEpeV9hCyME",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:27:55.745760+00:00"
+    },
+    {
+      "id": 28,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:27:35.510880+00:00"
+    },
+    {
+      "id": 27,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:27:35.184406+00:00"
+    },
+    {
+      "id": 26,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:27:34.896035+00:00"
+    },
+    {
+      "id": 25,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:27:34.459634+00:00"
+    },
+    {
+      "id": 24,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:27:34.054406+00:00"
+    },
+    {
+      "id": 23,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:27:33.721957+00:00"
+    },
+    {
+      "id": 22,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-07T16:27:33.320722+00:00"
+    },
     {
       "id": 21,
       "level": "INFO",
