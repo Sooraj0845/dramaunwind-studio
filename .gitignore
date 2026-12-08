@@ -9,6 +9,8 @@ __pycache__/
 /data/
 /renders/
 *.mp4
+!assets/flow_clips/**/*.mp4
+!assets/flow_clips/*.mp4
 *.wav
 *.mp3
 *.onnx
