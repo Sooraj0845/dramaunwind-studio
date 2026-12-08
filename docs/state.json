@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T10:05:19.600988+00:00",
+  "generated_at_utc": "2026-12-08T10:40:20.330041+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -211,6 +211,27 @@
     }
   ],
   "jobs": [
+    {
+      "id": 11,
+      "job_uid": "sn-ep001-944884",
+      "category": "comedy",
+      "scheduled_publish_at": "2026-12-08T13:30:00Z",
+      "status": "completed",
+      "current_stage": "scheduled_public",
+      "story_id": 8,
+      "voice_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep001-944884/voiceover.wav",
+      "subtitle_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep001-944884/subtitles/subtitles.srt",
+      "visual_manifest_json": null,
+      "video_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep001-944884/sn-ep001-944884_final.mp4",
+      "qc_report_json": "{\"passed\": true, \"checks\": {\"file_exists\": true, \"has_video_stream\": true, \"has_audio_stream\": true, \"resolution_1080x1920\": true, \"aspect_ratio_9_16\": true, \"duration_valid\": true, \"audio_not_silent\": true, \"visual_continuity\": true, \"subtitles_valid\": true, \"fiction_disclaimer_present\": true, \"audio_license_approved\": true}, \"failures\": [], \"metrics\": {\"duration_sec\": 56.7, \"width\": 1080, \"height\": 1920, \"mean_volume_db\": -16.2, \"subtitle_cues\": 8, \"decoded_frame_count\": 1701}}",
+      "youtube_video_id": "BMXThvCHwtA",
+      "youtube_url": "https://www.youtube.com/shorts/BMXThvCHwtA",
+      "upload_hash": "1776e1b331dffdc67c0ce7b1dbc09f31de9672111f45613a0e06b0dbb69a4942",
+      "retry_count": 0,
+      "error_message": null,
+      "created_at": "2026-12-08T10:39:31.414165+00:00",
+      "updated_at": "2026-12-08T10:40:19.821485+00:00"
+    },
     {
       "id": 10,
       "job_uid": "sn-ep003-bbb0d8",
@@ -432,11 +453,43 @@
     {
       "provider": "youtube_upload",
       "usage_date": "2026-12-08",
-      "request_count": 1,
+      "request_count": 2,
       "daily_limit": 5
     }
   ],
   "analytics": [
+    {
+      "id": 19,
+      "youtube_video_id": "TqXU6QtXnx8",
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "captured_at": "2026-12-08T10:40:20.103881+00:00"
+    },
+    {
+      "id": 18,
+      "youtube_video_id": "nEpeV9hCyME",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "captured_at": "2026-12-08T10:40:20.092241+00:00"
+    },
+    {
+      "id": 17,
+      "youtube_video_id": "ENGrE1xGTWk",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "captured_at": "2026-12-08T10:40:20.077621+00:00"
+    },
+    {
+      "id": 16,
+      "youtube_video_id": "BMXThvCHwtA",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "captured_at": "2026-12-08T10:40:20.067667+00:00"
+    },
     {
       "id": 15,
       "youtube_video_id": "GIen9kUqSVY",
@@ -444,30 +497,6 @@
       "likes": 0,
       "comments": 0,
       "captured_at": "2026-12-08T10:05:19.354649+00:00"
-    },
-    {
-      "id": 14,
-      "youtube_video_id": "TqXU6QtXnx8",
-      "views": 3,
-      "likes": 0,
-      "comments": 0,
-      "captured_at": "2026-12-08T10:05:19.353166+00:00"
-    },
-    {
-      "id": 13,
-      "youtube_video_id": "nEpeV9hCyME",
-      "views": 2,
-      "likes": 0,
-      "comments": 0,
-      "captured_at": "2026-12-08T10:05:19.351823+00:00"
-    },
-    {
-      "id": 12,
-      "youtube_video_id": "ENGrE1xGTWk",
-      "views": 2,
-      "likes": 0,
-      "comments": 0,
-      "captured_at": "2026-12-08T10:05:19.350369+00:00"
     },
     {
       "id": 11,
@@ -479,6 +508,30 @@
     }
   ],
   "logs": [
+    {
+      "id": 52,
+      "level": "INFO",
+      "component": "notifier",
+      "message": "Sharma Niwas Scheduled: Ep 1 – Naya Kirayedaar -> https://www.youtube.com/shorts/BMXThvCHwtA",
+      "details_json": "{}",
+      "created_at": "2026-12-08T10:40:19.824145+00:00"
+    },
+    {
+      "id": 51,
+      "level": "INFO",
+      "component": "sharma_visuals",
+      "message": "Using 7 Flow AI video clip(s) for Ep 1",
+      "details_json": "{}",
+      "created_at": "2026-12-08T10:39:33.868526+00:00"
+    },
+    {
+      "id": 50,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Using native Flow AI dialogue audio + lip-sync for Ep 1 (7 clips, 56.71s)",
+      "details_json": "{}",
+      "created_at": "2026-12-08T10:39:33.723402+00:00"
+    },
     {
       "id": 49,
       "level": "INFO",
@@ -774,30 +827,6 @@
       "message": "Job du-b55b5b3de4 failed",
       "details_json": "{\"error\": \"('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})\"}",
       "created_at": "2026-12-06T17:23:27.339182+00:00"
-    },
-    {
-      "id": 12,
-      "level": "WARN",
-      "component": "script_generator",
-      "message": "Provider gemini_free skipped",
-      "details_json": "{\"error\": \"GEMINI_API_KEY not configured.\"}",
-      "created_at": "2026-12-06T17:23:03.298894+00:00"
-    },
-    {
-      "id": 11,
-      "level": "INFO",
-      "component": "notifier",
-      "message": "Pipeline Failed: Job du-d7b7beddb3: ('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})",
-      "details_json": "{}",
-      "created_at": "2026-12-06T17:18:49.480017+00:00"
-    },
-    {
-      "id": 10,
-      "level": "ERROR",
-      "component": "pipeline",
-      "message": "Job du-d7b7beddb3 failed",
-      "details_json": "{\"error\": \"('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})\"}",
-      "created_at": "2026-12-06T17:18:49.478743+00:00"
     }
   ]
 }
