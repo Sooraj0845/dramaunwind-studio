@@ -59,6 +59,7 @@ class Settings:
 
     visual_provider_order: List[str] = field(default_factory=list)
     flow_clips_dir: Path = Path("./assets/flow_clips")
+    flow_speed_multiplier: float = 1.10
     ai_horde_api_key: str = "0000000000"
     comfyui_url: str = "http://127.0.0.1:8188"
     hf_api_token: str = ""
@@ -123,6 +124,7 @@ class Settings:
                 os.environ.get("VISUAL_PROVIDER_ORDER", "ai_horde,hf_free,animated_2d")
             ),
             flow_clips_dir=resolve_path("FLOW_CLIPS_DIR", "./assets/flow_clips"),
+            flow_speed_multiplier=max(0.85, min(1.35, float(os.environ.get("FLOW_SPEED_MULTIPLIER", "1.10")))),
             ai_horde_api_key=os.environ.get("AI_HORDE_API_KEY", "0000000000"),
             comfyui_url=os.environ.get("COMFYUI_URL", "http://127.0.0.1:8188"),
             hf_api_token=os.environ.get("HF_API_TOKEN", ""),

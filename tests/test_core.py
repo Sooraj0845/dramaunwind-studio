@@ -20,6 +20,8 @@ from app.db import Database
 from app.providers.script_providers import CATEGORIES, GeneratedScript, SceneSpec, ScriptGenerator
 from app.providers.sharma_niwas_renderer import (
     BeatTiming,
+    build_3d_pixar_prompts,
+    build_anime_flow_prompts,
     find_flow_clip_for_beat,
     render_episode_thumbnail,
     render_episode_visuals,
@@ -334,19 +336,29 @@ class DramaUnwindCoreTests(unittest.TestCase):
             ep_dir.mkdir(parents=True, exist_ok=True)
             settings.flow_clips_dir = root / "assets" / "flow_clips"
 
-            # Build 7 synthetic 24fps MP4 clips with native audio (simulating Flow AI Veo audio clips)
+            # Build 7 synthetic 24fps MP4 clips (~7.93s each) with native audio (simulating Flow AI Veo audio clips)
             for idx in range(1, len(ep1["beats"]) + 1):
                 clip_mp4 = ep_dir / f"scene_{idx:02d}.mp4"
                 subprocess.run(
                     [
                         ffmpeg_exe, "-y",
-                        "-f", "lavfi", "-i", "color=c=orange:s=360x640:r=24:d=5.5",
-                        "-f", "lavfi", "-i", f"sine=frequency={220 + idx * 25}:duration=5.5",
+                        "-f", "lavfi", "-i", "color=c=orange:s=360x640:r=24:d=7.93",
+                        "-f", "lavfi", "-i", f"sine=frequency={220 + idx * 25}:duration=7.93",
                         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest",
                         str(clip_mp4),
                     ],
                     capture_output=True, text=True, check=True, timeout=60,
                 )
+
+            self.assertAlmostEqual(settings.flow_speed_multiplier, 1.10, places=2)
+            anime_prompts = build_anime_flow_prompts(ep1)
+            pixar_prompts = build_3d_pixar_prompts(ep1)
+            self.assertEqual(len(anime_prompts), len(ep1["beats"]))
+            self.assertEqual(len(pixar_prompts), len(ep1["beats"]))
+            self.assertIn("Hand-drawn 2D anime comedy illustration", anime_prompts[1]["keyframe_prompt"])
+            self.assertIn("9:16 vertical anime frame", anime_prompts[1]["keyframe_prompt"])
+            self.assertIn("2D anime comedy animation with Hindi lip-sync dialogue", anime_prompts[1]["video_prompt"])
+            self.assertIn(ep1["beats"][0]["hindi"], anime_prompts[1]["video_prompt"])
 
             work_dir = root / "work"
             vo_res, timings, total_dur = VoiceoverGenerator(settings, db, ffmpeg_exe).synthesize_episode_dialogue(
@@ -354,7 +366,9 @@ class DramaUnwindCoreTests(unittest.TestCase):
             )
             self.assertEqual(vo_res.provider_used, "flow_native_audio")
             self.assertEqual(len(timings), len(ep1["beats"]))
-            self.assertGreaterEqual(total_dur, 35.0)
+            beat_dur = timings[0].end_sec - timings[0].start_sec
+            self.assertAlmostEqual(beat_dur, 7.21, delta=0.15)
+            self.assertGreaterEqual(total_dur, 48.0)
             self.assertLessEqual(total_dur, 60.0)
 
             sub_paths = write_episode_subtitles(ep1, timings, total_dur, work_dir / "subtitles")

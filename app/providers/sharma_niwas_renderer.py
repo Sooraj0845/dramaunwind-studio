@@ -105,6 +105,38 @@ SFX_FLOW_CUES: Dict[str, str] = {
 }
 
 
+def build_anime_flow_prompts(episode: EpisodeSpec) -> Dict[int, Dict[str, str]]:
+    """Build 2D hand-drawn anime comedy prompts (0-credit Nano Banana 2.1 keyframe + Video -> Ingredients)."""
+    loc_desc = LOCATION_3D_PROMPTS.get(episode["location"], "colorful Indian apartment setting")
+    prompts: Dict[int, Dict[str, str]] = {}
+    for idx, beat in enumerate(episode["beats"], start=1):
+        char_desc = CHARACTER_3D_PROMPTS.get(beat["speaker"], CHARACTER_3D_PROMPTS["Narrator"])
+        anime_reaction = {
+            "shock": "popped shocked anime eyes, dramatic jaw-drop, comedic shock lines",
+            "steam": "comical furious anime face, forehead anger vein, puffing steam",
+            "sweat": "nervous panicking anime face, forehead sweat drop",
+            "smug": "confident mischievous anime smirk, sparkling eyes",
+            "freeze": "dramatic anime comedy cliffhanger freeze pose",
+        }.get(beat["reaction"], "expressive lively 2D anime talking face")
+        keyframe_prompt = (
+            f"Hand-drawn 2D anime comedy illustration, clean 2D cel shading, crisp dark ink linework, "
+            f"warm Indian household palette, {char_desc}, {anime_reaction}, "
+            f"set in {loc_desc}, vibrant colors, 9:16 vertical anime frame"
+        )
+        speaker_label = "An energetic Indian comedy narrator" if beat["speaker"] == "Narrator" else beat["speaker"]
+        sfx_cue = SFX_FLOW_CUES.get(beat["sfx"], "natural subtle comedy sound effect")
+        video_prompt = (
+            f"2D anime comedy animation with Hindi lip-sync dialogue. "
+            f'{speaker_label} speaks expressively in emotional conversational Hindi: "{beat["hindi"]}". '
+            f"Clean 2D anime lines, exaggerated anime reactions, {sfx_cue}, clear character voice, no background music."
+        )
+        prompts[idx] = {
+            "keyframe_prompt": keyframe_prompt,
+            "video_prompt": video_prompt,
+        }
+    return prompts
+
+
 def build_3d_pixar_prompts(episode: EpisodeSpec, include_dialogue: bool = True) -> Dict[int, str]:
     """Build consistent 3D Pixar / Flow AI vertical prompts with native Hindi dialogue and meme SFX."""
     loc_desc = LOCATION_3D_PROMPTS.get(episode["location"], "colorful Indian apartment setting")
@@ -244,7 +276,7 @@ def _fetch_episode_ai_images(
     if settings is None or db is None or not missing_indices:
         return {}
     images: Dict[int, Path] = {}
-    all_prompts = build_3d_pixar_prompts(episode)
+    all_prompts = {i: p["keyframe_prompt"] for i, p in build_anime_flow_prompts(episode).items()}
     prompts = {i: all_prompts[i] for i in missing_indices if i in all_prompts}
 
     for provider in settings.visual_provider_order:
@@ -281,6 +313,7 @@ def render_episode_visuals(
     """Render 1080x1920 episode using Flow AI MP4 clips where uploaded, else AI Horde 3D Pixar + 2.5D motion."""
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     flow_dir = settings.flow_clips_dir if settings else None
+    flow_speed = max(0.85, min(1.35, float(getattr(settings, "flow_speed_multiplier", 1.10)))) if settings else 1.10
 
     # 1. Check for real Flow AI .mp4 clips first
     flow_clips: Dict[int, cv2.VideoCapture] = {}
@@ -344,7 +377,7 @@ def render_episode_visuals(
                 else:
                     cap = flow_clips[active_beat.index]
                     src_fps = flow_fps.get(active_beat.index, float(FPS))
-                    desired_src_idx = max(0, int((cur_sec - active_beat.start_sec) * src_fps))
+                    desired_src_idx = max(0, int((cur_sec - active_beat.start_sec) * src_fps * flow_speed))
                     cur_pos = flow_src_pos.get(active_beat.index, -1)
                     raw_f = last_flow_frame.get(active_beat.index)
                     while cur_pos < desired_src_idx:

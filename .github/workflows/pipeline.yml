@@ -80,6 +80,7 @@ jobs:
           TTS_PROVIDER_ORDER: "gemini_tts,gtts,piper,edge_tts"
           VISUAL_PROVIDER_ORDER: "ai_horde,hf_free,animated_2d"
           FLOW_CLIPS_DIR: "assets/flow_clips"
+          FLOW_SPEED_MULTIPLIER: "1.10"
           AI_HORDE_API_KEY: "0000000000"
           PIPER_MODEL_PATH: "data/models/piper/hi_IN-rohan-medium.onnx"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

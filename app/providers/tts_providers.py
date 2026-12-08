@@ -437,11 +437,13 @@ class VoiceoverGenerator:
         if sil_starts and sil_ends and len(sil_ends) >= len(sil_starts) and sil_ends[-1] >= clip_dur - 0.2:
             trim_end = min(clip_dur, max(3.2, sil_starts[-1] + 0.30))
 
+        speed = max(0.85, min(1.35, float(getattr(self.settings, "flow_speed_multiplier", 1.10))))
         out_wav.parent.mkdir(parents=True, exist_ok=True)
-        cmd = [
-            self.ffmpeg_exe, "-y", "-i", str(clip_path),
-            "-t", f"{trim_end:.3f}", "-vn", "-ac", "1", "-ar", "24000", "-sample_fmt", "s16", str(out_wav),
-        ]
+        # Apply -t before -i so trimming happens in source time before atempo speeds up the audio.
+        cmd = [self.ffmpeg_exe, "-y", "-t", f"{trim_end:.3f}", "-i", str(clip_path), "-vn"]
+        if abs(speed - 1.0) > 0.01:
+            cmd.extend(["-af", f"atempo={speed:.3f}"])
+        cmd.extend(["-ac", "1", "-ar", "24000", "-sample_fmt", "s16", str(out_wav)])
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
         if proc.returncode != 0 or not out_wav.exists():
             return None
