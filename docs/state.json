@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T16:14:10.867228+00:00",
+  "generated_at_utc": "2026-12-08T22:32:20.925660+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -41,7 +41,7 @@
     "channel_title": "Dramaunwind",
     "channel_id": "UC7aFfYl00zdx_RBQsPdh4Lg",
     "subscribers": 0,
-    "views": 37,
+    "views": 39,
     "verification_note": "Unverified Google Cloud OAuth apps upload videos as private until YouTube API audit approval."
   },
   "schedule": {
@@ -211,6 +211,27 @@
     }
   ],
   "jobs": [
+    {
+      "id": 14,
+      "job_uid": "sn-ep005-3c3593",
+      "category": "comedy",
+      "scheduled_publish_at": "2026-12-10T07:30:00Z",
+      "status": "completed",
+      "current_stage": "scheduled_public",
+      "story_id": 12,
+      "voice_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep005-3c3593/voiceover.wav",
+      "subtitle_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep005-3c3593/subtitles/subtitles.srt",
+      "visual_manifest_json": null,
+      "video_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep005-3c3593/sn-ep005-3c3593_final.mp4",
+      "qc_report_json": "{\"passed\": true, \"checks\": {\"file_exists\": true, \"has_video_stream\": true, \"has_audio_stream\": true, \"resolution_1080x1920\": true, \"aspect_ratio_9_16\": true, \"duration_valid\": true, \"audio_not_silent\": true, \"visual_continuity\": true, \"subtitles_valid\": true, \"fiction_disclaimer_present\": true, \"audio_license_approved\": true}, \"failures\": [], \"metrics\": {\"duration_sec\": 45.5, \"width\": 1080, \"height\": 1920, \"mean_volume_db\": -15.8, \"subtitle_cues\": 8, \"decoded_frame_count\": 1365}}",
+      "youtube_video_id": "Vs5uKzT223w",
+      "youtube_url": "https://www.youtube.com/shorts/Vs5uKzT223w",
+      "upload_hash": "b13328552f75fc056bc38feb07f595016b966063f9a7a2b6541807d0cbb7554d",
+      "retry_count": 0,
+      "error_message": null,
+      "created_at": "2026-12-08T22:28:17.180226+00:00",
+      "updated_at": "2026-12-08T22:32:20.379570+00:00"
+    },
     {
       "id": 13,
       "job_uid": "sn-ep004-df7130",
@@ -489,48 +510,56 @@
     {
       "provider": "gemini_tts",
       "usage_date": "2026-12-08",
-      "request_count": 15,
+      "request_count": 22,
       "daily_limit": 60
     },
     {
       "provider": "youtube_upload",
       "usage_date": "2026-12-08",
-      "request_count": 4,
+      "request_count": 5,
       "daily_limit": 5
     }
   ],
   "analytics": [
     {
-      "id": 28,
+      "id": 33,
       "youtube_video_id": "TqXU6QtXnx8",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-08T16:14:10.591454+00:00"
+      "captured_at": "2026-12-08T22:32:20.743307+00:00"
     },
     {
-      "id": 27,
+      "id": 32,
       "youtube_video_id": "nEpeV9hCyME",
       "views": 2,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-08T16:14:10.590311+00:00"
+      "captured_at": "2026-12-08T22:32:20.742185+00:00"
     },
     {
-      "id": 26,
+      "id": 31,
       "youtube_video_id": "-Q5onVJ1nIY",
       "views": 2,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-08T16:14:10.587081+00:00"
+      "captured_at": "2026-12-08T22:32:20.721775+00:00"
     },
     {
-      "id": 25,
+      "id": 30,
       "youtube_video_id": "wHv4DJ6_VoI",
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-08T16:14:10.584670+00:00"
+      "captured_at": "2026-12-08T22:32:20.720600+00:00"
+    },
+    {
+      "id": 29,
+      "youtube_video_id": "Vs5uKzT223w",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "captured_at": "2026-12-08T22:32:20.718950+00:00"
     },
     {
       "id": 22,
@@ -566,6 +595,94 @@
     }
   ],
   "logs": [
+    {
+      "id": 77,
+      "level": "INFO",
+      "component": "notifier",
+      "message": "Sharma Niwas Scheduled: Ep 5 – Pinky Aunty Ki Afwah -> https://www.youtube.com/shorts/Vs5uKzT223w",
+      "details_json": "{}",
+      "created_at": "2026-12-08T22:32:20.383259+00:00"
+    },
+    {
+      "id": 76,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-08T22:29:16.284166+00:00"
+    },
+    {
+      "id": 75,
+      "level": "WARN",
+      "component": "tts_generator",
+      "message": "TTS provider gemini_tts unavailable",
+      "details_json": "{\"error\": \"Gemini TTS HTTP 429: stopped safely without billing.\"}",
+      "created_at": "2026-12-08T22:29:15.995004+00:00"
+    },
+    {
+      "id": 74,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-08T22:29:11.598662+00:00"
+    },
+    {
+      "id": 73,
+      "level": "WARN",
+      "component": "tts_generator",
+      "message": "TTS provider gemini_tts unavailable",
+      "details_json": "{\"error\": \"Gemini TTS HTTP 429: stopped safely without billing.\"}",
+      "created_at": "2026-12-08T22:29:11.388368+00:00"
+    },
+    {
+      "id": 72,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover generated via gTTS (Hindi India)",
+      "details_json": "{}",
+      "created_at": "2026-12-08T22:29:06.971969+00:00"
+    },
+    {
+      "id": 71,
+      "level": "WARN",
+      "component": "tts_generator",
+      "message": "TTS provider gemini_tts unavailable",
+      "details_json": "{\"error\": \"Gemini TTS HTTP 429: stopped safely without billing.\"}",
+      "created_at": "2026-12-08T22:29:04.582776+00:00"
+    },
+    {
+      "id": 70,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover via Gemini Emotional TTS (Sunita)",
+      "details_json": "{}",
+      "created_at": "2026-12-08T22:29:00.200093+00:00"
+    },
+    {
+      "id": 69,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover via Gemini Emotional TTS (Narrator)",
+      "details_json": "{}",
+      "created_at": "2026-12-08T22:28:44.341171+00:00"
+    },
+    {
+      "id": 68,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover via Gemini Emotional TTS (Tripathi)",
+      "details_json": "{}",
+      "created_at": "2026-12-08T22:28:32.421305+00:00"
+    },
+    {
+      "id": 67,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Voiceover via Gemini Emotional TTS (Pinky)",
+      "details_json": "{}",
+      "created_at": "2026-12-08T22:28:24.528637+00:00"
+    },
     {
       "id": 66,
       "level": "INFO",
@@ -797,94 +914,6 @@
       "message": "Voiceover via Gemini Emotional TTS (Ramesh)",
       "details_json": "{}",
       "created_at": "2026-12-08T10:01:03.585271+00:00"
-    },
-    {
-      "id": 37,
-      "level": "INFO",
-      "component": "notifier",
-      "message": "Sharma Niwas Scheduled: Ep 2 – WiFi Ka Password -> https://www.youtube.com/shorts/ENGrE1xGTWk",
-      "details_json": "{}",
-      "created_at": "2026-12-07T16:46:06.972158+00:00"
-    },
-    {
-      "id": 36,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover generated via gTTS (Hindi India)",
-      "details_json": "{}",
-      "created_at": "2026-12-07T16:44:51.671295+00:00"
-    },
-    {
-      "id": 35,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover generated via gTTS (Hindi India)",
-      "details_json": "{}",
-      "created_at": "2026-12-07T16:44:51.149041+00:00"
-    },
-    {
-      "id": 34,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover generated via gTTS (Hindi India)",
-      "details_json": "{}",
-      "created_at": "2026-12-07T16:44:50.695306+00:00"
-    },
-    {
-      "id": 33,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover generated via gTTS (Hindi India)",
-      "details_json": "{}",
-      "created_at": "2026-12-07T16:44:50.128121+00:00"
-    },
-    {
-      "id": 32,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover generated via gTTS (Hindi India)",
-      "details_json": "{}",
-      "created_at": "2026-12-07T16:44:49.620658+00:00"
-    },
-    {
-      "id": 31,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover generated via gTTS (Hindi India)",
-      "details_json": "{}",
-      "created_at": "2026-12-07T16:44:49.166210+00:00"
-    },
-    {
-      "id": 30,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover generated via gTTS (Hindi India)",
-      "details_json": "{}",
-      "created_at": "2026-12-07T16:44:48.547490+00:00"
-    },
-    {
-      "id": 29,
-      "level": "INFO",
-      "component": "notifier",
-      "message": "Sharma Niwas Scheduled: Ep 1 – Naya Kirayedaar -> https://www.youtube.com/shorts/nEpeV9hCyME",
-      "details_json": "{}",
-      "created_at": "2026-12-07T16:27:55.745760+00:00"
-    },
-    {
-      "id": 28,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover generated via gTTS (Hindi India)",
-      "details_json": "{}",
-      "created_at": "2026-12-07T16:27:35.510880+00:00"
-    },
-    {
-      "id": 27,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover generated via gTTS (Hindi India)",
-      "details_json": "{}",
-      "created_at": "2026-12-07T16:27:35.184406+00:00"
     }
   ]
 }
