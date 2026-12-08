@@ -6,6 +6,7 @@ import asyncio
 import base64
 import importlib.util
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -155,15 +156,27 @@ class GeminiEmotionalTTSAdapter:
                 },
             }
         ).encode("utf-8")
-        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                payload = json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            raise RuntimeError(f"Gemini TTS HTTP {exc.code}: stopped safely without billing.") from exc
-        except Exception as exc:
-            sanitized = str(exc).replace(self.settings.gemini_api_key, "***")
-            raise RuntimeError(f"Gemini TTS failed: {sanitized}") from exc
+        payload = None
+        last_err: Exception | None = None
+        for attempt in range(2):
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                candidates = payload.get("candidates") or []
+                if candidates and "content" in candidates[0]:
+                    break
+                last_err = RuntimeError("Gemini TTS response missing audio content")
+            except urllib.error.HTTPError as exc:
+                raise RuntimeError(f"Gemini TTS HTTP {exc.code}: stopped safely without billing.") from exc
+            except Exception as exc:
+                sanitized = str(exc).replace(self.settings.gemini_api_key, "***")
+                last_err = RuntimeError(f"Gemini TTS failed: {sanitized}")
+            if attempt == 0:
+                time.sleep(2.0)
+
+        if not payload or not (payload.get("candidates") or [{}])[0].get("content"):
+            raise (last_err or RuntimeError("Gemini TTS failed"))
 
         part = payload["candidates"][0]["content"]["parts"][0]["inlineData"]
         raw_audio = base64.b64decode(part["data"])
@@ -396,10 +409,136 @@ class VoiceoverGenerator:
             raise RuntimeError(f"Character voice modulation failed: {proc.stderr[-250:]}")
         return _wav_duration(dst_wav)
 
+    def _extract_flow_clip_audio(self, clip_path: Path, out_wav: Path) -> Optional[float]:
+        """Extract audible native audio from a Flow AI MP4 clip, trimming trailing dead silence."""
+        probe = subprocess.run(
+            [self.ffmpeg_exe, "-i", str(clip_path), "-af", "volumedetect,silencedetect=noise=-38dB:d=0.45", "-f", "null", "-"],
+            capture_output=True,
+            text=True,
+            timeout=45,
+        )
+        stderr = probe.stderr or ""
+        if "Audio:" not in stderr:
+            return None
+        dur_m = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", stderr)
+        clip_dur = (
+            int(dur_m.group(1)) * 3600 + int(dur_m.group(2)) * 60 + float(dur_m.group(3))
+            if dur_m
+            else 0.0
+        )
+        max_m = re.search(r"max_volume:\s*(-?\d+(?:\.\d+)?)\s*dB", stderr)
+        max_db = float(max_m.group(1)) if max_m else -99.0
+        if clip_dur <= 0.5 or max_db <= -45.0:
+            return None
+
+        trim_end = clip_dur
+        sil_starts = [float(x) for x in re.findall(r"silence_start:\s*(\d+(?:\.\d+)?)", stderr)]
+        sil_ends = [float(x) for x in re.findall(r"silence_end:\s*(\d+(?:\.\d+)?)", stderr)]
+        if sil_starts and sil_ends and len(sil_ends) >= len(sil_starts) and sil_ends[-1] >= clip_dur - 0.2:
+            trim_end = min(clip_dur, max(3.2, sil_starts[-1] + 0.30))
+
+        out_wav.parent.mkdir(parents=True, exist_ok=True)
+        cmd = [
+            self.ffmpeg_exe, "-y", "-i", str(clip_path),
+            "-t", f"{trim_end:.3f}", "-vn", "-ac", "1", "-ar", "24000", "-sample_fmt", "s16", str(out_wav),
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
+        if proc.returncode != 0 or not out_wav.exists():
+            return None
+        return _wav_duration(out_wav)
+
+    def _try_native_flow_dialogue(
+        self, episode: EpisodeSpec, work_dir: Path
+    ) -> Optional[Tuple[VoiceoverResult, List[BeatTiming], float]]:
+        """Use native synchronized Hindi dialogue + SFX directly from uploaded Flow AI clips when audible."""
+        from app.providers.sharma_niwas_renderer import find_episode_flow_clip
+
+        flow_dir = self.settings.flow_clips_dir
+        beats = episode["beats"]
+        clip_wavs: List[Path] = []
+        raw_durs: List[float] = []
+        lines_dir = work_dir / "lines"
+
+        for idx, _beat in enumerate(beats, start=1):
+            clip_p = find_episode_flow_clip(episode, idx, flow_dir)
+            if clip_p is None:
+                return None
+            out_wav = lines_dir / f"flow_beat_{idx:02d}.wav"
+            dur = self._extract_flow_clip_audio(clip_p, out_wav)
+            if dur is None or dur <= 0.5:
+                return None
+            clip_wavs.append(out_wav)
+            raw_durs.append(dur)
+
+        # Fit comfortably within YouTube Shorts <= 60s cap without cutting speech
+        raw_sum = sum(raw_durs)
+        max_speech_budget = 58.0
+        if raw_sum > max_speech_budget:
+            ratio = max_speech_budget / raw_sum
+            capped_durs = [max(3.0, round(d * ratio, 2)) for d in raw_durs]
+        else:
+            capped_durs = [round(d, 2) for d in raw_durs]
+
+        sr = 24000
+        chunks: List[bytes] = []
+        timings: List[BeatTiming] = []
+        cursor = 0.0
+        for idx, (beat, wav_p, beat_dur) in enumerate(zip(beats, clip_wavs, capped_durs), start=1):
+            with wave.open(str(wav_p), "rb") as wf:
+                max_bytes = int(round(beat_dur * sr)) * 2
+                frames = wf.readframes(wf.getnframes())[:max_bytes]
+            actual_dur = round(len(frames) / 2.0 / sr, 2)
+            timings.append(
+                BeatTiming(
+                    index=idx,
+                    speaker=beat["speaker"],
+                    hindi=beat["hindi"],
+                    sfx=beat["sfx"],
+                    reaction=beat["reaction"],
+                    start_sec=round(cursor, 2),
+                    end_sec=round(cursor + actual_dur, 2),
+                )
+            )
+            chunks.append(frames)
+            cursor += actual_dur
+
+        freeze_tail = 1.2 if cursor <= 56.8 else 0.0
+        if freeze_tail > 0.0:
+            chunks.append(b"\x00" * (int(round(freeze_tail * sr)) * 2))
+        total_dur = round(cursor + freeze_tail, 2)
+
+        combined_wav = work_dir / "voiceover.wav"
+        combined_wav.parent.mkdir(parents=True, exist_ok=True)
+        with wave.open(str(combined_wav), "wb") as out_wf:
+            out_wf.setnchannels(1)
+            out_wf.setsampwidth(2)
+            out_wf.setframerate(sr)
+            out_wf.writeframes(b"".join(chunks))
+
+        self.db.log_event(
+            "INFO",
+            "tts_generator",
+            f"Using native Flow AI dialogue audio + lip-sync for Ep {episode['ep']} ({len(beats)} clips, {total_dur}s)",
+        )
+        return (
+            VoiceoverResult(
+                audio_path=combined_wav,
+                duration_sec=total_dur,
+                provider_used="flow_native_audio",
+                sample_rate=sr,
+            ),
+            timings,
+            total_dur,
+        )
+
     def synthesize_episode_dialogue(
         self, episode: EpisodeSpec, work_dir: Path, target_min_sec: float = 45.5, target_max_sec: float = 57.0
     ) -> Tuple[VoiceoverResult, List[BeatTiming], float]:
-        """Synthesize per-character Hindi dialogue (uses natural Gemini acting when key is present)."""
+        """Use Flow AI native dialogue+SFX audio when uploaded with audio, else Gemini/gTTS."""
+        native_flow = self._try_native_flow_dialogue(episode, work_dir)
+        if native_flow is not None:
+            return native_flow
+
         lines_dir = work_dir / "lines"
         lines_dir.mkdir(parents=True, exist_ok=True)
         line_wavs: List[Path] = []

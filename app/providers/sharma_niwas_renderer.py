@@ -87,8 +87,26 @@ class BeatTiming:
     end_sec: float
 
 
-def build_3d_pixar_prompts(episode: EpisodeSpec) -> Dict[int, str]:
-    """Build consistent 3D Pixar / Flow AI Veo 3 vertical scene prompts for an episode."""
+SFX_FLOW_CUES: Dict[str, str] = {
+    "whoosh": "funny cartoon whoosh swoosh sound effect",
+    "ba_dum_tss": "comedic ba-dum-tss drum rimshot meme sound effect",
+    "vine_boom": "dramatic comedy vine boom bass impact meme sound effect",
+    "ding_idea": "bright cartoon ding lightbulb chime sound effect",
+    "sweat": "nervous cartoon gulp and comical sweat drop sound effect",
+    "dog_bark": "playful Indian street dog barking bhau bhau sound effect",
+    "record_scratch": "sudden comedy vinyl record scratch freeze sound effect",
+    "sad_trombone": "funny wah-wah-wah sad trombone meme sound effect",
+    "dun_dun_dun": "dramatic dun-dun-dun suspense sting meme sound effect",
+    "whistle_blow": "sharp comedic referee whistle blow sound effect",
+    "steam": "cartoon boiling tea-kettle steam hiss anger sound effect",
+    "shock": "hilarious cartoon jaw-drop gasp sting sound effect",
+    "glass_shatter": "funny cartoon glass shatter crash sound effect",
+    "none": "natural subtle ambient room sound",
+}
+
+
+def build_3d_pixar_prompts(episode: EpisodeSpec, include_dialogue: bool = True) -> Dict[int, str]:
+    """Build consistent 3D Pixar / Flow AI vertical prompts with native Hindi dialogue and meme SFX."""
     loc_desc = LOCATION_3D_PROMPTS.get(episode["location"], "colorful Indian apartment setting")
     prompts: Dict[int, str] = {}
     for idx, beat in enumerate(episode["beats"], start=1):
@@ -98,30 +116,57 @@ def build_3d_pixar_prompts(episode: EpisodeSpec) -> Dict[int, str]:
             "steam": "angry comical furious face, exaggerated cartoon reaction",
             "sweat": "nervous panicking comedic expression, sweat drop",
             "smug": "confident mischievous funny smirk",
-            "freeze": "dramatic cinematic freeze-frame comedy pose",
+            "freeze": "dramatic cinematic comedy cliffhanger pose",
         }.get(beat["reaction"], "expressive funny animated talking face")
-        prompts[idx] = (
+        base = (
             f"3D Pixar Disney animated comedy movie scene, {char_desc}, {expr}, "
-            f"set in {loc_desc}, vibrant cinematic warm colors, expressive lip movement and hand gestures, vertical 9:16"
+            f"set in {loc_desc}, vibrant cinematic warm colors, close-up vertical 9:16"
         )
+        if include_dialogue:
+            sfx_cue = SFX_FLOW_CUES.get(beat["sfx"], "natural subtle comedy sound effect")
+            if beat["speaker"] == "Narrator":
+                voice_line = f'An energetic Indian comedy narrator speaks in Hindi: "{beat["hindi"]}".'
+            else:
+                voice_line = (
+                    f'{beat["speaker"]} looks expressively while talking with natural mouth lip-sync and hand gestures, '
+                    f'speaking clearly in emotional conversational Hindi: "{beat["hindi"]}".'
+                )
+            prompts[idx] = f"{base}. {voice_line} Audio: {sfx_cue}, clear spoken voice, no background music."
+        else:
+            prompts[idx] = f"{base}, expressive lip movement and hand gestures"
     return prompts
+
+
+def find_episode_flow_clip(
+    episode: EpisodeSpec, beat_idx: int, flow_clips_dir: Optional[Path]
+) -> Optional[Path]:
+    """Look up an episode-specific Google Flow AI (.mp4) scene clip."""
+    if not flow_clips_dir or not flow_clips_dir.exists():
+        return None
+    ep_dir = flow_clips_dir / f"ep{episode['ep']:03d}"
+    for path in (
+        ep_dir / f"scene_{beat_idx:02d}.mp4",
+        ep_dir / f"scene_{beat_idx}.mp4",
+        ep_dir / f"{beat_idx:02d}.mp4",
+    ):
+        if path.exists() and path.stat().st_size > 10_000:
+            return path
+    return None
 
 
 def find_flow_clip_for_beat(
     episode: EpisodeSpec, beat_idx: int, speaker: str, flow_clips_dir: Optional[Path]
 ) -> Optional[Path]:
     """Look up an uploaded Google Flow AI (.mp4) video clip by episode scene, character, or location."""
+    ep_clip = find_episode_flow_clip(episode, beat_idx, flow_clips_dir)
+    if ep_clip is not None:
+        return ep_clip
     if not flow_clips_dir or not flow_clips_dir.exists():
         return None
-    ep_dir = flow_clips_dir / f"ep{episode['ep']:03d}"
-    candidates = [
-        ep_dir / f"scene_{beat_idx:02d}.mp4",
-        ep_dir / f"scene_{beat_idx}.mp4",
-        ep_dir / f"{beat_idx:02d}.mp4",
+    for path in (
         flow_clips_dir / "chars" / f"{speaker.lower()}.mp4",
         flow_clips_dir / "locations" / f"{episode['location']}.mp4",
-    ]
-    for path in candidates:
+    ):
         if path.exists() and path.stat().st_size > 10_000:
             return path
     return None
@@ -231,6 +276,7 @@ def render_episode_visuals(
     settings: Optional[Settings] = None,
     db: Optional[Database] = None,
     voiceover_wav: Optional[Path] = None,
+    native_flow_audio: bool = False,
 ) -> Path:
     """Render 1080x1920 episode using Flow AI MP4 clips where uploaded, else AI Horde 3D Pixar + 2.5D motion."""
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -238,6 +284,8 @@ def render_episode_visuals(
 
     # 1. Check for real Flow AI .mp4 clips first
     flow_clips: Dict[int, cv2.VideoCapture] = {}
+    flow_fps: Dict[int, float] = {}
+    flow_src_pos: Dict[int, int] = {}
     missing_indices: List[int] = []
     for bt in timings:
         clip_path = find_flow_clip_for_beat(episode, bt.index, bt.speaker, flow_dir)
@@ -245,6 +293,9 @@ def render_episode_visuals(
             cap = cv2.VideoCapture(str(clip_path))
             if cap.isOpened():
                 flow_clips[bt.index] = cap
+                src_fps = float(cap.get(cv2.CAP_PROP_FPS) or FPS)
+                flow_fps[bt.index] = src_fps if 10.0 <= src_fps <= 120.0 else float(FPS)
+                flow_src_pos[bt.index] = -1
                 continue
         missing_indices.append(bt.index)
 
@@ -262,7 +313,10 @@ def render_episode_visuals(
     fallback_img = next(iter(upscaled_frames.values()), None)
     total_frames = max(int(round(total_duration_sec * FPS)), FPS)
     energy_env = _compute_audio_energy_envelope(voiceover_wav, total_frames)
-    freeze_start_sec = max(total_duration_sec - 4.0, timings[-1].start_sec + 1.0 if timings else total_duration_sec - 4.0)
+    if native_flow_audio and timings:
+        freeze_start_sec = timings[-1].end_sec
+    else:
+        freeze_start_sec = max(total_duration_sec - 4.0, timings[-1].start_sec + 1.0 if timings else total_duration_sec - 4.0)
 
     fourcc = cv2.VideoWriter_fourcc(*"mp4v")
     writer = cv2.VideoWriter(str(out_mp4), fourcc, FPS, (WIDTH, HEIGHT))
@@ -289,11 +343,21 @@ def render_episode_visuals(
                     frame = last_flow_frame[active_beat.index].copy()
                 else:
                     cap = flow_clips[active_beat.index]
-                    ok, raw_f = cap.read()
-                    if not ok:
-                        cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
-                        ok, raw_f = cap.read()
-                    frame = _fit_vertical_9_16(raw_f) if (ok and raw_f is not None) else _draw_fallback_rich_backdrop(episode, active_beat.speaker, cur_sec)
+                    src_fps = flow_fps.get(active_beat.index, float(FPS))
+                    desired_src_idx = max(0, int((cur_sec - active_beat.start_sec) * src_fps))
+                    cur_pos = flow_src_pos.get(active_beat.index, -1)
+                    raw_f = last_flow_frame.get(active_beat.index)
+                    while cur_pos < desired_src_idx:
+                        ok, fetched = cap.read()
+                        if not ok or fetched is None:
+                            cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+                            ok, fetched = cap.read()
+                            if not ok or fetched is None:
+                                break
+                        raw_f = _fit_vertical_9_16(fetched)
+                        cur_pos += 1
+                    flow_src_pos[active_beat.index] = cur_pos
+                    frame = raw_f.copy() if raw_f is not None else _draw_fallback_rich_backdrop(episode, active_beat.speaker, cur_sec)
                     last_flow_frame[active_beat.index] = frame.copy()
             else:
                 src_img = upscaled_frames.get(active_beat.index, fallback_img)
@@ -325,29 +389,36 @@ def render_episode_visuals(
                         dy = max(0, min(HEIGHT - crop_h, dy))
                     frame = cv2.resize(src_img[dy : dy + crop_h, dx : dx + crop_w], (WIDTH, HEIGHT), interpolation=cv2.INTER_LINEAR)
 
-            if not is_freeze and (active_beat.reaction in ("shock", "steam") or active_beat.sfx in ("vine_boom", "whistle_blow", "glass_shatter")):
-                _draw_anime_speed_lines(frame, cur_sec, (65, 215, 255) if active_beat.reaction == "shock" else (70, 70, 245))
-
-            overlay = frame.copy()
-            cv2.rectangle(overlay, (0, 0), (WIDTH, 215), (10, 12, 20), -1)
-            cv2.addWeighted(overlay, 0.55, frame, 0.45, 0, frame)
-
-            cv2.rectangle(frame, (45, 52), (WIDTH - 45, 118), (22, 24, 34), -1)
-            cv2.rectangle(frame, (45, 52), (WIDTH - 45, 118), (55, 195, 245), 3)
-            cv2.putText(frame, f"SHARMA NIWAS  |  EP {episode['ep']:02d}  |  ARC {episode['arc']}", (85, 97), cv2.FONT_HERSHEY_DUPLEX, 0.92, (55, 195, 245), 2, cv2.LINE_AA)
-
             sp_style = CHARACTER_STYLES.get(active_beat.speaker, CHARACTER_STYLES["Narrator"])
             sp_color = sp_style["color"]  # type: ignore[assignment]
             sp_name = str(sp_style["role"])
-            cv2.rectangle(frame, (45, 136), (520, 194), (20, 22, 32), -1)
-            cv2.rectangle(frame, (45, 136), (520, 194), sp_color, 3)
-            cv2.putText(frame, sp_name, (72, 176), cv2.FONT_HERSHEY_DUPLEX, 0.85, sp_color, 2, cv2.LINE_AA)
 
-            amp = float(energy_env[f_idx]) if not is_freeze else 0.1
-            for b_i in range(10):
-                bx = 560 + b_i * 46
-                bh = int(10 + 38 * amp * (0.55 + 0.45 * abs(math.sin(cur_sec * 16 + b_i * 0.8))))
-                cv2.rectangle(frame, (bx, 188 - bh), (bx + 26, 188), sp_color, -1)
+            if native_flow_audio:
+                # Minimal unobtrusive episode badge so Flow AI character faces & acting stay clean
+                cv2.rectangle(frame, (36, 36), (430, 86), (18, 20, 30), -1)
+                cv2.rectangle(frame, (36, 36), (430, 86), sp_color, 2)
+                cv2.putText(frame, f"EP {episode['ep']:02d} | {sp_name}", (52, 70), cv2.FONT_HERSHEY_DUPLEX, 0.72, sp_color, 2, cv2.LINE_AA)
+            else:
+                if not is_freeze and (active_beat.reaction in ("shock", "steam") or active_beat.sfx in ("vine_boom", "whistle_blow", "glass_shatter")):
+                    _draw_anime_speed_lines(frame, cur_sec, (65, 215, 255) if active_beat.reaction == "shock" else (70, 70, 245))
+
+                overlay = frame.copy()
+                cv2.rectangle(overlay, (0, 0), (WIDTH, 215), (10, 12, 20), -1)
+                cv2.addWeighted(overlay, 0.55, frame, 0.45, 0, frame)
+
+                cv2.rectangle(frame, (45, 52), (WIDTH - 45, 118), (22, 24, 34), -1)
+                cv2.rectangle(frame, (45, 52), (WIDTH - 45, 118), (55, 195, 245), 3)
+                cv2.putText(frame, f"SHARMA NIWAS  |  EP {episode['ep']:02d}  |  ARC {episode['arc']}", (85, 97), cv2.FONT_HERSHEY_DUPLEX, 0.92, (55, 195, 245), 2, cv2.LINE_AA)
+
+                cv2.rectangle(frame, (45, 136), (520, 194), (20, 22, 32), -1)
+                cv2.rectangle(frame, (45, 136), (520, 194), sp_color, 3)
+                cv2.putText(frame, sp_name, (72, 176), cv2.FONT_HERSHEY_DUPLEX, 0.85, sp_color, 2, cv2.LINE_AA)
+
+                amp = float(energy_env[f_idx]) if not is_freeze else 0.1
+                for b_i in range(10):
+                    bx = 560 + b_i * 46
+                    bh = int(10 + 38 * amp * (0.55 + 0.45 * abs(math.sin(cur_sec * 16 + b_i * 0.8))))
+                    cv2.rectangle(frame, (bx, 188 - bh), (bx + 26, 188), sp_color, -1)
 
             if is_freeze:
                 gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)

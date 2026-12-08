@@ -10,13 +10,13 @@ from app.data import get_episode
 from app.providers.sharma_niwas_renderer import build_3d_pixar_prompts
 
 
-def export_prompts_markdown(ep_start: int = 3, ep_end: int = 12, out_file: Path | None = None) -> str:
+def export_prompts_markdown(ep_start: int = 1, ep_end: int = 12, out_file: Path | None = None) -> str:
     lines: List[str] = [
-        "# Sharma Niwas — Google Flow AI (Veo 3) Video Clip Prompts",
+        "# Sharma Niwas — Google Flow AI Native Dialogue + Meme SFX Prompts",
         "",
-        "Generate clips in **Google Flow** (`https://labs.google/fx/tools/flow`, 9:16 vertical) using your Google AI Pro credits,",
-        "then upload each `.mp4` into `assets/flow_clips/epXXX/scene_YY.mp4` in your GitHub repository.",
-        "The automation pipeline automatically stitches them with **Gemini Expressive Multi-Voice Hindi TTS**, meme SFX, and Hindi captions!",
+        "Generate each scene in **Google Flow** (`https://labs.google/fx/tools/flow`, `9:16`, **Return silent videos OFF**).",
+        "Each prompt instructs Flow AI to generate synchronized Hindi speech, facial acting, lip-sync, and meme sound effects directly inside the `.mp4`.",
+        "Upload clips into `assets/flow_clips/epXXX/scene_YY.mp4` — the pipeline automatically detects their native audio, trims silence cleanly, adds Hindi captions, and publishes!",
         "",
     ]
     for ep_num in range(ep_start, ep_end + 1):
@@ -36,7 +36,7 @@ def export_prompts_markdown(ep_start: int = 3, ep_end: int = 12, out_file: Path 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Export Flow AI prompts for Sharma Niwas episodes.")
-    parser.add_argument("--start", type=int, default=3)
+    parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--end", type=int, default=12)
     parser.add_argument("--out", default="docs/flow_prompts.md")
     args = parser.parse_args()

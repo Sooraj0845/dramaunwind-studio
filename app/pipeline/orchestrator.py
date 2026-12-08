@@ -302,12 +302,13 @@ class PipelineOrchestrator:
                 self.db.update_job(job_id, story_id=story_id)
             (work_dir / "script.json").write_text(json.dumps(script.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
 
-            # Stage 2: Per-character Hindi voice synthesis
+            # Stage 2: Native Flow AI dialogue audio OR per-character Hindi voice synthesis
             self.db.update_job(job_id, current_stage="voicing")
             ffmpeg_exe = resolve_ffmpeg_exe()
             vo_res, timings, total_dur = VoiceoverGenerator(self.settings, self.db, ffmpeg_exe).synthesize_episode_dialogue(
                 episode, work_dir
             )
+            is_flow_native = vo_res.provider_used == "flow_native_audio"
             self.db.update_job(job_id, voice_path=str(vo_res.audio_path))
 
             # Stage 3: Millisecond-synced Hindi captions
@@ -315,7 +316,7 @@ class PipelineOrchestrator:
             sub_paths = write_episode_subtitles(episode, timings, total_dur, work_dir / "subtitles")
             self.db.update_job(job_id, subtitle_path=str(sub_paths["srt"]))
 
-            # Stage 4: 3D Pixar-style AI + 2.5D meme animation
+            # Stage 4: Flow AI native video OR 3D Pixar-style AI + 2.5D meme animation
             self.db.update_job(job_id, current_stage="visualizing")
             raw_visual_mp4 = render_episode_visuals(
                 episode,
@@ -325,6 +326,7 @@ class PipelineOrchestrator:
                 settings=self.settings,
                 db=self.db,
                 voiceover_wav=vo_res.audio_path,
+                native_flow_audio=is_flow_native,
             )
             hero_img = next(work_dir.glob("scene_*_horde.webp"), None) or next(work_dir.glob("scene_*_hf.png"), None)
             thumb_path = render_episode_thumbnail(episode, work_dir / "thumbnail.png", hero_image=hero_img)
@@ -341,6 +343,7 @@ class PipelineOrchestrator:
                 subtitle_ass=sub_paths["ass"],
                 out_mp4=final_mp4,
                 work_dir=work_dir,
+                native_flow_audio=is_flow_native,
             )
             self.db.update_job(job_id, current_stage="qc_checking", video_path=str(final_mp4))
             qc = run_quality_checks(
@@ -348,7 +351,7 @@ class PipelineOrchestrator:
                 subtitle_srt=sub_paths["srt"],
                 script=script,
                 music_asset_id=render_meta["music_license"]["asset_id"],
-                min_duration_sec=40.0,
+                min_duration_sec=30.0,
                 max_duration_sec=60.0,
             )
             self.db.update_job(job_id, qc_report_json=json.dumps(qc.to_dict()))

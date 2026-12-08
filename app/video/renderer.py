@@ -267,42 +267,50 @@ def render_sharma_niwas_episode(
     subtitle_ass: Path,
     out_mp4: Path,
     work_dir: Path,
+    native_flow_audio: bool = False,
 ) -> Dict[str, object]:
-    """Assemble Sharma Niwas 2D sitcom video with synced character Hindi, meme SFX, music bed, and captions."""
+    """Assemble Sharma Niwas episode (preserves Flow native dialogue+SFX audio when active)."""
     ffmpeg_exe = resolve_ffmpeg_exe()
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     music_wav = work_dir / "music_bed.wav"
     music_meta = synthesize_music_bed("sitcom", total_duration_sec + 1.0, music_wav)
 
-    cmd: List[str] = [ffmpeg_exe, "-y", "-i", str(visual_mp4), "-i", str(voiceover_wav), "-i", str(music_wav)]
-    sfx_inputs: List[tuple[int, float]] = []
-    for bt in timings:
-        if bt.sfx and bt.sfx != "none":
-            sfx_path = work_dir / f"sfx_{bt.index}_{bt.sfx}.wav"
-            synthesize_sfx(bt.sfx, sfx_path)
-            sfx_idx = 3 + len(sfx_inputs)
-            cmd.extend(["-i", str(sfx_path)])
-            # Place impact/punchline SFX right at end of punchline or reaction start
-            trigger_sec = bt.start_sec if bt.sfx in ("whoosh", "whistle_blow") else max(0.1, bt.end_sec - 0.15)
-            sfx_inputs.append((sfx_idx, trigger_sec))
-
     escaped_ass = _escape_ffmpeg_filter_path(subtitle_ass)
-    filter_parts: List[str] = [
-        f"[0:v]scale=1080:1920,fps=30,eq=contrast=1.06:saturation=1.18:brightness=0.02,ass='{escaped_ass}'[vout]",
-        "[1:a]aresample=44100,highpass=f=85,acompressor=threshold=-18dB:ratio=3:attack=5:release=60,volume=1.38[voice]",
-        "[2:a]aresample=44100,volume=0.08[music]",
-    ]
-    mix_inputs = "[voice][music]"
-    mix_count = 2
-    for idx, (sfx_idx, start_sec) in enumerate(sfx_inputs):
-        delay_ms = max(0, int(round(start_sec * 1000)))
-        filter_parts.append(f"[{sfx_idx}:a]aresample=44100,adelay={delay_ms}|{delay_ms},volume=0.28[sfx{idx}]")
-        mix_inputs += f"[sfx{idx}]"
-        mix_count += 1
+    if native_flow_audio:
+        cmd: List[str] = [ffmpeg_exe, "-y", "-i", str(visual_mp4), "-i", str(voiceover_wav)]
+        filter_parts: List[str] = [
+            f"[0:v]scale=1080:1920,fps=30,ass='{escaped_ass}'[vout]",
+            "[1:a]aresample=44100,highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=11[aout]",
+        ]
+    else:
+        cmd = [ffmpeg_exe, "-y", "-i", str(visual_mp4), "-i", str(voiceover_wav), "-i", str(music_wav)]
+        sfx_inputs: List[tuple[int, float]] = []
+        for bt in timings:
+            if bt.sfx and bt.sfx != "none":
+                sfx_path = work_dir / f"sfx_{bt.index}_{bt.sfx}.wav"
+                synthesize_sfx(bt.sfx, sfx_path)
+                sfx_idx = 3 + len(sfx_inputs)
+                cmd.extend(["-i", str(sfx_path)])
+                # Place impact/punchline SFX right at end of punchline or reaction start
+                trigger_sec = bt.start_sec if bt.sfx in ("whoosh", "whistle_blow") else max(0.1, bt.end_sec - 0.15)
+                sfx_inputs.append((sfx_idx, trigger_sec))
 
-    filter_parts.append(
-        f"{mix_inputs}amix=inputs={mix_count}:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
-    )
+        filter_parts = [
+            f"[0:v]scale=1080:1920,fps=30,eq=contrast=1.06:saturation=1.18:brightness=0.02,ass='{escaped_ass}'[vout]",
+            "[1:a]aresample=44100,highpass=f=85,acompressor=threshold=-18dB:ratio=3:attack=5:release=60,volume=1.38[voice]",
+            "[2:a]aresample=44100,volume=0.08[music]",
+        ]
+        mix_inputs = "[voice][music]"
+        mix_count = 2
+        for idx, (sfx_idx, start_sec) in enumerate(sfx_inputs):
+            delay_ms = max(0, int(round(start_sec * 1000)))
+            filter_parts.append(f"[{sfx_idx}:a]aresample=44100,adelay={delay_ms}|{delay_ms},volume=0.28[sfx{idx}]")
+            mix_inputs += f"[sfx{idx}]"
+            mix_count += 1
+
+        filter_parts.append(
+            f"{mix_inputs}amix=inputs={mix_count}:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
+        )
 
     cmd.extend(
         [

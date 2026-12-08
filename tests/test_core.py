@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import compileall
 import json
+import subprocess
 import tempfile
 import unittest
 import wave
@@ -23,7 +24,7 @@ from app.providers.sharma_niwas_renderer import (
     render_episode_thumbnail,
     render_episode_visuals,
 )
-from app.providers.tts_providers import GEMINI_VOICE_CAST, GeminiEmotionalTTSAdapter, _prepare_hindi_tts_text
+from app.providers.tts_providers import GEMINI_VOICE_CAST, GeminiEmotionalTTSAdapter, VoiceoverGenerator, _prepare_hindi_tts_text
 from app.providers.visual_providers import Animated2DSceneEngine, ProceduralCinemaEngine
 from app.qc.validator import run_quality_checks
 from app.scheduler.runner import (
@@ -31,7 +32,7 @@ from app.scheduler.runner import (
     export_public_state,
     sync_repo_schedule_config,
 )
-from app.video.renderer import render_short_video, render_sharma_niwas_episode
+from app.video.renderer import render_short_video, render_sharma_niwas_episode, resolve_ffmpeg_exe
 from app.video.subtitles import write_episode_subtitles, write_subtitles
 from app.youtube.uploader import YouTubeUploader
 
@@ -321,6 +322,85 @@ class DramaUnwindCoreTests(unittest.TestCase):
             self.assertTrue(out_vis.exists())
             logs = db.list_logs(limit=5)
             self.assertTrue(any("Using 1 Flow AI video clip" in l["message"] for l in logs))
+
+    def test_flow_native_audio_lip_sync_pipeline(self) -> None:
+        ep1 = get_episode(1)
+        ffmpeg_exe = resolve_ffmpeg_exe()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            settings = Settings.from_env(root)
+            db = Database(root / "flow_native.db")
+            ep_dir = root / "assets" / "flow_clips" / "ep001"
+            ep_dir.mkdir(parents=True, exist_ok=True)
+            settings.flow_clips_dir = root / "assets" / "flow_clips"
+
+            # Build 7 synthetic 24fps MP4 clips with native audio (simulating Flow AI Veo audio clips)
+            for idx in range(1, len(ep1["beats"]) + 1):
+                clip_mp4 = ep_dir / f"scene_{idx:02d}.mp4"
+                subprocess.run(
+                    [
+                        ffmpeg_exe, "-y",
+                        "-f", "lavfi", "-i", "color=c=orange:s=360x640:r=24:d=5.5",
+                        "-f", "lavfi", "-i", f"sine=frequency={220 + idx * 25}:duration=5.5",
+                        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest",
+                        str(clip_mp4),
+                    ],
+                    capture_output=True, text=True, check=True, timeout=60,
+                )
+
+            work_dir = root / "work"
+            vo_res, timings, total_dur = VoiceoverGenerator(settings, db, ffmpeg_exe).synthesize_episode_dialogue(
+                ep1, work_dir
+            )
+            self.assertEqual(vo_res.provider_used, "flow_native_audio")
+            self.assertEqual(len(timings), len(ep1["beats"]))
+            self.assertGreaterEqual(total_dur, 35.0)
+            self.assertLessEqual(total_dur, 60.0)
+
+            sub_paths = write_episode_subtitles(ep1, timings, total_dur, work_dir / "subtitles")
+            vis_mp4 = render_episode_visuals(
+                ep1, timings, total_dur, work_dir / "visual_3d.mp4",
+                settings=settings, db=db, voiceover_wav=vo_res.audio_path, native_flow_audio=True,
+            )
+            final_mp4 = work_dir / "ep01_native_final.mp4"
+            render_meta = render_sharma_niwas_episode(
+                episode=ep1,
+                timings=timings,
+                total_duration_sec=total_dur,
+                visual_mp4=vis_mp4,
+                voiceover_wav=vo_res.audio_path,
+                subtitle_ass=sub_paths["ass"],
+                out_mp4=final_mp4,
+                work_dir=work_dir,
+                native_flow_audio=True,
+            )
+            script = GeneratedScript(
+                category="comedy",
+                topic_seed="Sharma Niwas Ep 1",
+                title=f"Sharma Niwas {ep1['title']}",
+                hook=ep1["hook"],
+                scenes=[
+                    SceneSpec(i, b["hindi"], b["hindi"], "3d", "zoom_in", b["sfx"], 5.5)
+                    for i, b in enumerate(ep1["beats"], start=1)
+                ],
+                description="Ep 1",
+                hashtags=["#Shorts", "#SharmaNiwas"],
+                thumbnail_concept="3D Flow AI",
+                fiction_disclaimer="Original sitcom",
+                provider_used="flow_native_audio",
+            )
+            qc = run_quality_checks(
+                video_path=final_mp4,
+                subtitle_srt=sub_paths["srt"],
+                script=script,
+                music_asset_id=render_meta["music_license"]["asset_id"],
+                min_duration_sec=30.0,
+                max_duration_sec=60.0,
+            )
+            self.assertTrue(qc.passed, msg=f"Native Flow QC failures: {qc.failures} | metrics={qc.metrics}")
+            self.assertEqual(qc.metrics["width"], 1080)
+            self.assertEqual(qc.metrics["height"], 1920)
+            self.assertGreater(qc.metrics["mean_volume_db"], -40.0)
 
 
 if __name__ == "__main__":
