@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-09T16:38:30.422375+00:00",
+  "generated_at_utc": "2026-12-09T18:38:01.710748+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -580,68 +580,68 @@
   ],
   "analytics": [
     {
-      "id": 54,
+      "id": 62,
       "youtube_video_id": "TqXU6QtXnx8",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T16:38:30.141665+00:00"
+      "captured_at": "2026-12-09T18:38:01.531813+00:00"
     },
     {
-      "id": 53,
+      "id": 61,
       "youtube_video_id": "nEpeV9hCyME",
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T16:38:30.140304+00:00"
+      "captured_at": "2026-12-09T18:38:01.530740+00:00"
     },
     {
-      "id": 52,
+      "id": 60,
       "youtube_video_id": "-Q5onVJ1nIY",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T16:38:30.138995+00:00"
+      "captured_at": "2026-12-09T18:38:01.529678+00:00"
     },
     {
-      "id": 51,
+      "id": 59,
       "youtube_video_id": "wHv4DJ6_VoI",
       "views": 2,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T16:38:30.137533+00:00"
+      "captured_at": "2026-12-09T18:38:01.528555+00:00"
     },
     {
-      "id": 50,
+      "id": 58,
       "youtube_video_id": "Vs5uKzT223w",
       "views": 1,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T16:38:30.136059+00:00"
+      "captured_at": "2026-12-09T18:38:01.527422+00:00"
     },
     {
-      "id": 49,
+      "id": 57,
       "youtube_video_id": "mOjiZZ0Fzoc",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T16:38:30.134717+00:00"
+      "captured_at": "2026-12-09T18:38:01.526262+00:00"
     },
     {
-      "id": 48,
+      "id": 56,
       "youtube_video_id": "TW4VZfwrQOc",
-      "views": 0,
+      "views": 2,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T16:38:30.133217+00:00"
+      "captured_at": "2026-12-09T18:38:01.525058+00:00"
     },
     {
-      "id": 47,
+      "id": 55,
       "youtube_video_id": "IJ8ivnjv-RQ",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T16:38:30.131387+00:00"
+      "captured_at": "2026-12-09T18:38:01.512873+00:00"
     },
     {
       "id": 22,
@@ -677,6 +677,14 @@
     }
   ],
   "logs": [
+    {
+      "id": 87,
+      "level": "WARN",
+      "component": "scheduler",
+      "message": "Skipped auto-run for Ep 6: awaiting Flow AI clips in assets/flow_clips/ep006/",
+      "details_json": "{\"missing_beats\": [1, 2, 3, 4, 5, 6, 7]}",
+      "created_at": "2026-12-09T18:38:00.715181+00:00"
+    },
     {
       "id": 86,
       "level": "INFO",
@@ -988,14 +996,6 @@
       "message": "Using 8 Flow AI video clip(s) for Ep 3",
       "details_json": "{}",
       "created_at": "2026-12-08T10:04:26.979904+00:00"
-    },
-    {
-      "id": 47,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover generated via gTTS (Hindi India)",
-      "details_json": "{}",
-      "created_at": "2026-12-08T10:04:26.758819+00:00"
     }
   ]
 }
