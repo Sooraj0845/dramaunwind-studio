@@ -1,6 +1,7 @@
 {
   "automation_enabled": true,
   "series_mode": "sharma_niwas",
+  "require_flow_clips": true,
   "publish_time_ist": "13:00",
   "weekly_target": 14,
   "min_duration_sec": 45,

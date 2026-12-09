@@ -143,6 +143,29 @@ class AutomationScheduler:
             next_ep = int(self.db.get_setting("sharma_niwas_next_ep", 1))
             if next_ep > 100:
                 return {"resumed": resumed, "triggered_new": False, "reason": "sharma_niwas_100_episodes_completed"}
+            if cfg.get("require_flow_clips", False):
+                from app.data import get_episode
+                from app.providers.sharma_niwas_renderer import find_episode_flow_clip
+
+                episode_spec = get_episode(next_ep)
+                missing_clips = [
+                    idx
+                    for idx in range(1, len(episode_spec["beats"]) + 1)
+                    if find_episode_flow_clip(episode_spec, idx, self.settings.flow_clips_dir) is None
+                ]
+                if missing_clips:
+                    self.db.log_event(
+                        "WARN",
+                        "scheduler",
+                        f"Skipped auto-run for Ep {next_ep}: awaiting Flow AI clips in assets/flow_clips/ep{next_ep:03d}/",
+                        {"missing_beats": missing_clips},
+                    )
+                    return {
+                        "resumed": resumed,
+                        "triggered_new": False,
+                        "reason": "awaiting_flow_clips",
+                        "episode": next_ep,
+                    }
             job = self.orchestrator.run_sharma_niwas_episode(
                 episode_number=next_ep,
                 scheduled_publish_at_utc=next_slot["publish_at_utc"],

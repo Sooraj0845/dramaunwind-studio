@@ -416,6 +416,34 @@ class DramaUnwindCoreTests(unittest.TestCase):
             self.assertEqual(qc.metrics["height"], 1920)
             self.assertGreater(qc.metrics["mean_volume_db"], -40.0)
 
+    def test_require_flow_clips_skips_unstocked_cron_run(self) -> None:
+        from app.scheduler.runner import AutomationScheduler
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "schedule_config.json").write_text(
+                json.dumps(
+                    {
+                        "automation_enabled": True,
+                        "series_mode": "sharma_niwas",
+                        "require_flow_clips": True,
+                        "weekly_target": 2,
+                        "weekly_slots": [{"day": "Monday", "category": "comedy", "time_ist": "19:00"}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            settings = Settings.from_env(root)
+            settings.flow_clips_dir = root / "assets" / "flow_clips"
+            db = Database(root / "guard.db")
+            sync_repo_schedule_config(settings, db)
+            db.set_setting("sharma_niwas_next_ep", 6)
+
+            tick = AutomationScheduler(settings, db).run_tick(allow_upload=False)
+            self.assertFalse(tick["triggered_new"])
+            self.assertEqual(tick["reason"], "awaiting_flow_clips")
+            self.assertEqual(tick["episode"], 6)
+
 
 if __name__ == "__main__":
     unittest.main()
