@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-09T15:56:43.876245+00:00",
+  "generated_at_utc": "2026-12-09T16:38:30.422375+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -212,6 +212,27 @@
     }
   ],
   "jobs": [
+    {
+      "id": 17,
+      "job_uid": "sn-ep004-5cf86b",
+      "category": "comedy",
+      "scheduled_publish_at": "2026-12-10T07:30:00Z",
+      "status": "completed",
+      "current_stage": "scheduled_public",
+      "story_id": 11,
+      "voice_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep004-5cf86b/voiceover.wav",
+      "subtitle_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep004-5cf86b/subtitles/subtitles.srt",
+      "visual_manifest_json": null,
+      "video_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep004-5cf86b/sn-ep004-5cf86b_final.mp4",
+      "qc_report_json": "{\"passed\": true, \"checks\": {\"file_exists\": true, \"has_video_stream\": true, \"has_audio_stream\": true, \"resolution_1080x1920\": true, \"aspect_ratio_9_16\": true, \"duration_valid\": true, \"audio_not_silent\": true, \"visual_continuity\": true, \"subtitles_valid\": true, \"fiction_disclaimer_present\": true, \"audio_license_approved\": true}, \"failures\": [], \"metrics\": {\"duration_sec\": 51.433333, \"width\": 1080, \"height\": 1920, \"mean_volume_db\": -16.6, \"subtitle_cues\": 8, \"decoded_frame_count\": 1543}}",
+      "youtube_video_id": "IJ8ivnjv-RQ",
+      "youtube_url": "https://www.youtube.com/shorts/IJ8ivnjv-RQ",
+      "upload_hash": "303f8fee0846e37637fc9dc903fc2a4324360338d8630b9fa24b5b58c34e7613",
+      "retry_count": 0,
+      "error_message": null,
+      "created_at": "2026-12-09T16:37:41.888193+00:00",
+      "updated_at": "2026-12-09T16:38:29.900138+00:00"
+    },
     {
       "id": 16,
       "job_uid": "sn-ep003-e00d63",
@@ -553,66 +574,74 @@
     {
       "provider": "youtube_upload",
       "usage_date": "2026-12-09",
-      "request_count": 2,
+      "request_count": 3,
       "daily_limit": 5
     }
   ],
   "analytics": [
     {
-      "id": 46,
+      "id": 54,
       "youtube_video_id": "TqXU6QtXnx8",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T15:56:43.672360+00:00"
+      "captured_at": "2026-12-09T16:38:30.141665+00:00"
     },
     {
-      "id": 45,
+      "id": 53,
       "youtube_video_id": "nEpeV9hCyME",
       "views": 2,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T15:56:43.671711+00:00"
+      "captured_at": "2026-12-09T16:38:30.140304+00:00"
     },
     {
-      "id": 44,
+      "id": 52,
       "youtube_video_id": "-Q5onVJ1nIY",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T15:56:43.671061+00:00"
+      "captured_at": "2026-12-09T16:38:30.138995+00:00"
     },
     {
-      "id": 43,
+      "id": 51,
       "youtube_video_id": "wHv4DJ6_VoI",
       "views": 2,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T15:56:43.670359+00:00"
+      "captured_at": "2026-12-09T16:38:30.137533+00:00"
     },
     {
-      "id": 42,
+      "id": 50,
       "youtube_video_id": "Vs5uKzT223w",
       "views": 1,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T15:56:43.669650+00:00"
+      "captured_at": "2026-12-09T16:38:30.136059+00:00"
     },
     {
-      "id": 41,
+      "id": 49,
       "youtube_video_id": "mOjiZZ0Fzoc",
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T15:56:43.668505+00:00"
+      "captured_at": "2026-12-09T16:38:30.134717+00:00"
     },
     {
-      "id": 40,
+      "id": 48,
       "youtube_video_id": "TW4VZfwrQOc",
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-09T15:56:43.667305+00:00"
+      "captured_at": "2026-12-09T16:38:30.133217+00:00"
+    },
+    {
+      "id": 47,
+      "youtube_video_id": "IJ8ivnjv-RQ",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "captured_at": "2026-12-09T16:38:30.131387+00:00"
     },
     {
       "id": 22,
@@ -648,6 +677,30 @@
     }
   ],
   "logs": [
+    {
+      "id": 86,
+      "level": "INFO",
+      "component": "notifier",
+      "message": "Sharma Niwas Scheduled: Ep 4 – Andhera Hour -> https://www.youtube.com/shorts/IJ8ivnjv-RQ",
+      "details_json": "{}",
+      "created_at": "2026-12-09T16:38:29.902709+00:00"
+    },
+    {
+      "id": 85,
+      "level": "INFO",
+      "component": "sharma_visuals",
+      "message": "Using 7 Flow AI video clip(s) for Ep 4",
+      "details_json": "{}",
+      "created_at": "2026-12-09T16:37:44.661883+00:00"
+    },
+    {
+      "id": 84,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Using native Flow AI dialogue audio + lip-sync for Ep 4 (7 clips, 51.43s)",
+      "details_json": "{}",
+      "created_at": "2026-12-09T16:37:44.495128+00:00"
+    },
     {
       "id": 83,
       "level": "INFO",
@@ -943,30 +996,6 @@
       "message": "Voiceover generated via gTTS (Hindi India)",
       "details_json": "{}",
       "created_at": "2026-12-08T10:04:26.758819+00:00"
-    },
-    {
-      "id": 46,
-      "level": "WARN",
-      "component": "tts_generator",
-      "message": "TTS provider gemini_tts unavailable",
-      "details_json": "{\"error\": \"Gemini TTS failed: The read operation timed out\"}",
-      "created_at": "2026-12-08T10:04:26.312114+00:00"
-    },
-    {
-      "id": 45,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover via Gemini Emotional TTS (Golu)",
-      "details_json": "{}",
-      "created_at": "2026-12-08T10:03:37.028717+00:00"
-    },
-    {
-      "id": 44,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover generated via gTTS (Hindi India)",
-      "details_json": "{}",
-      "created_at": "2026-12-08T10:03:23.088943+00:00"
     }
   ]
 }
