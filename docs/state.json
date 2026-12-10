@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T01:18:07.983629+00:00",
+  "generated_at_utc": "2026-12-10T20:29:50.102222+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -41,7 +41,7 @@
     "channel_title": "Dramaunwind",
     "channel_id": "UC7aFfYl00zdx_RBQsPdh4Lg",
     "subscribers": 0,
-    "views": 41,
+    "views": 227,
     "verification_note": "Unverified Google Cloud OAuth apps upload videos as private until YouTube API audit approval."
   },
   "schedule": {
@@ -127,18 +127,6 @@
   },
   "upcoming_calendar": [
     {
-      "day": "Thursday",
-      "category": "comedy",
-      "publish_at_ist": "2026-12-10T13:00:00+05:30",
-      "publish_at_utc": "2026-12-10T07:30:00Z"
-    },
-    {
-      "day": "Thursday",
-      "category": "comedy",
-      "publish_at_ist": "2026-12-10T19:00:00+05:30",
-      "publish_at_utc": "2026-12-10T13:30:00Z"
-    },
-    {
       "day": "Friday",
       "category": "comedy",
       "publish_at_ist": "2026-12-11T13:00:00+05:30",
@@ -209,6 +197,18 @@
       "category": "comedy",
       "publish_at_ist": "2026-12-16T19:00:00+05:30",
       "publish_at_utc": "2026-12-16T13:30:00Z"
+    },
+    {
+      "day": "Thursday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-17T13:00:00+05:30",
+      "publish_at_utc": "2026-12-17T07:30:00Z"
+    },
+    {
+      "day": "Thursday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-17T19:00:00+05:30",
+      "publish_at_utc": "2026-12-17T13:30:00Z"
     }
   ],
   "jobs": [
@@ -573,68 +573,68 @@
   "usage": [],
   "analytics": [
     {
-      "id": 70,
+      "id": 78,
       "youtube_video_id": "TqXU6QtXnx8",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-10T01:18:07.817821+00:00"
+      "captured_at": "2026-12-10T20:29:49.854018+00:00"
     },
     {
-      "id": 69,
+      "id": 77,
       "youtube_video_id": "nEpeV9hCyME",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-10T01:18:07.816407+00:00"
+      "captured_at": "2026-12-10T20:29:49.852825+00:00"
     },
     {
-      "id": 68,
+      "id": 76,
       "youtube_video_id": "-Q5onVJ1nIY",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-10T01:18:07.810403+00:00"
+      "captured_at": "2026-12-10T20:29:49.851498+00:00"
     },
     {
-      "id": 67,
+      "id": 75,
       "youtube_video_id": "wHv4DJ6_VoI",
-      "views": 2,
+      "views": 4,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-10T01:18:07.806145+00:00"
+      "captured_at": "2026-12-10T20:29:49.849980+00:00"
     },
     {
-      "id": 66,
+      "id": 74,
       "youtube_video_id": "Vs5uKzT223w",
-      "views": 1,
+      "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-10T01:18:07.804630+00:00"
+      "captured_at": "2026-12-10T20:29:49.848794+00:00"
     },
     {
-      "id": 65,
+      "id": 73,
       "youtube_video_id": "mOjiZZ0Fzoc",
-      "views": 1,
-      "likes": 0,
+      "views": 221,
+      "likes": 4,
       "comments": 0,
-      "captured_at": "2026-12-10T01:18:07.802641+00:00"
+      "captured_at": "2026-12-10T20:29:49.847550+00:00"
     },
     {
-      "id": 64,
+      "id": 72,
       "youtube_video_id": "TW4VZfwrQOc",
-      "views": 2,
+      "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-10T01:18:07.799457+00:00"
+      "captured_at": "2026-12-10T20:29:49.846144+00:00"
     },
     {
-      "id": 63,
+      "id": 71,
       "youtube_video_id": "IJ8ivnjv-RQ",
-      "views": 1,
-      "likes": 0,
+      "views": 110,
+      "likes": 2,
       "comments": 0,
-      "captured_at": "2026-12-10T01:18:07.796582+00:00"
+      "captured_at": "2026-12-10T20:29:49.843929+00:00"
     },
     {
       "id": 22,
@@ -670,6 +670,14 @@
     }
   ],
   "logs": [
+    {
+      "id": 89,
+      "level": "WARN",
+      "component": "scheduler",
+      "message": "Skipped auto-run for Ep 6: awaiting Flow AI clips in assets/flow_clips/ep006/",
+      "details_json": "{\"missing_beats\": [1, 2, 3, 4, 5, 6, 7]}",
+      "created_at": "2026-12-10T20:29:49.281058+00:00"
+    },
     {
       "id": 88,
       "level": "WARN",
@@ -981,14 +989,6 @@
       "message": "Using native Flow AI dialogue audio + lip-sync for Ep 1 (7 clips, 56.71s)",
       "details_json": "{}",
       "created_at": "2026-12-08T10:39:33.723402+00:00"
-    },
-    {
-      "id": 49,
-      "level": "INFO",
-      "component": "notifier",
-      "message": "Sharma Niwas Scheduled: Ep 3 – Bijli Ka Bill -> https://www.youtube.com/shorts/JhOu6j3J3nI",
-      "details_json": "{}",
-      "created_at": "2026-12-08T10:05:18.868347+00:00"
     }
   ]
 }
