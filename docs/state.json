@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T20:29:50.102222+00:00",
+  "generated_at_utc": "2026-12-11T01:15:06.707335+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -212,6 +212,27 @@
     }
   ],
   "jobs": [
+    {
+      "id": 18,
+      "job_uid": "sn-ep005-a5444c",
+      "category": "comedy",
+      "scheduled_publish_at": "2026-12-11T07:30:00Z",
+      "status": "completed",
+      "current_stage": "scheduled_public",
+      "story_id": 12,
+      "voice_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep005-a5444c/voiceover.wav",
+      "subtitle_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep005-a5444c/subtitles/subtitles.srt",
+      "visual_manifest_json": null,
+      "video_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep005-a5444c/sn-ep005-a5444c_final.mp4",
+      "qc_report_json": "{\"passed\": true, \"checks\": {\"file_exists\": true, \"has_video_stream\": true, \"has_audio_stream\": true, \"resolution_1080x1920\": true, \"aspect_ratio_9_16\": true, \"duration_valid\": true, \"audio_not_silent\": true, \"visual_continuity\": true, \"subtitles_valid\": true, \"fiction_disclaimer_present\": true, \"audio_license_approved\": true}, \"failures\": [], \"metrics\": {\"duration_sec\": 51.133333, \"width\": 1080, \"height\": 1920, \"mean_volume_db\": -16.9, \"subtitle_cues\": 8, \"decoded_frame_count\": 1534}}",
+      "youtube_video_id": "79PYnYOdnvs",
+      "youtube_url": "https://www.youtube.com/shorts/79PYnYOdnvs",
+      "upload_hash": "ff2299bf81e2bd6346a044880e298046f282cdd3441091842daa23071ca9d962",
+      "retry_count": 0,
+      "error_message": null,
+      "created_at": "2026-12-11T01:14:07.831121+00:00",
+      "updated_at": "2026-12-11T01:15:06.270978+00:00"
+    },
     {
       "id": 17,
       "job_uid": "sn-ep004-5cf86b",
@@ -570,71 +591,86 @@
       "updated_at": "2026-12-06T15:01:09.784472+00:00"
     }
   ],
-  "usage": [],
+  "usage": [
+    {
+      "provider": "youtube_upload",
+      "usage_date": "2026-12-11",
+      "request_count": 1,
+      "daily_limit": 5
+    }
+  ],
   "analytics": [
     {
-      "id": 78,
+      "id": 87,
       "youtube_video_id": "TqXU6QtXnx8",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-10T20:29:49.854018+00:00"
+      "captured_at": "2026-12-11T01:15:06.512955+00:00"
     },
     {
-      "id": 77,
+      "id": 86,
       "youtube_video_id": "nEpeV9hCyME",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-10T20:29:49.852825+00:00"
+      "captured_at": "2026-12-11T01:15:06.511676+00:00"
     },
     {
-      "id": 76,
+      "id": 85,
       "youtube_video_id": "-Q5onVJ1nIY",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-10T20:29:49.851498+00:00"
+      "captured_at": "2026-12-11T01:15:06.510319+00:00"
     },
     {
-      "id": 75,
+      "id": 84,
       "youtube_video_id": "wHv4DJ6_VoI",
       "views": 4,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-10T20:29:49.849980+00:00"
+      "captured_at": "2026-12-11T01:15:06.509116+00:00"
     },
     {
-      "id": 74,
+      "id": 83,
       "youtube_video_id": "Vs5uKzT223w",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-10T20:29:49.848794+00:00"
+      "captured_at": "2026-12-11T01:15:06.507834+00:00"
     },
     {
-      "id": 73,
+      "id": 82,
       "youtube_video_id": "mOjiZZ0Fzoc",
       "views": 221,
       "likes": 4,
       "comments": 0,
-      "captured_at": "2026-12-10T20:29:49.847550+00:00"
+      "captured_at": "2026-12-11T01:15:06.506567+00:00"
     },
     {
-      "id": 72,
+      "id": 81,
       "youtube_video_id": "TW4VZfwrQOc",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-10T20:29:49.846144+00:00"
+      "captured_at": "2026-12-11T01:15:06.505208+00:00"
     },
     {
-      "id": 71,
+      "id": 80,
       "youtube_video_id": "IJ8ivnjv-RQ",
-      "views": 110,
+      "views": 111,
       "likes": 2,
       "comments": 0,
-      "captured_at": "2026-12-10T20:29:49.843929+00:00"
+      "captured_at": "2026-12-11T01:15:06.503760+00:00"
+    },
+    {
+      "id": 79,
+      "youtube_video_id": "79PYnYOdnvs",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "captured_at": "2026-12-11T01:15:06.502108+00:00"
     },
     {
       "id": 22,
@@ -670,6 +706,30 @@
     }
   ],
   "logs": [
+    {
+      "id": 92,
+      "level": "INFO",
+      "component": "notifier",
+      "message": "Sharma Niwas Scheduled: Ep 5 – Pinky Aunty Ki Afwah -> https://www.youtube.com/shorts/79PYnYOdnvs",
+      "details_json": "{}",
+      "created_at": "2026-12-11T01:15:06.274071+00:00"
+    },
+    {
+      "id": 91,
+      "level": "INFO",
+      "component": "sharma_visuals",
+      "message": "Using 7 Flow AI video clip(s) for Ep 5",
+      "details_json": "{}",
+      "created_at": "2026-12-11T01:14:11.652651+00:00"
+    },
+    {
+      "id": 90,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Using native Flow AI dialogue audio + lip-sync for Ep 5 (7 clips, 51.13s)",
+      "details_json": "{}",
+      "created_at": "2026-12-11T01:14:11.513107+00:00"
+    },
     {
       "id": 89,
       "level": "WARN",
@@ -965,30 +1025,6 @@
       "message": "Using native Flow AI dialogue audio + lip-sync for Ep 1 (7 clips, 50.45s)",
       "details_json": "{}",
       "created_at": "2026-12-08T12:02:51.663665+00:00"
-    },
-    {
-      "id": 52,
-      "level": "INFO",
-      "component": "notifier",
-      "message": "Sharma Niwas Scheduled: Ep 1 – Naya Kirayedaar -> https://www.youtube.com/shorts/BMXThvCHwtA",
-      "details_json": "{}",
-      "created_at": "2026-12-08T10:40:19.824145+00:00"
-    },
-    {
-      "id": 51,
-      "level": "INFO",
-      "component": "sharma_visuals",
-      "message": "Using 7 Flow AI video clip(s) for Ep 1",
-      "details_json": "{}",
-      "created_at": "2026-12-08T10:39:33.868526+00:00"
-    },
-    {
-      "id": 50,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Using native Flow AI dialogue audio + lip-sync for Ep 1 (7 clips, 56.71s)",
-      "details_json": "{}",
-      "created_at": "2026-12-08T10:39:33.723402+00:00"
     }
   ]
 }
