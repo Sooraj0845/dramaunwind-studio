@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-11T04:10:50.672544+00:00",
+  "generated_at_utc": "2026-12-11T21:39:48.579445+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -40,8 +40,8 @@
     "libs_installed": true,
     "channel_title": "Dramaunwind",
     "channel_id": "UC7aFfYl00zdx_RBQsPdh4Lg",
-    "subscribers": 0,
-    "views": 391,
+    "subscribers": 4,
+    "views": 657,
     "verification_note": "Unverified Google Cloud OAuth apps upload videos as private until YouTube API audit approval."
   },
   "schedule": {
@@ -127,18 +127,6 @@
   },
   "upcoming_calendar": [
     {
-      "day": "Friday",
-      "category": "comedy",
-      "publish_at_ist": "2026-12-11T13:00:00+05:30",
-      "publish_at_utc": "2026-12-11T07:30:00Z"
-    },
-    {
-      "day": "Friday",
-      "category": "comedy",
-      "publish_at_ist": "2026-12-11T19:00:00+05:30",
-      "publish_at_utc": "2026-12-11T13:30:00Z"
-    },
-    {
       "day": "Saturday",
       "category": "comedy",
       "publish_at_ist": "2026-12-12T13:00:00+05:30",
@@ -209,9 +197,42 @@
       "category": "comedy",
       "publish_at_ist": "2026-12-17T19:00:00+05:30",
       "publish_at_utc": "2026-12-17T13:30:00Z"
+    },
+    {
+      "day": "Friday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-18T13:00:00+05:30",
+      "publish_at_utc": "2026-12-18T07:30:00Z"
+    },
+    {
+      "day": "Friday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-18T19:00:00+05:30",
+      "publish_at_utc": "2026-12-18T13:30:00Z"
     }
   ],
   "jobs": [
+    {
+      "id": 20,
+      "job_uid": "sn-ep007-7ac7df",
+      "category": "comedy",
+      "scheduled_publish_at": "2026-12-12T07:30:00Z",
+      "status": "completed",
+      "current_stage": "scheduled_public",
+      "story_id": 14,
+      "voice_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep007-7ac7df/voiceover.wav",
+      "subtitle_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep007-7ac7df/subtitles/subtitles.srt",
+      "visual_manifest_json": null,
+      "video_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep007-7ac7df/sn-ep007-7ac7df_final.mp4",
+      "qc_report_json": "{\"passed\": true, \"checks\": {\"file_exists\": true, \"has_video_stream\": true, \"has_audio_stream\": true, \"resolution_1080x1920\": true, \"aspect_ratio_9_16\": true, \"duration_valid\": true, \"audio_not_silent\": true, \"visual_continuity\": true, \"subtitles_valid\": true, \"fiction_disclaimer_present\": true, \"audio_license_approved\": true}, \"failures\": [], \"metrics\": {\"duration_sec\": 59.0, \"width\": 1080, \"height\": 1920, \"mean_volume_db\": -17.0, \"subtitle_cues\": 10, \"decoded_frame_count\": 1770}}",
+      "youtube_video_id": "AoZJDoj93hw",
+      "youtube_url": "https://www.youtube.com/shorts/AoZJDoj93hw",
+      "upload_hash": "2211924e65aa16ae7ebb26f3d99fd148baf3c8e4b15ec73519b7aa4bd18bbfed",
+      "retry_count": 0,
+      "error_message": null,
+      "created_at": "2026-12-11T21:38:48.185390+00:00",
+      "updated_at": "2026-12-11T21:39:48.184075+00:00"
+    },
     {
       "id": 19,
       "job_uid": "sn-ep006-5ef619",
@@ -616,74 +637,82 @@
     {
       "provider": "youtube_upload",
       "usage_date": "2026-12-11",
-      "request_count": 2,
+      "request_count": 3,
       "daily_limit": 5
     }
   ],
   "analytics": [
     {
-      "id": 95,
+      "id": 104,
       "youtube_video_id": "TqXU6QtXnx8",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-11T04:10:50.445299+00:00"
+      "captured_at": "2026-12-11T21:39:48.414498+00:00"
     },
     {
-      "id": 94,
+      "id": 103,
       "youtube_video_id": "nEpeV9hCyME",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-11T04:10:50.444203+00:00"
+      "captured_at": "2026-12-11T21:39:48.413332+00:00"
     },
     {
-      "id": 93,
+      "id": 102,
       "youtube_video_id": "-Q5onVJ1nIY",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-11T04:10:50.443170+00:00"
+      "captured_at": "2026-12-11T21:39:48.412074+00:00"
     },
     {
-      "id": 92,
+      "id": 101,
       "youtube_video_id": "mOjiZZ0Fzoc",
-      "views": 222,
+      "views": 239,
       "likes": 4,
       "comments": 0,
-      "captured_at": "2026-12-11T04:10:50.442051+00:00"
+      "captured_at": "2026-12-11T21:39:48.410905+00:00"
     },
     {
-      "id": 91,
+      "id": 100,
       "youtube_video_id": "TW4VZfwrQOc",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-11T04:10:50.441032+00:00"
+      "captured_at": "2026-12-11T21:39:48.409673+00:00"
     },
     {
-      "id": 90,
+      "id": 99,
       "youtube_video_id": "IJ8ivnjv-RQ",
-      "views": 126,
-      "likes": 2,
+      "views": 479,
+      "likes": 10,
       "comments": 0,
-      "captured_at": "2026-12-11T04:10:50.439942+00:00"
+      "captured_at": "2026-12-11T21:39:48.408545+00:00"
     },
     {
-      "id": 89,
+      "id": 98,
       "youtube_video_id": "79PYnYOdnvs",
-      "views": 1,
+      "views": 24,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-11T04:10:50.438830+00:00"
+      "captured_at": "2026-12-11T21:39:48.407338+00:00"
     },
     {
-      "id": 88,
+      "id": 97,
       "youtube_video_id": "F5up9FAp4ys",
+      "views": 812,
+      "likes": 15,
+      "comments": 0,
+      "captured_at": "2026-12-11T21:39:48.406061+00:00"
+    },
+    {
+      "id": 96,
+      "youtube_video_id": "AoZJDoj93hw",
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-11T04:10:50.437410+00:00"
+      "captured_at": "2026-12-11T21:39:48.404547+00:00"
     },
     {
       "id": 84,
@@ -735,6 +764,30 @@
     }
   ],
   "logs": [
+    {
+      "id": 98,
+      "level": "INFO",
+      "component": "notifier",
+      "message": "Sharma Niwas Scheduled: Ep 7 – Pintu Ka Startup Idea #1 -> https://www.youtube.com/shorts/AoZJDoj93hw",
+      "details_json": "{}",
+      "created_at": "2026-12-11T21:39:48.188432+00:00"
+    },
+    {
+      "id": 97,
+      "level": "INFO",
+      "component": "sharma_visuals",
+      "message": "Using 9 Flow AI video clip(s) for Ep 7",
+      "details_json": "{}",
+      "created_at": "2026-12-11T21:38:52.289464+00:00"
+    },
+    {
+      "id": 96,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Using native Flow AI dialogue audio + lip-sync for Ep 7 (9 clips, 59.0s)",
+      "details_json": "{}",
+      "created_at": "2026-12-11T21:38:52.141074+00:00"
+    },
     {
       "id": 95,
       "level": "INFO",
@@ -1030,30 +1083,6 @@
       "message": "TTS provider gemini_tts unavailable",
       "details_json": "{\"error\": \"Gemini TTS HTTP 429: stopped safely without billing.\"}",
       "created_at": "2026-12-08T16:10:16.853531+00:00"
-    },
-    {
-      "id": 58,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover via Gemini Emotional TTS (Ramesh)",
-      "details_json": "{}",
-      "created_at": "2026-12-08T16:10:12.502198+00:00"
-    },
-    {
-      "id": 57,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover via Gemini Emotional TTS (Ria)",
-      "details_json": "{}",
-      "created_at": "2026-12-08T16:10:01.236365+00:00"
-    },
-    {
-      "id": 56,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover via Gemini Emotional TTS (Ramesh)",
-      "details_json": "{}",
-      "created_at": "2026-12-08T16:09:29.936976+00:00"
     }
   ]
 }
