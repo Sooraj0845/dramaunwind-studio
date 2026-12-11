@@ -85,6 +85,7 @@ class BeatTiming:
     reaction: str
     start_sec: float
     end_sec: float
+    start_trim_sec: float = 0.0
 
 
 SFX_FLOW_CUES: Dict[str, str] = {
@@ -377,7 +378,8 @@ def render_episode_visuals(
                 else:
                     cap = flow_clips[active_beat.index]
                     src_fps = flow_fps.get(active_beat.index, float(FPS))
-                    desired_src_idx = max(0, int((cur_sec - active_beat.start_sec) * src_fps * flow_speed))
+                    trim_offset = active_beat.start_trim_sec if native_flow_audio else 0.0
+                    desired_src_idx = max(0, int((trim_offset + (cur_sec - active_beat.start_sec) * flow_speed) * src_fps))
                     cur_pos = flow_src_pos.get(active_beat.index, -1)
                     raw_f = last_flow_frame.get(active_beat.index)
                     while cur_pos < desired_src_idx:
@@ -460,7 +462,10 @@ def render_episode_visuals(
                 cv2.rectangle(frame, (18, 18), (WIDTH - 18, HEIGHT - 18), (55, 195, 245), 10)
                 cv2.rectangle(frame, (60, 250), (WIDTH - 60, 355), (18, 20, 30), -1)
                 cv2.rectangle(frame, (60, 250), (WIDTH - 60, 355), (55, 195, 245), 4)
-                cv2.putText(frame, "NEXT EPISODE COMING UP ->", (165, 318), cv2.FONT_HERSHEY_DUPLEX, 1.08, (55, 195, 245), 3, cv2.LINE_AA)
+                cta_text = "SUBSCRIBE FOR PART 2 ->"
+                (tw, _th), _ = cv2.getTextSize(cta_text, cv2.FONT_HERSHEY_DUPLEX, 1.08, 3)
+                tx = max(80, (WIDTH - tw) // 2)
+                cv2.putText(frame, cta_text, (tx, 318), cv2.FONT_HERSHEY_DUPLEX, 1.08, (55, 195, 245), 3, cv2.LINE_AA)
 
             writer.write(frame)
     finally:

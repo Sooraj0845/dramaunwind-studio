@@ -30,6 +30,10 @@ on:
         default: true
         type: boolean
 
+concurrency:
+  group: dramaunwind-pipeline
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -126,7 +130,14 @@ jobs:
 
           if [ -f docs/state.json ]; then
             git add -f docs/state.json
-            git diff --cached --quiet || (git commit -m "chore: update dashboard state [skip ci]" && git push)
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: update dashboard state [skip ci]"
+              for i in 1 2 3; do
+                git pull --rebase origin main || true
+                git push && break
+                sleep 3
+              done
+            fi
           fi
 
           if [ -f data/dramaunwind.db ]; then
@@ -138,5 +149,8 @@ jobs:
             cp /tmp/state_backup/dramaunwind.db data/dramaunwind.db
             git add -f data/dramaunwind.db
             git commit -m "chore: persist pipeline state (run ${{ github.run_number }})"
-            git push -f origin automation-state-tmp:automation-state
+            for i in 1 2 3; do
+              git push -f origin automation-state-tmp:automation-state && break
+              sleep 3
+            done
           fi

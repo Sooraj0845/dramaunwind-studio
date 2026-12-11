@@ -409,8 +409,8 @@ class VoiceoverGenerator:
             raise RuntimeError(f"Character voice modulation failed: {proc.stderr[-250:]}")
         return _wav_duration(dst_wav)
 
-    def _extract_flow_clip_audio(self, clip_path: Path, out_wav: Path) -> Optional[float]:
-        """Extract audible native audio from a Flow AI MP4 clip, trimming trailing dead silence."""
+    def _extract_flow_clip_audio(self, clip_path: Path, out_wav: Path) -> Optional[Tuple[float, float]]:
+        """Extract audible native audio from a Flow AI MP4 clip, trimming leading and trailing dead silence."""
         probe = subprocess.run(
             [self.ffmpeg_exe, "-i", str(clip_path), "-af", "volumedetect,silencedetect=noise=-38dB:d=0.45", "-f", "null", "-"],
             capture_output=True,
@@ -431,23 +431,34 @@ class VoiceoverGenerator:
         if clip_dur <= 0.5 or max_db <= -45.0:
             return None
 
+        trim_start = 0.0
         trim_end = clip_dur
-        sil_starts = [float(x) for x in re.findall(r"silence_start:\s*(\d+(?:\.\d+)?)", stderr)]
-        sil_ends = [float(x) for x in re.findall(r"silence_end:\s*(\d+(?:\.\d+)?)", stderr)]
-        if sil_starts and sil_ends and len(sil_ends) >= len(sil_starts) and sil_ends[-1] >= clip_dur - 0.2:
-            trim_end = min(clip_dur, max(3.2, sil_starts[-1] + 0.30))
+        sil_starts = [float(x) for x in re.findall(r"silence_start:\s*(-?\d+(?:\.\d+)?)", stderr)]
+        sil_ends = [float(x) for x in re.findall(r"silence_end:\s*(-?\d+(?:\.\d+)?)", stderr)]
 
+        if sil_starts and sil_ends and sil_starts[0] <= 0.05 and sil_ends[0] <= min(1.5, clip_dur * 0.25):
+            trim_start = max(0.0, sil_ends[0] - 0.08)
+
+        if sil_starts and sil_ends and len(sil_ends) >= len(sil_starts) and sil_ends[-1] >= clip_dur - 0.2:
+            if not (len(sil_starts) == 1 and sil_starts[0] <= 0.05 and sil_ends[0] < clip_dur - 0.2):
+                trim_end = min(clip_dur, max(trim_start + 3.2, sil_starts[-1] + 0.30))
+                trim_end = min(clip_dur, max(trim_end, trim_start + 1.0))
+
+        duration = max(0.5, trim_end - trim_start)
         speed = max(0.85, min(1.35, float(getattr(self.settings, "flow_speed_multiplier", 1.10))))
         out_wav.parent.mkdir(parents=True, exist_ok=True)
-        # Apply -t before -i so trimming happens in source time before atempo speeds up the audio.
-        cmd = [self.ffmpeg_exe, "-y", "-t", f"{trim_end:.3f}", "-i", str(clip_path), "-vn"]
+        # Apply -ss and -t before -i so trimming happens in source time before atempo speeds up the audio.
+        cmd = [self.ffmpeg_exe, "-y"]
+        if trim_start > 0.0:
+            cmd.extend(["-ss", f"{trim_start:.3f}"])
+        cmd.extend(["-t", f"{duration:.3f}", "-i", str(clip_path), "-vn"])
         if abs(speed - 1.0) > 0.01:
             cmd.extend(["-af", f"atempo={speed:.3f}"])
         cmd.extend(["-ac", "1", "-ar", "24000", "-sample_fmt", "s16", str(out_wav)])
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
         if proc.returncode != 0 or not out_wav.exists():
             return None
-        return _wav_duration(out_wav)
+        return (_wav_duration(out_wav), round(trim_start, 3))
 
     def _try_native_flow_dialogue(
         self, episode: EpisodeSpec, work_dir: Path
@@ -459,6 +470,7 @@ class VoiceoverGenerator:
         beats = episode["beats"]
         clip_wavs: List[Path] = []
         raw_durs: List[float] = []
+        trim_starts: List[float] = []
         lines_dir = work_dir / "lines"
 
         for idx, _beat in enumerate(beats, start=1):
@@ -466,18 +478,29 @@ class VoiceoverGenerator:
             if clip_p is None:
                 return None
             out_wav = lines_dir / f"flow_beat_{idx:02d}.wav"
-            dur = self._extract_flow_clip_audio(clip_p, out_wav)
-            if dur is None or dur <= 0.5:
+            extracted = self._extract_flow_clip_audio(clip_p, out_wav)
+            if extracted is None or extracted[0] <= 0.5:
                 return None
+            dur, start_trim = extracted
             clip_wavs.append(out_wav)
             raw_durs.append(dur)
+            trim_starts.append(start_trim)
 
         # Fit comfortably within YouTube Shorts <= 60s cap without cutting speech
         raw_sum = sum(raw_durs)
         max_speech_budget = 58.0
         if raw_sum > max_speech_budget:
             ratio = max_speech_budget / raw_sum
-            capped_durs = [max(3.0, round(d * ratio, 2)) for d in raw_durs]
+            min_beat = min(3.0, max_speech_budget / max(len(raw_durs), 1))
+            capped_durs = [max(min_beat, round(d * ratio, 2)) for d in raw_durs]
+            capped_sum = sum(capped_durs)
+            if capped_sum > max_speech_budget:
+                scale_down = max_speech_budget / capped_sum
+                capped_durs = [round(d * scale_down, 2) for d in capped_durs]
+                if sum(capped_durs) > max_speech_budget:
+                    excess = round(sum(capped_durs) - max_speech_budget, 2)
+                    max_idx = max(range(len(capped_durs)), key=lambda i: capped_durs[i])
+                    capped_durs[max_idx] = max(0.5, round(capped_durs[max_idx] - excess, 2))
         else:
             capped_durs = [round(d, 2) for d in raw_durs]
 
@@ -485,7 +508,9 @@ class VoiceoverGenerator:
         chunks: List[bytes] = []
         timings: List[BeatTiming] = []
         cursor = 0.0
-        for idx, (beat, wav_p, beat_dur) in enumerate(zip(beats, clip_wavs, capped_durs), start=1):
+        for idx, (beat, wav_p, beat_dur, start_trim) in enumerate(
+            zip(beats, clip_wavs, capped_durs, trim_starts), start=1
+        ):
             with wave.open(str(wav_p), "rb") as wf:
                 max_bytes = int(round(beat_dur * sr)) * 2
                 frames = wf.readframes(wf.getnframes())[:max_bytes]
@@ -499,12 +524,13 @@ class VoiceoverGenerator:
                     reaction=beat["reaction"],
                     start_sec=round(cursor, 2),
                     end_sec=round(cursor + actual_dur, 2),
+                    start_trim_sec=start_trim,
                 )
             )
             chunks.append(frames)
             cursor += actual_dur
 
-        freeze_tail = 1.2 if cursor <= 56.8 else 0.0
+        freeze_tail = 1.2 if cursor <= 56.8 else round(max(0.0, min(1.0, 59.0 - cursor)), 2)
         if freeze_tail > 0.0:
             chunks.append(b"\x00" * (int(round(freeze_tail * sr)) * 2))
         total_dur = round(cursor + freeze_tail, 2)

@@ -175,6 +175,7 @@ class YouTubeUploader:
         status_block: Dict[str, Any] = {
             "privacyStatus": "private",
             "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": True,
         }
         if publish_at_utc_iso and self.settings.youtube_upload_as_private_scheduled:
             status_block["publishAt"] = publish_at_utc_iso
@@ -186,6 +187,7 @@ class YouTubeUploader:
                 "tags": [t.lstrip("#") for t in tags[:15]],
                 "categoryId": CATEGORY_TO_YOUTUBE_ID.get(category, "24"),
                 "defaultLanguage": "hi",
+                "defaultAudioLanguage": "hi",
             },
             "status": status_block,
         }
@@ -195,13 +197,41 @@ class YouTubeUploader:
 
         response = None
         retries = 0
+        synthetic_fallback_used = False
         while response is None:
             try:
                 status, response = request.next_chunk()
                 if status and progress_cb:
                     progress_cb(int(status.progress() * 100))
             except HttpError as exc:
-                if exc.resp.status in (500, 502, 503, 504) and retries < 3:
+                err_status = getattr(getattr(exc, "resp", None), "status", None)
+                raw_content = getattr(exc, "content", b"")
+                err_content = (
+                    raw_content.decode("utf-8", errors="ignore")
+                    if isinstance(raw_content, bytes)
+                    else str(raw_content)
+                )
+                err_detail = f"{exc} {err_content}"
+                if (
+                    not synthetic_fallback_used
+                    and err_status == 400
+                    and "containsSyntheticMedia" in err_detail
+                    and "containsSyntheticMedia" in status_block
+                ):
+                    synthetic_fallback_used = True
+                    status_block.pop("containsSyntheticMedia", None)
+                    self.db.log_event(
+                        "WARN",
+                        "youtube_upload",
+                        "YouTube rejected containsSyntheticMedia (HTTP 400); retrying upload without it.",
+                        {"error": str(exc)},
+                    )
+                    media = MediaFileUpload(
+                        str(video_path), chunksize=4 * 1024 * 1024, resumable=True, mimetype="video/mp4"
+                    )
+                    request = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+                    continue
+                if err_status in (500, 502, 503, 504) and retries < 3:
                     retries += 1
                     time.sleep(2 ** retries)
                     continue

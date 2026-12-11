@@ -5,11 +5,14 @@ from __future__ import annotations
 import compileall
 import json
 import subprocess
+import sys
 import tempfile
+import types
 import unittest
 import wave
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -17,6 +20,7 @@ from app.audio.sfx_and_music import LicenseRegistry, synthesize_music_bed, synth
 from app.config import Settings
 from app.data import get_all_episodes, get_episode
 from app.db import Database
+from app.pipeline.orchestrator import build_sharma_niwas_metadata
 from app.providers.script_providers import CATEGORIES, GeneratedScript, SceneSpec, ScriptGenerator
 from app.providers.sharma_niwas_renderer import (
     BeatTiming,
@@ -443,6 +447,219 @@ class DramaUnwindCoreTests(unittest.TestCase):
             self.assertFalse(tick["triggered_new"])
             self.assertEqual(tick["reason"], "awaiting_flow_clips")
             self.assertEqual(tick["episode"], 6)
+
+    def test_youtube_uploader_synthetic_media_and_fallback(self) -> None:
+        class FakeHttpError(Exception):
+            def __init__(self, status: int, content: bytes) -> None:
+                super().__init__(f"HttpError {status}")
+                self.resp = types.SimpleNamespace(status=status)
+                self.content = content
+
+        class FakeMediaFileUpload:
+            def __init__(self, filename: str, chunksize: int = 0, resumable: bool = False, mimetype: str = "") -> None:
+                self.filename = filename
+                self.chunksize = chunksize
+                self.resumable = resumable
+                self.mimetype = mimetype
+
+        googleapiclient_mod = types.ModuleType("googleapiclient")
+        errors_mod = types.ModuleType("googleapiclient.errors")
+        errors_mod.HttpError = FakeHttpError  # type: ignore[attr-defined]
+        http_mod = types.ModuleType("googleapiclient.http")
+        http_mod.MediaFileUpload = FakeMediaFileUpload  # type: ignore[attr-defined]
+        googleapiclient_mod.errors = errors_mod  # type: ignore[attr-defined]
+        googleapiclient_mod.http = http_mod  # type: ignore[attr-defined]
+
+        recorded_bodies: list[dict] = []
+
+        class FakeVideosResource:
+            def __init__(self, fail_first_synthetic: bool = False) -> None:
+                self.fail_first_synthetic = fail_first_synthetic
+                self.calls = 0
+
+            def insert(self, part: str, body: dict, media_body: object) -> object:
+                # Snapshot body at insert time so post-pop mutations stay visible per attempt
+                snapshot = json.loads(json.dumps(body))
+                recorded_bodies.append(snapshot)
+                outer = self
+
+                class FakeRequest:
+                    def next_chunk(self_req) -> tuple[None, dict]:
+                        outer.calls += 1
+                        if outer.fail_first_synthetic and outer.calls == 1:
+                            raise FakeHttpError(400, b'{"error":{"message":"Invalid field containsSyntheticMedia"}}')
+                        return None, {"id": f"vid_{outer.calls}"}
+
+                return FakeRequest()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            settings = Settings.from_env(root)
+            db = Database(root / "yt_test.db")
+            video_a = root / "video_a.mp4"
+            video_a.write_bytes(b"fake-mp4-data-a")
+            video_b = root / "video_b.mp4"
+            video_b.write_bytes(b"fake-mp4-data-b")
+
+            with mock.patch.dict(
+                sys.modules,
+                {
+                    "googleapiclient": googleapiclient_mod,
+                    "googleapiclient.errors": errors_mod,
+                    "googleapiclient.http": http_mod,
+                },
+            ):
+                uploader = YouTubeUploader(settings, db)
+                # (1) Happy path sends containsSyntheticMedia: True and defaultAudioLanguage: "hi"
+                fake_videos_ok = FakeVideosResource(fail_first_synthetic=False)
+                fake_yt_ok = types.SimpleNamespace(videos=lambda: fake_videos_ok)
+                with mock.patch.object(uploader, "_build_service", return_value=fake_yt_ok):
+                    res_ok = uploader.upload_video(
+                        video_path=video_a,
+                        title="Test Upload",
+                        description="Test Description",
+                        tags=["#Shorts", "#SharmaNiwas"],
+                        category="comedy",
+                    )
+                self.assertEqual(res_ok.video_id, "vid_1")
+                self.assertTrue(recorded_bodies[0]["status"]["containsSyntheticMedia"])
+                self.assertEqual(recorded_bodies[0]["snippet"]["defaultAudioLanguage"], "hi")
+                self.assertEqual(recorded_bodies[0]["snippet"]["defaultLanguage"], "hi")
+
+                # (2) HTTP 400 mentioning containsSyntheticMedia strips it and retries once cleanly
+                recorded_bodies.clear()
+                fake_videos_retry = FakeVideosResource(fail_first_synthetic=True)
+                fake_yt_retry = types.SimpleNamespace(videos=lambda: fake_videos_retry)
+                with mock.patch.object(uploader, "_build_service", return_value=fake_yt_retry):
+                    res_retry = uploader.upload_video(
+                        video_path=video_b,
+                        title="Test Retry Upload",
+                        description="Test Description",
+                        tags=["#Shorts"],
+                        category="comedy",
+                    )
+                self.assertEqual(res_retry.video_id, "vid_2")
+                self.assertEqual(len(recorded_bodies), 2)
+                self.assertTrue(recorded_bodies[0]["status"]["containsSyntheticMedia"])
+                self.assertNotIn("containsSyntheticMedia", recorded_bodies[1]["status"])
+                logs = db.list_logs(limit=10)
+                self.assertTrue(any(l["level"] == "WARN" and "containsSyntheticMedia" in l["message"] for l in logs))
+
+    def test_ep7_nine_scenes_leading_silence_trim_and_duration_cap(self) -> None:
+        ep7 = get_episode(7)
+        self.assertEqual(len(ep7["beats"]), 9)
+        ffmpeg_exe = resolve_ffmpeg_exe()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            settings = Settings.from_env(root)
+            db = Database(root / "ep7_flow.db")
+            ep_dir = root / "assets" / "flow_clips" / "ep007"
+            ep_dir.mkdir(parents=True, exist_ok=True)
+            settings.flow_clips_dir = root / "assets" / "flow_clips"
+
+            # 9 clips x 9.00s each: 0.85s leading silence + 7.25s tone + 0.90s trailing silence
+            for idx in range(1, len(ep7["beats"]) + 1):
+                clip_mp4 = ep_dir / f"scene_{idx:02d}.mp4"
+                subprocess.run(
+                    [
+                        ffmpeg_exe, "-y",
+                        "-f", "lavfi", "-i", "color=c=teal:s=360x640:r=24:d=9.00",
+                        "-f", "lavfi", "-i", (
+                            f"aevalsrc=0:s=24000:d=0.85[s0];"
+                            f"sine=frequency={210 + idx * 20}:sample_rate=24000:duration=7.25[t1];"
+                            f"aevalsrc=0:s=24000:d=0.90[s2];"
+                            f"[s0][t1][s2]concat=n=3:v=0:a=1"
+                        ),
+                        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest",
+                        str(clip_mp4),
+                    ],
+                    capture_output=True, text=True, check=True, timeout=60,
+                )
+
+            work_dir = root / "work"
+            vo_res, timings, total_dur = VoiceoverGenerator(settings, db, ffmpeg_exe).synthesize_episode_dialogue(
+                ep7, work_dir
+            )
+            self.assertEqual(vo_res.provider_used, "flow_native_audio")
+            self.assertEqual(len(timings), 9)
+            for bt in timings:
+                self.assertGreater(bt.start_trim_sec, 0.0)
+            self.assertGreaterEqual(total_dur, 30.0)
+            self.assertLessEqual(total_dur, 59.0)
+
+            sub_paths = write_episode_subtitles(ep7, timings, total_dur, work_dir / "subtitles")
+            srt_text = sub_paths["srt"].read_text(encoding="utf-8")
+            self.assertIn("Subscribe for Part 2!", srt_text)
+
+            vis_mp4 = render_episode_visuals(
+                ep7, timings, total_dur, work_dir / "visual_3d.mp4",
+                settings=settings, db=db, voiceover_wav=vo_res.audio_path, native_flow_audio=True,
+            )
+            final_mp4 = work_dir / "ep07_native_final.mp4"
+            render_meta = render_sharma_niwas_episode(
+                episode=ep7,
+                timings=timings,
+                total_duration_sec=total_dur,
+                visual_mp4=vis_mp4,
+                voiceover_wav=vo_res.audio_path,
+                subtitle_ass=sub_paths["ass"],
+                out_mp4=final_mp4,
+                work_dir=work_dir,
+                native_flow_audio=True,
+            )
+            yt_title, yt_desc, yt_tags = build_sharma_niwas_metadata(ep7, 7)
+            script = GeneratedScript(
+                category="comedy",
+                topic_seed="Sharma Niwas Ep 7",
+                title=yt_title,
+                hook=ep7["hook"],
+                scenes=[
+                    SceneSpec(i, b["hindi"], b["hindi"], "2d", "zoom_in", b["sfx"], 5.5)
+                    for i, b in enumerate(ep7["beats"], start=1)
+                ],
+                description=yt_desc,
+                hashtags=yt_tags,
+                thumbnail_concept="2D Flow AI",
+                fiction_disclaimer="Original 2D sitcom",
+                provider_used="flow_native_audio",
+            )
+            qc = run_quality_checks(
+                video_path=final_mp4,
+                subtitle_srt=sub_paths["srt"],
+                script=script,
+                music_asset_id=render_meta["music_license"]["asset_id"],
+                min_duration_sec=30.0,
+                max_duration_sec=60.0,
+            )
+            self.assertTrue(qc.passed, msg=f"Ep 7 QC failures: {qc.failures} | metrics={qc.metrics}")
+            self.assertGreaterEqual(qc.metrics["duration_sec"], 30.0)
+            self.assertLessEqual(qc.metrics["duration_sec"], 60.0)
+
+    def test_pipeline_workflow_concurrency_and_retry_loops(self) -> None:
+        wf_path = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "pipeline.yml"
+        wf_text = wf_path.read_text(encoding="utf-8")
+        self.assertIn("concurrency:", wf_text)
+        self.assertIn("group: dramaunwind-pipeline", wf_text)
+        self.assertIn("cancel-in-progress: false", wf_text)
+        self.assertIn("git pull --rebase origin main || true", wf_text)
+        self.assertIn("for i in 1 2 3; do", wf_text)
+        self.assertIn("git push -f origin automation-state-tmp:automation-state && break", wf_text)
+
+    def test_sharma_niwas_metadata_and_ypp_compliance(self) -> None:
+        seen_descriptions: set[str] = set()
+        for ep in get_all_episodes():
+            title, desc, tags = build_sharma_niwas_metadata(ep, ep["ep"])
+            self.assertLessEqual(len(title), 95)
+            self.assertIn(f"Ep {ep['ep']}", title)
+            self.assertIn("Sharma Niwas #Shorts", title)
+            self.assertIn(ep["title"], desc)
+            self.assertIn(f"Arc {ep['arc']}: {ep['arc_title']}", desc)
+            self.assertIn(ep["next_hook"], desc)
+            self.assertIn("Original fictional 2D anime comedy story & script created by DramaUnwind Studio.", desc)
+            for tag in ("#Shorts", "#SharmaNiwas", "#DramaUnwindStudio", "#HindiComedy", "#AnimeComedy"):
+                self.assertIn(tag, tags)
+            seen_descriptions.add(desc)
+        self.assertEqual(len(seen_descriptions), 100)
 
 
 if __name__ == "__main__":

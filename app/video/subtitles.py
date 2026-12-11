@@ -121,7 +121,7 @@ def write_episode_subtitles(
                 index=len(cues) + 1,
                 start_sec=round(freeze_start, 2),
                 end_sec=round(total_duration_sec - 0.1, 2),
-                text=episode["next_hook"],
+                text=f"{episode['next_hook']} — Subscribe for Part 2!",
             )
         )
 

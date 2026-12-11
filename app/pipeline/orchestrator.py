@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import json
+import unicodedata
 import urllib.request
 import uuid
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from app.config import Settings
 from app.data import get_episode
@@ -19,6 +20,58 @@ from app.qc.validator import run_quality_checks
 from app.video.renderer import render_short_video, render_sharma_niwas_episode, resolve_ffmpeg_exe
 from app.video.subtitles import write_episode_subtitles, write_subtitles
 from app.youtube.uploader import YouTubeUploader, compute_upload_hash
+
+
+def _truncate_clean_text(text: str, max_len: int) -> str:
+    """Truncate Unicode/Devanagari text cleanly on a word boundary without splitting combining marks."""
+    clean = " ".join(text.split())
+    if len(clean) <= max_len:
+        return clean
+    if max_len <= 1:
+        return clean[:max_len]
+    budget = max_len - 1
+    cut = clean[:budget]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    while cut and (unicodedata.combining(cut[-1]) or cut[-1] == "\u094d"):
+        cut = cut[:-1]
+    cut = cut.rstrip(" ,;:-।?!")
+    return f"{cut}…" if cut else clean[:budget]
+
+
+def build_sharma_niwas_metadata(episode: Dict[str, Any], episode_number: int) -> Tuple[str, str, List[str]]:
+    """Build high-CTR Shorts title (<=95 chars) and unique YPP-compliant description + hashtags."""
+    base_suffix = f" | Ep {episode_number} | Sharma Niwas #Shorts"
+    ep_short = episode["title"].split("–", 1)[-1].strip() if "–" in episode["title"] else episode["title"]
+    rich_suffix = f" | Ep {episode_number}: {ep_short} | Sharma Niwas #Shorts"
+    chosen_suffix = rich_suffix if len(rich_suffix) <= 57 else base_suffix
+    hook_budget = max(16, min(38, 95 - len(chosen_suffix)))
+    yt_title = f"{_truncate_clean_text(episode['hook'], hook_budget)}{chosen_suffix}"
+    if len(yt_title) > 95:
+        hook_part = _truncate_clean_text(episode["hook"], max(12, 95 - len(base_suffix)))
+        yt_title = f"{hook_part}{base_suffix}"[:95]
+
+    speakers = list(dict.fromkeys(b["speaker"] for b in episode["beats"]))
+    scene_highlights = "\n".join(f"• {b['speaker']}: {b['hindi']}" for b in episode["beats"])
+    hashtags = [
+        "#Shorts",
+        "#SharmaNiwas",
+        "#DramaUnwindStudio",
+        "#HindiComedy",
+        "#AnimeComedy",
+        "#DesiComedy",
+        "#IndianSitcom",
+        "#FunnyShorts",
+    ]
+    description = (
+        f"{episode['title']} | Arc {episode['arc']}: {episode['arc_title']}\n"
+        f"Hook: {episode['hook']}\n"
+        f"Characters: {', '.join(speakers)} ({len(episode['beats'])} scenes)\n\n"
+        f"Episode Moments:\n{scene_highlights}\n\n"
+        f"{episode['next_hook']}\n\n"
+        "Original fictional 2D anime comedy story & script created by DramaUnwind Studio."
+    )
+    return yt_title, description, hashtags
 
 
 def _reconstruct_script(story_row: Dict[str, Any]) -> GeneratedScript:
@@ -266,20 +319,15 @@ class PipelineOrchestrator:
                 )
                 for i, b in enumerate(episode["beats"], start=1)
             ]
-            yt_title = f"Sharma Niwas {episode['title']} | Hindi Comedy #Shorts"
+            yt_title, yt_description, yt_hashtags = build_sharma_niwas_metadata(episode, episode_number)
             script = GeneratedScript(
                 category="comedy",
                 topic_seed=f"Sharma Niwas Ep {episode_number}",
                 title=yt_title[:95],
                 hook=episode["hook"],
                 scenes=scenes,
-                description=(
-                    f"{episode['title']} (Arc {episode['arc']}: {episode['arc_title']})\n"
-                    f"{episode['next_hook']}\n\n"
-                    "Sharma Niwas — 100 Episodes 2D Hinglish/Hindi Family Sitcom.\n"
-                    "DramaUnwind Studio — Every Story Has Another Side."
-                ),
-                hashtags=["#Shorts", "#SharmaNiwas", "#DramaUnwindStudio", "#HindiComedy", "#2DAnimation", "#DesiSitcom"],
+                description=yt_description,
+                hashtags=yt_hashtags,
                 thumbnail_concept=f"2D cartoon thumbnail for {episode['title']}",
                 fiction_disclaimer="Sharma Niwas is an original 2D animated fictional family sitcom by DramaUnwind Studio.",
                 provider_used=f"sharma_niwas_ep_{episode_number:03d}",
