@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-11T23:34:32.500765+00:00",
+  "generated_at_utc": "2026-12-11T23:42:52.647096+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -212,6 +212,27 @@
     }
   ],
   "jobs": [
+    {
+      "id": 22,
+      "job_uid": "sn-ep008-24b1b6",
+      "category": "comedy",
+      "scheduled_publish_at": "2026-12-12T07:30:00Z",
+      "status": "completed",
+      "current_stage": "scheduled_public",
+      "story_id": 15,
+      "voice_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep008-24b1b6/voiceover.wav",
+      "subtitle_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep008-24b1b6/subtitles/subtitles.srt",
+      "visual_manifest_json": null,
+      "video_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep008-24b1b6/sn-ep008-24b1b6_final.mp4",
+      "qc_report_json": "{\"passed\": true, \"checks\": {\"file_exists\": true, \"has_video_stream\": true, \"has_audio_stream\": true, \"resolution_1080x1920\": true, \"aspect_ratio_9_16\": true, \"duration_valid\": true, \"audio_not_silent\": true, \"visual_continuity\": true, \"subtitles_valid\": true, \"fiction_disclaimer_present\": true, \"audio_license_approved\": true}, \"failures\": [], \"metrics\": {\"duration_sec\": 57.733333, \"width\": 1080, \"height\": 1920, \"mean_volume_db\": -17.8, \"subtitle_cues\": 9, \"decoded_frame_count\": 1732}}",
+      "youtube_video_id": "W_Xcuqa54Iw",
+      "youtube_url": "https://www.youtube.com/shorts/W_Xcuqa54Iw",
+      "upload_hash": "ca5b50c8cba4bf9f2f74b6831182ac0b6de2516a02caea4aa4c25a2b8be244b3",
+      "retry_count": 0,
+      "error_message": null,
+      "created_at": "2026-12-11T23:42:13.776084+00:00",
+      "updated_at": "2026-12-11T23:42:52.101211+00:00"
+    },
     {
       "id": 21,
       "job_uid": "sn-ep007-ce91b9",
@@ -658,90 +679,98 @@
     {
       "provider": "youtube_upload",
       "usage_date": "2026-12-11",
-      "request_count": 4,
+      "request_count": 5,
       "daily_limit": 5
     }
   ],
   "analytics": [
     {
-      "id": 114,
+      "id": 125,
       "youtube_video_id": "TqXU6QtXnx8",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-11T23:34:32.229793+00:00"
+      "captured_at": "2026-12-11T23:42:52.413238+00:00"
     },
     {
-      "id": 113,
+      "id": 124,
       "youtube_video_id": "nEpeV9hCyME",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-11T23:34:32.229173+00:00"
+      "captured_at": "2026-12-11T23:42:52.412104+00:00"
     },
     {
-      "id": 112,
+      "id": 123,
       "youtube_video_id": "-Q5onVJ1nIY",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-11T23:34:32.228524+00:00"
+      "captured_at": "2026-12-11T23:42:52.410969+00:00"
     },
     {
-      "id": 111,
+      "id": 122,
       "youtube_video_id": "mOjiZZ0Fzoc",
-      "views": 239,
+      "views": 241,
       "likes": 4,
       "comments": 0,
-      "captured_at": "2026-12-11T23:34:32.227903+00:00"
+      "captured_at": "2026-12-11T23:42:52.409807+00:00"
     },
     {
-      "id": 110,
+      "id": 121,
       "youtube_video_id": "TW4VZfwrQOc",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-11T23:34:32.227251+00:00"
+      "captured_at": "2026-12-11T23:42:52.408621+00:00"
     },
     {
-      "id": 109,
+      "id": 120,
       "youtube_video_id": "IJ8ivnjv-RQ",
-      "views": 479,
+      "views": 480,
       "likes": 10,
       "comments": 0,
-      "captured_at": "2026-12-11T23:34:32.226617+00:00"
+      "captured_at": "2026-12-11T23:42:52.407501+00:00"
     },
     {
-      "id": 108,
+      "id": 119,
       "youtube_video_id": "79PYnYOdnvs",
       "views": 24,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-11T23:34:32.225972+00:00"
+      "captured_at": "2026-12-11T23:42:52.406390+00:00"
     },
     {
-      "id": 107,
+      "id": 118,
       "youtube_video_id": "F5up9FAp4ys",
       "views": 812,
       "likes": 15,
       "comments": 0,
-      "captured_at": "2026-12-11T23:34:32.225320+00:00"
+      "captured_at": "2026-12-11T23:42:52.405232+00:00"
     },
     {
-      "id": 106,
+      "id": 117,
       "youtube_video_id": "AoZJDoj93hw",
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-11T23:34:32.224655+00:00"
+      "captured_at": "2026-12-11T23:42:52.404007+00:00"
     },
     {
-      "id": 105,
+      "id": 116,
       "youtube_video_id": "az2HNQnQD2I",
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-11T23:34:32.223880+00:00"
+      "captured_at": "2026-12-11T23:42:52.402797+00:00"
+    },
+    {
+      "id": 115,
+      "youtube_video_id": "W_Xcuqa54Iw",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "captured_at": "2026-12-11T23:42:52.401215+00:00"
     },
     {
       "id": 84,
@@ -793,6 +822,30 @@
     }
   ],
   "logs": [
+    {
+      "id": 104,
+      "level": "INFO",
+      "component": "notifier",
+      "message": "Sharma Niwas Scheduled: Ep 8 – Iyer Ka Coffee -> https://www.youtube.com/shorts/W_Xcuqa54Iw",
+      "details_json": "{}",
+      "created_at": "2026-12-11T23:42:52.104719+00:00"
+    },
+    {
+      "id": 103,
+      "level": "INFO",
+      "component": "sharma_visuals",
+      "message": "Using 8 Flow AI video clip(s) for Ep 8",
+      "details_json": "{}",
+      "created_at": "2026-12-11T23:42:16.112499+00:00"
+    },
+    {
+      "id": 102,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Using native Flow AI dialogue audio + lip-sync for Ep 8 (8 clips, 57.72s)",
+      "details_json": "{}",
+      "created_at": "2026-12-11T23:42:16.018069+00:00"
+    },
     {
       "id": 101,
       "level": "INFO",
@@ -1088,30 +1141,6 @@
       "message": "Voiceover generated via gTTS (Hindi India)",
       "details_json": "{}",
       "created_at": "2026-12-08T16:10:43.092199+00:00"
-    },
-    {
-      "id": 64,
-      "level": "WARN",
-      "component": "tts_generator",
-      "message": "TTS provider gemini_tts unavailable",
-      "details_json": "{\"error\": \"Gemini TTS HTTP 429: stopped safely without billing.\"}",
-      "created_at": "2026-12-08T16:10:42.666285+00:00"
-    },
-    {
-      "id": 63,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover generated via gTTS (Hindi India)",
-      "details_json": "{}",
-      "created_at": "2026-12-08T16:10:38.238103+00:00"
-    },
-    {
-      "id": 62,
-      "level": "WARN",
-      "component": "tts_generator",
-      "message": "TTS provider gemini_tts unavailable",
-      "details_json": "{\"error\": \"Gemini TTS HTTP 429: stopped safely without billing.\"}",
-      "created_at": "2026-12-08T16:10:37.838170+00:00"
     }
   ]
 }
