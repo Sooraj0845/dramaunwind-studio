@@ -661,6 +661,32 @@ class DramaUnwindCoreTests(unittest.TestCase):
             seen_descriptions.add(desc)
         self.assertEqual(len(seen_descriptions), 100)
 
+    def test_dual_viral_slots_never_collide_on_manual_runs(self) -> None:
+        from datetime import datetime, timezone
+        from app.scheduler.runner import compute_next_publish_slots, select_next_open_slot
+
+        cfg_path = Path(__file__).resolve().parent.parent / "schedule_config.json"
+        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+        # Simulate triggering at 22:00 IST (16:30 UTC) on Saturday before Sunday's two slots
+        now_utc = datetime(2026, 12, 12, 16, 30, 0, tzinfo=timezone.utc)
+        slots = compute_next_publish_slots(cfg, now_utc=now_utc, tz_name="Asia/Kolkata")
+        self.assertGreaterEqual(len(slots), 2)
+        self.assertEqual(slots[0]["publish_at_utc"], "2026-12-13T07:45:00Z")  # 13:15 IST lunch peak
+        self.assertEqual(slots[1]["publish_at_utc"], "2026-12-13T14:45:00Z")  # 20:15 IST prime evening peak
+
+        first = select_next_open_slot(slots, [])
+        self.assertIsNotNone(first)
+        self.assertEqual(first["publish_at_utc"], "2026-12-13T07:45:00Z")
+
+        # Second video in the same session must pick the 20:15 IST slot instead of colliding at 13:15 IST
+        second = select_next_open_slot(
+            slots,
+            [{"scheduled_publish_at": first["publish_at_utc"], "status": "completed"}],
+        )
+        self.assertIsNotNone(second)
+        self.assertEqual(second["publish_at_utc"], "2026-12-13T14:45:00Z")
+        self.assertNotEqual(first["publish_at_utc"], second["publish_at_utc"])
+
 
 if __name__ == "__main__":
     unittest.main()

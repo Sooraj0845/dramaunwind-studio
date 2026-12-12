@@ -102,6 +102,30 @@ def compute_next_publish_slots(
     return upcoming[: max(1, weekly_target)]
 
 
+def select_next_open_slot(
+    slots: List[Dict[str, str]],
+    existing_jobs: List[Dict[str, Any]],
+    preferred_category: Optional[str] = None,
+) -> Optional[Dict[str, str]]:
+    """Pick the earliest upcoming slot not already assigned to an active/completed job."""
+    active_statuses = {"completed", "ready_for_upload", "in_progress", "queued"}
+    taken_timestamps = {
+        j.get("scheduled_publish_at")
+        for j in existing_jobs
+        if j.get("status") in active_statuses and j.get("scheduled_publish_at")
+    }
+    ordered = (
+        [s for s in slots if s.get("category") == preferred_category]
+        + [s for s in slots if s.get("category") != preferred_category]
+        if preferred_category
+        else slots
+    )
+    for candidate in ordered:
+        if candidate["publish_at_utc"] not in taken_timestamps:
+            return candidate
+    return None
+
+
 class AutomationScheduler:
     """Runs resumable production jobs on local hosts or GitHub Actions runners."""
 
@@ -125,16 +149,7 @@ class AutomationScheduler:
 
         existing = self.db.list_jobs(limit=60)
         # Pick the earliest upcoming slot that does not yet have a completed/ready job
-        next_slot = None
-        for candidate in slots:
-            taken = any(
-                j["scheduled_publish_at"] == candidate["publish_at_utc"]
-                and j["status"] in ("completed", "ready_for_upload", "in_progress", "queued")
-                for j in existing
-            )
-            if not taken:
-                next_slot = candidate
-                break
+        next_slot = select_next_open_slot(slots, existing)
 
         if next_slot is None:
             return {"resumed": resumed, "triggered_new": False, "reason": "all_upcoming_slots_prepared"}
@@ -230,7 +245,9 @@ def main() -> None:
     if args.episode > 0:
         cfg = db.get_setting("schedule_config", {})
         slots = compute_next_publish_slots(cfg, tz_name=settings.youtube_default_timezone)
-        pub_utc = slots[0]["publish_at_utc"] if slots else "2099-01-01T13:30:00Z"
+        open_slot = select_next_open_slot(slots, db.list_jobs(limit=60))
+        fallback_utc = slots[0]["publish_at_utc"] if slots else "2099-01-01T14:45:00Z"
+        pub_utc = open_slot["publish_at_utc"] if open_slot else fallback_utc
         result = scheduler.orchestrator.run_sharma_niwas_episode(
             episode_number=args.episode,
             scheduled_publish_at_utc=pub_utc,
@@ -240,8 +257,9 @@ def main() -> None:
     elif args.category:
         cfg = db.get_setting("schedule_config", {})
         slots = compute_next_publish_slots(cfg, tz_name=settings.youtube_default_timezone)
-        match = next((s for s in slots if s["category"] == args.category), slots[0] if slots else None)
-        pub_utc = match["publish_at_utc"] if match else "2099-01-01T13:30:00Z"
+        open_slot = select_next_open_slot(slots, db.list_jobs(limit=60), preferred_category=args.category)
+        fallback_utc = slots[0]["publish_at_utc"] if slots else "2099-01-01T14:45:00Z"
+        pub_utc = open_slot["publish_at_utc"] if open_slot else fallback_utc
         result = scheduler.orchestrator.create_and_run_job(
             category=args.category,
             scheduled_publish_at_utc=pub_utc,
