@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-12T03:58:24.768223+00:00",
+  "generated_at_utc": "2026-12-13T06:24:37.933484+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -40,15 +40,15 @@
     "libs_installed": true,
     "channel_title": "Dramaunwind",
     "channel_id": "UC7aFfYl00zdx_RBQsPdh4Lg",
-    "subscribers": 4,
-    "views": 657,
+    "subscribers": 5,
+    "views": 1923,
     "verification_note": "Unverified Google Cloud OAuth apps upload videos as private until YouTube API audit approval."
   },
   "schedule": {
     "automation_enabled": true,
     "series_mode": "sharma_niwas",
     "require_flow_clips": true,
-    "publish_time_ist": "13:00",
+    "publish_time_ist": "20:15",
     "weekly_target": 14,
     "min_duration_sec": 45,
     "max_duration_sec": 58,
@@ -56,162 +56,183 @@
       {
         "day": "Monday",
         "category": "comedy",
-        "time_ist": "13:00"
+        "time_ist": "13:15"
       },
       {
         "day": "Monday",
         "category": "comedy",
-        "time_ist": "19:00"
+        "time_ist": "20:15"
       },
       {
         "day": "Tuesday",
         "category": "comedy",
-        "time_ist": "13:00"
+        "time_ist": "13:15"
       },
       {
         "day": "Tuesday",
         "category": "comedy",
-        "time_ist": "19:00"
+        "time_ist": "20:15"
       },
       {
         "day": "Wednesday",
         "category": "comedy",
-        "time_ist": "13:00"
+        "time_ist": "13:15"
       },
       {
         "day": "Wednesday",
         "category": "comedy",
-        "time_ist": "19:00"
+        "time_ist": "20:15"
       },
       {
         "day": "Thursday",
         "category": "comedy",
-        "time_ist": "13:00"
+        "time_ist": "13:15"
       },
       {
         "day": "Thursday",
         "category": "comedy",
-        "time_ist": "19:00"
+        "time_ist": "20:15"
       },
       {
         "day": "Friday",
         "category": "comedy",
-        "time_ist": "13:00"
+        "time_ist": "13:15"
       },
       {
         "day": "Friday",
         "category": "comedy",
-        "time_ist": "19:00"
+        "time_ist": "20:15"
       },
       {
         "day": "Saturday",
         "category": "comedy",
-        "time_ist": "13:00"
+        "time_ist": "13:15"
       },
       {
         "day": "Saturday",
         "category": "comedy",
-        "time_ist": "19:00"
+        "time_ist": "20:15"
       },
       {
         "day": "Sunday",
         "category": "comedy",
-        "time_ist": "13:00"
+        "time_ist": "13:15"
       },
       {
         "day": "Sunday",
         "category": "comedy",
-        "time_ist": "19:00"
+        "time_ist": "20:15"
       }
     ]
   },
   "upcoming_calendar": [
     {
-      "day": "Saturday",
+      "day": "Sunday",
       "category": "comedy",
-      "publish_at_ist": "2026-12-12T13:00:00+05:30",
-      "publish_at_utc": "2026-12-12T07:30:00Z"
-    },
-    {
-      "day": "Saturday",
-      "category": "comedy",
-      "publish_at_ist": "2026-12-12T19:00:00+05:30",
-      "publish_at_utc": "2026-12-12T13:30:00Z"
+      "publish_at_ist": "2026-12-13T13:15:00+05:30",
+      "publish_at_utc": "2026-12-13T07:45:00Z"
     },
     {
       "day": "Sunday",
       "category": "comedy",
-      "publish_at_ist": "2026-12-13T13:00:00+05:30",
-      "publish_at_utc": "2026-12-13T07:30:00Z"
-    },
-    {
-      "day": "Sunday",
-      "category": "comedy",
-      "publish_at_ist": "2026-12-13T19:00:00+05:30",
-      "publish_at_utc": "2026-12-13T13:30:00Z"
+      "publish_at_ist": "2026-12-13T20:15:00+05:30",
+      "publish_at_utc": "2026-12-13T14:45:00Z"
     },
     {
       "day": "Monday",
       "category": "comedy",
-      "publish_at_ist": "2026-12-14T13:00:00+05:30",
-      "publish_at_utc": "2026-12-14T07:30:00Z"
+      "publish_at_ist": "2026-12-14T13:15:00+05:30",
+      "publish_at_utc": "2026-12-14T07:45:00Z"
     },
     {
       "day": "Monday",
       "category": "comedy",
-      "publish_at_ist": "2026-12-14T19:00:00+05:30",
-      "publish_at_utc": "2026-12-14T13:30:00Z"
+      "publish_at_ist": "2026-12-14T20:15:00+05:30",
+      "publish_at_utc": "2026-12-14T14:45:00Z"
     },
     {
       "day": "Tuesday",
       "category": "comedy",
-      "publish_at_ist": "2026-12-15T13:00:00+05:30",
-      "publish_at_utc": "2026-12-15T07:30:00Z"
+      "publish_at_ist": "2026-12-15T13:15:00+05:30",
+      "publish_at_utc": "2026-12-15T07:45:00Z"
     },
     {
       "day": "Tuesday",
       "category": "comedy",
-      "publish_at_ist": "2026-12-15T19:00:00+05:30",
-      "publish_at_utc": "2026-12-15T13:30:00Z"
+      "publish_at_ist": "2026-12-15T20:15:00+05:30",
+      "publish_at_utc": "2026-12-15T14:45:00Z"
     },
     {
       "day": "Wednesday",
       "category": "comedy",
-      "publish_at_ist": "2026-12-16T13:00:00+05:30",
-      "publish_at_utc": "2026-12-16T07:30:00Z"
+      "publish_at_ist": "2026-12-16T13:15:00+05:30",
+      "publish_at_utc": "2026-12-16T07:45:00Z"
     },
     {
       "day": "Wednesday",
       "category": "comedy",
-      "publish_at_ist": "2026-12-16T19:00:00+05:30",
-      "publish_at_utc": "2026-12-16T13:30:00Z"
+      "publish_at_ist": "2026-12-16T20:15:00+05:30",
+      "publish_at_utc": "2026-12-16T14:45:00Z"
     },
     {
       "day": "Thursday",
       "category": "comedy",
-      "publish_at_ist": "2026-12-17T13:00:00+05:30",
-      "publish_at_utc": "2026-12-17T07:30:00Z"
+      "publish_at_ist": "2026-12-17T13:15:00+05:30",
+      "publish_at_utc": "2026-12-17T07:45:00Z"
     },
     {
       "day": "Thursday",
       "category": "comedy",
-      "publish_at_ist": "2026-12-17T19:00:00+05:30",
-      "publish_at_utc": "2026-12-17T13:30:00Z"
+      "publish_at_ist": "2026-12-17T20:15:00+05:30",
+      "publish_at_utc": "2026-12-17T14:45:00Z"
     },
     {
       "day": "Friday",
       "category": "comedy",
-      "publish_at_ist": "2026-12-18T13:00:00+05:30",
-      "publish_at_utc": "2026-12-18T07:30:00Z"
+      "publish_at_ist": "2026-12-18T13:15:00+05:30",
+      "publish_at_utc": "2026-12-18T07:45:00Z"
     },
     {
       "day": "Friday",
       "category": "comedy",
-      "publish_at_ist": "2026-12-18T19:00:00+05:30",
-      "publish_at_utc": "2026-12-18T13:30:00Z"
+      "publish_at_ist": "2026-12-18T20:15:00+05:30",
+      "publish_at_utc": "2026-12-18T14:45:00Z"
+    },
+    {
+      "day": "Saturday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-19T13:15:00+05:30",
+      "publish_at_utc": "2026-12-19T07:45:00Z"
+    },
+    {
+      "day": "Saturday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-19T20:15:00+05:30",
+      "publish_at_utc": "2026-12-19T14:45:00Z"
     }
   ],
   "jobs": [
+    {
+      "id": 23,
+      "job_uid": "sn-ep009-d2003a",
+      "category": "comedy",
+      "scheduled_publish_at": "2026-12-13T07:45:00Z",
+      "status": "completed",
+      "current_stage": "scheduled_public",
+      "story_id": 16,
+      "voice_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep009-d2003a/voiceover.wav",
+      "subtitle_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep009-d2003a/subtitles/subtitles.srt",
+      "visual_manifest_json": null,
+      "video_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep009-d2003a/sn-ep009-d2003a_final.mp4",
+      "qc_report_json": "{\"passed\": true, \"checks\": {\"file_exists\": true, \"has_video_stream\": true, \"has_audio_stream\": true, \"resolution_1080x1920\": true, \"aspect_ratio_9_16\": true, \"duration_valid\": true, \"audio_not_silent\": true, \"visual_continuity\": true, \"subtitles_valid\": true, \"fiction_disclaimer_present\": true, \"audio_license_approved\": true}, \"failures\": [], \"metrics\": {\"duration_sec\": 58.533333, \"width\": 1080, \"height\": 1920, \"mean_volume_db\": -16.4, \"subtitle_cues\": 9, \"decoded_frame_count\": 1756}}",
+      "youtube_video_id": "PWCGlcnxp40",
+      "youtube_url": "https://www.youtube.com/shorts/PWCGlcnxp40",
+      "upload_hash": "a33c9e1834d487a15d747dcbb652338243de0828c6430a706b8d6110f063c7bb",
+      "retry_count": 0,
+      "error_message": null,
+      "created_at": "2026-12-13T06:23:55.312529+00:00",
+      "updated_at": "2026-12-13T06:24:37.451352+00:00"
+    },
     {
       "id": 22,
       "job_uid": "sn-ep008-24b1b6",
@@ -675,87 +696,102 @@
       "updated_at": "2026-12-06T15:01:09.784472+00:00"
     }
   ],
-  "usage": [],
+  "usage": [
+    {
+      "provider": "youtube_upload",
+      "usage_date": "2026-12-13",
+      "request_count": 1,
+      "daily_limit": 5
+    }
+  ],
   "analytics": [
     {
-      "id": 135,
+      "id": 146,
       "youtube_video_id": "TqXU6QtXnx8",
-      "views": 3,
+      "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-12T03:58:24.562024+00:00"
+      "captured_at": "2026-12-13T06:24:37.709840+00:00"
     },
     {
-      "id": 134,
+      "id": 145,
       "youtube_video_id": "nEpeV9hCyME",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-12T03:58:24.560890+00:00"
+      "captured_at": "2026-12-13T06:24:37.708733+00:00"
     },
     {
-      "id": 133,
+      "id": 144,
       "youtube_video_id": "-Q5onVJ1nIY",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-12T03:58:24.559800+00:00"
+      "captured_at": "2026-12-13T06:24:37.707579+00:00"
     },
     {
-      "id": 132,
+      "id": 143,
       "youtube_video_id": "mOjiZZ0Fzoc",
-      "views": 241,
-      "likes": 4,
+      "views": 244,
+      "likes": 5,
       "comments": 0,
-      "captured_at": "2026-12-12T03:58:24.558636+00:00"
+      "captured_at": "2026-12-13T06:24:37.706421+00:00"
     },
     {
-      "id": 131,
+      "id": 142,
       "youtube_video_id": "TW4VZfwrQOc",
       "views": 7,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-12T03:58:24.557512+00:00"
+      "captured_at": "2026-12-13T06:24:37.705273+00:00"
     },
     {
-      "id": 130,
+      "id": 141,
       "youtube_video_id": "IJ8ivnjv-RQ",
-      "views": 501,
-      "likes": 11,
+      "views": 550,
+      "likes": 12,
       "comments": 0,
-      "captured_at": "2026-12-12T03:58:24.556369+00:00"
+      "captured_at": "2026-12-13T06:24:37.704163+00:00"
     },
     {
-      "id": 129,
+      "id": 140,
       "youtube_video_id": "79PYnYOdnvs",
-      "views": 24,
+      "views": 26,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-12T03:58:24.555243+00:00"
+      "captured_at": "2026-12-13T06:24:37.703020+00:00"
     },
     {
-      "id": 128,
+      "id": 139,
       "youtube_video_id": "F5up9FAp4ys",
-      "views": 817,
+      "views": 825,
       "likes": 15,
       "comments": 0,
-      "captured_at": "2026-12-12T03:58:24.553953+00:00"
+      "captured_at": "2026-12-13T06:24:37.701901+00:00"
     },
     {
-      "id": 127,
+      "id": 138,
       "youtube_video_id": "AoZJDoj93hw",
-      "views": 2,
-      "likes": 0,
+      "views": 8,
+      "likes": 1,
       "comments": 0,
-      "captured_at": "2026-12-12T03:58:24.514213+00:00"
+      "captured_at": "2026-12-13T06:24:37.700776+00:00"
     },
     {
-      "id": 126,
+      "id": 137,
       "youtube_video_id": "W_Xcuqa54Iw",
-      "views": 2,
+      "views": 11,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-12T03:58:24.490550+00:00"
+      "captured_at": "2026-12-13T06:24:37.699476+00:00"
+    },
+    {
+      "id": 136,
+      "youtube_video_id": "PWCGlcnxp40",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "captured_at": "2026-12-13T06:24:37.697940+00:00"
     },
     {
       "id": 116,
@@ -815,6 +851,30 @@
     }
   ],
   "logs": [
+    {
+      "id": 108,
+      "level": "INFO",
+      "component": "notifier",
+      "message": "Sharma Niwas Scheduled: Ep 9 – Dadi Ka WhatsApp -> https://www.youtube.com/shorts/PWCGlcnxp40",
+      "details_json": "{}",
+      "created_at": "2026-12-13T06:24:37.455256+00:00"
+    },
+    {
+      "id": 107,
+      "level": "INFO",
+      "component": "sharma_visuals",
+      "message": "Using 8 Flow AI video clip(s) for Ep 9",
+      "details_json": "{}",
+      "created_at": "2026-12-13T06:23:58.010210+00:00"
+    },
+    {
+      "id": 106,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Using native Flow AI dialogue audio + lip-sync for Ep 9 (8 clips, 58.53s)",
+      "details_json": "{}",
+      "created_at": "2026-12-13T06:23:57.918251+00:00"
+    },
     {
       "id": 105,
       "level": "WARN",
@@ -1110,30 +1170,6 @@
       "message": "Voiceover via Gemini Emotional TTS (Narrator)",
       "details_json": "{}",
       "created_at": "2026-12-08T22:28:44.341171+00:00"
-    },
-    {
-      "id": 68,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover via Gemini Emotional TTS (Tripathi)",
-      "details_json": "{}",
-      "created_at": "2026-12-08T22:28:32.421305+00:00"
-    },
-    {
-      "id": 67,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Voiceover via Gemini Emotional TTS (Pinky)",
-      "details_json": "{}",
-      "created_at": "2026-12-08T22:28:24.528637+00:00"
-    },
-    {
-      "id": 66,
-      "level": "INFO",
-      "component": "notifier",
-      "message": "Sharma Niwas Scheduled: Ep 4 – Andhera Hour -> https://www.youtube.com/shorts/wHv4DJ6_VoI",
-      "details_json": "{}",
-      "created_at": "2026-12-08T16:14:10.256682+00:00"
     }
   ]
 }
