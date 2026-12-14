@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T07:28:19.903673+00:00",
+  "generated_at_utc": "2026-12-14T07:32:26.882180+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -212,6 +212,27 @@
     }
   ],
   "jobs": [
+    {
+      "id": 29,
+      "job_uid": "sn-ep012-227e01",
+      "category": "comedy",
+      "scheduled_publish_at": "2026-12-14T14:45:00Z",
+      "status": "completed",
+      "current_stage": "scheduled_public",
+      "story_id": 19,
+      "voice_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep012-227e01/voiceover.wav",
+      "subtitle_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep012-227e01/subtitles/subtitles.srt",
+      "visual_manifest_json": null,
+      "video_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep012-227e01/sn-ep012-227e01_final.mp4",
+      "qc_report_json": "{\"passed\": true, \"checks\": {\"file_exists\": true, \"has_video_stream\": true, \"has_audio_stream\": true, \"resolution_1080x1920\": true, \"aspect_ratio_9_16\": true, \"duration_valid\": true, \"audio_not_silent\": true, \"visual_continuity\": true, \"subtitles_valid\": true, \"fiction_disclaimer_present\": true, \"audio_license_approved\": true}, \"failures\": [], \"metrics\": {\"duration_sec\": 44.166667, \"width\": 1080, \"height\": 1920, \"mean_volume_db\": -16.0, \"subtitle_cues\": 7, \"decoded_frame_count\": 1325}}",
+      "youtube_video_id": "N94VshIIhtU",
+      "youtube_url": "https://www.youtube.com/shorts/N94VshIIhtU",
+      "upload_hash": "4ab58f78798ab8b899802dd46f9e7827dd620d373c2a537afb1be137e96f2183",
+      "retry_count": 0,
+      "error_message": null,
+      "created_at": "2026-12-14T07:31:44.876219+00:00",
+      "updated_at": "2026-12-14T07:32:26.388873+00:00"
+    },
     {
       "id": 28,
       "job_uid": "sn-ep011-b71ab8",
@@ -805,114 +826,122 @@
     {
       "provider": "youtube_upload",
       "usage_date": "2026-12-14",
-      "request_count": 3,
+      "request_count": 4,
       "daily_limit": 5
     }
   ],
   "analytics": [
     {
-      "id": 171,
+      "id": 185,
       "youtube_video_id": "TqXU6QtXnx8",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:28:19.611420+00:00"
+      "captured_at": "2026-12-14T07:32:26.691030+00:00"
     },
     {
-      "id": 170,
+      "id": 184,
       "youtube_video_id": "nEpeV9hCyME",
       "views": 4,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:28:19.610227+00:00"
+      "captured_at": "2026-12-14T07:32:26.689824+00:00"
     },
     {
-      "id": 169,
+      "id": 183,
       "youtube_video_id": "-Q5onVJ1nIY",
       "views": 6,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:28:19.608950+00:00"
+      "captured_at": "2026-12-14T07:32:26.688795+00:00"
     },
     {
-      "id": 168,
+      "id": 182,
       "youtube_video_id": "mOjiZZ0Fzoc",
       "views": 244,
       "likes": 5,
       "comments": 0,
-      "captured_at": "2026-12-14T07:28:19.607706+00:00"
+      "captured_at": "2026-12-14T07:32:26.687712+00:00"
     },
     {
-      "id": 167,
+      "id": 181,
       "youtube_video_id": "TW4VZfwrQOc",
       "views": 8,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:28:19.605921+00:00"
+      "captured_at": "2026-12-14T07:32:26.686537+00:00"
     },
     {
-      "id": 166,
+      "id": 180,
       "youtube_video_id": "IJ8ivnjv-RQ",
       "views": 551,
       "likes": 12,
       "comments": 0,
-      "captured_at": "2026-12-14T07:28:19.604466+00:00"
+      "captured_at": "2026-12-14T07:32:26.685416+00:00"
     },
     {
-      "id": 165,
+      "id": 179,
       "youtube_video_id": "79PYnYOdnvs",
       "views": 28,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:28:19.603196+00:00"
+      "captured_at": "2026-12-14T07:32:26.684122+00:00"
     },
     {
-      "id": 164,
+      "id": 178,
       "youtube_video_id": "F5up9FAp4ys",
       "views": 831,
       "likes": 15,
       "comments": 0,
-      "captured_at": "2026-12-14T07:28:19.601911+00:00"
+      "captured_at": "2026-12-14T07:32:26.682939+00:00"
     },
     {
-      "id": 163,
+      "id": 177,
       "youtube_video_id": "AoZJDoj93hw",
       "views": 10,
       "likes": 1,
       "comments": 0,
-      "captured_at": "2026-12-14T07:28:19.600693+00:00"
+      "captured_at": "2026-12-14T07:32:26.681853+00:00"
     },
     {
-      "id": 162,
+      "id": 176,
       "youtube_video_id": "W_Xcuqa54Iw",
       "views": 14,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:28:19.599429+00:00"
+      "captured_at": "2026-12-14T07:32:26.680782+00:00"
     },
     {
-      "id": 161,
+      "id": 175,
       "youtube_video_id": "PWCGlcnxp40",
       "views": 909,
       "likes": 16,
       "comments": 0,
-      "captured_at": "2026-12-14T07:28:19.598086+00:00"
+      "captured_at": "2026-12-14T07:32:26.679630+00:00"
     },
     {
-      "id": 160,
+      "id": 174,
       "youtube_video_id": "KkTdedrk7iI",
       "views": 17,
       "likes": 2,
       "comments": 0,
-      "captured_at": "2026-12-14T07:28:19.596527+00:00"
+      "captured_at": "2026-12-14T07:32:26.678416+00:00"
     },
     {
-      "id": 159,
+      "id": 173,
       "youtube_video_id": "akvjZOo1yOQ",
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:28:19.594904+00:00"
+      "captured_at": "2026-12-14T07:32:26.677127+00:00"
+    },
+    {
+      "id": 172,
+      "youtube_video_id": "N94VshIIhtU",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "captured_at": "2026-12-14T07:32:26.674770+00:00"
     },
     {
       "id": 116,
@@ -972,6 +1001,30 @@
     }
   ],
   "logs": [
+    {
+      "id": 132,
+      "level": "INFO",
+      "component": "notifier",
+      "message": "Sharma Niwas Scheduled: Ep 12 – Ramesh Tanki Mein -> https://www.youtube.com/shorts/N94VshIIhtU",
+      "details_json": "{}",
+      "created_at": "2026-12-14T07:32:26.410022+00:00"
+    },
+    {
+      "id": 131,
+      "level": "INFO",
+      "component": "sharma_visuals",
+      "message": "Using 6 Flow AI video clip(s) for Ep 12",
+      "details_json": "{}",
+      "created_at": "2026-12-14T07:31:47.155373+00:00"
+    },
+    {
+      "id": 130,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Using native Flow AI dialogue audio + lip-sync for Ep 12 (6 clips, 44.16s)",
+      "details_json": "{}",
+      "created_at": "2026-12-14T07:31:47.072797+00:00"
+    },
     {
       "id": 129,
       "level": "INFO",
@@ -1267,30 +1320,6 @@
       "message": "Using native Flow AI dialogue audio + lip-sync for Ep 6 (7 clips, 49.3s)",
       "details_json": "{}",
       "created_at": "2026-12-11T04:10:20.161150+00:00"
-    },
-    {
-      "id": 92,
-      "level": "INFO",
-      "component": "notifier",
-      "message": "Sharma Niwas Scheduled: Ep 5 – Pinky Aunty Ki Afwah -> https://www.youtube.com/shorts/79PYnYOdnvs",
-      "details_json": "{}",
-      "created_at": "2026-12-11T01:15:06.274071+00:00"
-    },
-    {
-      "id": 91,
-      "level": "INFO",
-      "component": "sharma_visuals",
-      "message": "Using 7 Flow AI video clip(s) for Ep 5",
-      "details_json": "{}",
-      "created_at": "2026-12-11T01:14:11.652651+00:00"
-    },
-    {
-      "id": 90,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Using native Flow AI dialogue audio + lip-sync for Ep 5 (7 clips, 51.13s)",
-      "details_json": "{}",
-      "created_at": "2026-12-11T01:14:11.513107+00:00"
     }
   ]
 }
