@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T07:32:26.882180+00:00",
+  "generated_at_utc": "2026-12-14T08:36:05.665118+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -40,7 +40,7 @@
     "libs_installed": true,
     "channel_title": "Dramaunwind",
     "channel_id": "UC7aFfYl00zdx_RBQsPdh4Lg",
-    "subscribers": 6,
+    "subscribers": 7,
     "views": 2810,
     "verification_note": "Unverified Google Cloud OAuth apps upload videos as private until YouTube API audit approval."
   },
@@ -129,12 +129,6 @@
     {
       "day": "Monday",
       "category": "comedy",
-      "publish_at_ist": "2026-12-14T13:15:00+05:30",
-      "publish_at_utc": "2026-12-14T07:45:00Z"
-    },
-    {
-      "day": "Monday",
-      "category": "comedy",
       "publish_at_ist": "2026-12-14T20:15:00+05:30",
       "publish_at_utc": "2026-12-14T14:45:00Z"
     },
@@ -209,6 +203,12 @@
       "category": "comedy",
       "publish_at_ist": "2026-12-20T20:15:00+05:30",
       "publish_at_utc": "2026-12-20T14:45:00Z"
+    },
+    {
+      "day": "Monday",
+      "category": "comedy",
+      "publish_at_ist": "2026-12-21T13:15:00+05:30",
+      "publish_at_utc": "2026-12-21T07:45:00Z"
     }
   ],
   "jobs": [
@@ -832,116 +832,116 @@
   ],
   "analytics": [
     {
-      "id": 185,
+      "id": 199,
       "youtube_video_id": "TqXU6QtXnx8",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.691030+00:00"
+      "captured_at": "2026-12-14T08:36:05.484022+00:00"
     },
     {
-      "id": 184,
+      "id": 198,
       "youtube_video_id": "nEpeV9hCyME",
       "views": 4,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.689824+00:00"
+      "captured_at": "2026-12-14T08:36:05.483347+00:00"
     },
     {
-      "id": 183,
+      "id": 197,
       "youtube_video_id": "-Q5onVJ1nIY",
       "views": 6,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.688795+00:00"
+      "captured_at": "2026-12-14T08:36:05.482670+00:00"
     },
     {
-      "id": 182,
+      "id": 196,
       "youtube_video_id": "mOjiZZ0Fzoc",
       "views": 244,
       "likes": 5,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.687712+00:00"
+      "captured_at": "2026-12-14T08:36:05.481969+00:00"
     },
     {
-      "id": 181,
+      "id": 195,
       "youtube_video_id": "TW4VZfwrQOc",
       "views": 8,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.686537+00:00"
+      "captured_at": "2026-12-14T08:36:05.481279+00:00"
     },
     {
-      "id": 180,
+      "id": 194,
       "youtube_video_id": "IJ8ivnjv-RQ",
       "views": 551,
       "likes": 12,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.685416+00:00"
+      "captured_at": "2026-12-14T08:36:05.480570+00:00"
     },
     {
-      "id": 179,
+      "id": 193,
       "youtube_video_id": "79PYnYOdnvs",
       "views": 28,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.684122+00:00"
+      "captured_at": "2026-12-14T08:36:05.479834+00:00"
     },
     {
-      "id": 178,
+      "id": 192,
       "youtube_video_id": "F5up9FAp4ys",
       "views": 831,
       "likes": 15,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.682939+00:00"
+      "captured_at": "2026-12-14T08:36:05.479111+00:00"
     },
     {
-      "id": 177,
+      "id": 191,
       "youtube_video_id": "AoZJDoj93hw",
       "views": 10,
       "likes": 1,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.681853+00:00"
+      "captured_at": "2026-12-14T08:36:05.478404+00:00"
     },
     {
-      "id": 176,
+      "id": 190,
       "youtube_video_id": "W_Xcuqa54Iw",
       "views": 14,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.680782+00:00"
+      "captured_at": "2026-12-14T08:36:05.477720+00:00"
     },
     {
-      "id": 175,
+      "id": 189,
       "youtube_video_id": "PWCGlcnxp40",
-      "views": 909,
+      "views": 901,
       "likes": 16,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.679630+00:00"
+      "captured_at": "2026-12-14T08:36:05.477028+00:00"
     },
     {
-      "id": 174,
+      "id": 188,
       "youtube_video_id": "KkTdedrk7iI",
       "views": 17,
       "likes": 2,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.678416+00:00"
+      "captured_at": "2026-12-14T08:36:05.476320+00:00"
     },
     {
-      "id": 173,
+      "id": 187,
       "youtube_video_id": "akvjZOo1yOQ",
-      "views": 0,
+      "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.677127+00:00"
+      "captured_at": "2026-12-14T08:36:05.475574+00:00"
     },
     {
-      "id": 172,
+      "id": 186,
       "youtube_video_id": "N94VshIIhtU",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-14T07:32:26.674770+00:00"
+      "captured_at": "2026-12-14T08:36:05.474180+00:00"
     },
     {
       "id": 116,
@@ -1001,6 +1001,14 @@
     }
   ],
   "logs": [
+    {
+      "id": 133,
+      "level": "WARN",
+      "component": "scheduler",
+      "message": "Skipped auto-run for Ep 13: awaiting Flow AI clips in assets/flow_clips/ep013/",
+      "details_json": "{\"missing_beats\": [1, 2, 3, 4, 5, 6, 7]}",
+      "created_at": "2026-12-14T08:36:04.843699+00:00"
+    },
     {
       "id": 132,
       "level": "INFO",
@@ -1312,14 +1320,6 @@
       "message": "Using 7 Flow AI video clip(s) for Ep 6",
       "details_json": "{}",
       "created_at": "2026-12-11T04:10:20.257339+00:00"
-    },
-    {
-      "id": 93,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Using native Flow AI dialogue audio + lip-sync for Ep 6 (7 clips, 49.3s)",
-      "details_json": "{}",
-      "created_at": "2026-12-11T04:10:20.161150+00:00"
     }
   ]
 }
