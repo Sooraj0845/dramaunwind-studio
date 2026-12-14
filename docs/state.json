@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T02:16:39.291720+00:00",
+  "generated_at_utc": "2026-12-14T04:18:33.674799+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -213,6 +213,27 @@
     }
   ],
   "jobs": [
+    {
+      "id": 27,
+      "job_uid": "sn-ep011-782d4c",
+      "category": "comedy",
+      "scheduled_publish_at": "2026-12-14T07:45:00Z",
+      "status": "failed",
+      "current_stage": "uploading",
+      "story_id": 18,
+      "voice_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep011-782d4c/voiceover.wav",
+      "subtitle_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep011-782d4c/subtitles/subtitles.srt",
+      "visual_manifest_json": null,
+      "video_path": "/home/runner/work/dramaunwind-studio/dramaunwind-studio/data/renders/sn-ep011-782d4c/sn-ep011-782d4c_final.mp4",
+      "qc_report_json": "{\"passed\": true, \"checks\": {\"file_exists\": true, \"has_video_stream\": true, \"has_audio_stream\": true, \"resolution_1080x1920\": true, \"aspect_ratio_9_16\": true, \"duration_valid\": true, \"audio_not_silent\": true, \"visual_continuity\": true, \"subtitles_valid\": true, \"fiction_disclaimer_present\": true, \"audio_license_approved\": true}, \"failures\": [], \"metrics\": {\"duration_sec\": 56.466667, \"width\": 1080, \"height\": 1920, \"mean_volume_db\": -15.8, \"subtitle_cues\": 9, \"decoded_frame_count\": 1694}}",
+      "youtube_video_id": null,
+      "youtube_url": null,
+      "upload_hash": null,
+      "retry_count": 1,
+      "error_message": "Expecting value: line 1 column 1 (char 0)",
+      "created_at": "2026-12-14T04:17:33.213828+00:00",
+      "updated_at": "2026-12-14T04:18:33.666376+00:00"
+    },
     {
       "id": 26,
       "job_uid": "sn-ep011-671809",
@@ -764,7 +785,7 @@
     {
       "provider": "youtube_upload",
       "usage_date": "2026-12-14",
-      "request_count": 1,
+      "request_count": 2,
       "daily_limit": 5
     }
   ],
@@ -923,6 +944,46 @@
     }
   ],
   "logs": [
+    {
+      "id": 126,
+      "level": "WARN",
+      "component": "analytics",
+      "message": "Analytics sync skipped",
+      "details_json": "{\"error\": \"Expecting value: line 1 column 1 (char 0)\"}",
+      "created_at": "2026-12-14T04:18:33.672957+00:00"
+    },
+    {
+      "id": 125,
+      "level": "INFO",
+      "component": "notifier",
+      "message": "Pipeline Failed: Sharma Niwas Ep 11: Expecting value: line 1 column 1 (char 0)",
+      "details_json": "{}",
+      "created_at": "2026-12-14T04:18:33.670288+00:00"
+    },
+    {
+      "id": 124,
+      "level": "ERROR",
+      "component": "pipeline",
+      "message": "Sharma Niwas Ep 11 failed",
+      "details_json": "{\"error\": \"Expecting value: line 1 column 1 (char 0)\"}",
+      "created_at": "2026-12-14T04:18:33.668995+00:00"
+    },
+    {
+      "id": 123,
+      "level": "INFO",
+      "component": "sharma_visuals",
+      "message": "Using 8 Flow AI video clip(s) for Ep 11",
+      "details_json": "{}",
+      "created_at": "2026-12-14T04:17:37.053344+00:00"
+    },
+    {
+      "id": 122,
+      "level": "INFO",
+      "component": "tts_generator",
+      "message": "Using native Flow AI dialogue audio + lip-sync for Ep 11 (8 clips, 56.47s)",
+      "details_json": "{}",
+      "created_at": "2026-12-14T04:17:36.918719+00:00"
+    },
     {
       "id": 121,
       "level": "WARN",
@@ -1202,46 +1263,6 @@
       "message": "Skipped auto-run for Ep 6: awaiting Flow AI clips in assets/flow_clips/ep006/",
       "details_json": "{\"missing_beats\": [1, 2, 3, 4, 5, 6, 7]}",
       "created_at": "2026-12-09T18:38:00.715181+00:00"
-    },
-    {
-      "id": 86,
-      "level": "INFO",
-      "component": "notifier",
-      "message": "Sharma Niwas Scheduled: Ep 4 – Andhera Hour -> https://www.youtube.com/shorts/IJ8ivnjv-RQ",
-      "details_json": "{}",
-      "created_at": "2026-12-09T16:38:29.902709+00:00"
-    },
-    {
-      "id": 85,
-      "level": "INFO",
-      "component": "sharma_visuals",
-      "message": "Using 7 Flow AI video clip(s) for Ep 4",
-      "details_json": "{}",
-      "created_at": "2026-12-09T16:37:44.661883+00:00"
-    },
-    {
-      "id": 84,
-      "level": "INFO",
-      "component": "tts_generator",
-      "message": "Using native Flow AI dialogue audio + lip-sync for Ep 4 (7 clips, 51.43s)",
-      "details_json": "{}",
-      "created_at": "2026-12-09T16:37:44.495128+00:00"
-    },
-    {
-      "id": 83,
-      "level": "INFO",
-      "component": "notifier",
-      "message": "Sharma Niwas Scheduled: Ep 3 – Bijli Ka Bill -> https://www.youtube.com/shorts/TW4VZfwrQOc",
-      "details_json": "{}",
-      "created_at": "2026-12-09T15:56:43.455302+00:00"
-    },
-    {
-      "id": 82,
-      "level": "INFO",
-      "component": "sharma_visuals",
-      "message": "Using 8 Flow AI video clip(s) for Ep 3",
-      "details_json": "{}",
-      "created_at": "2026-12-09T15:55:58.921487+00:00"
     }
   ]
 }
