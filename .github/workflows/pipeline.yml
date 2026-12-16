@@ -2,9 +2,11 @@ name: DramaUnwind Studio Autonomous Pipeline
 
 on:
   schedule:
-    # Once daily (100 days = 100 episodes of Sharma Niwas):
-    # 06:00 UTC = 11:30 AM IST (prepares & schedules 1:15 PM IST afternoon lunch peak slot)
-    - cron: "0 6 * * *"
+    # Once daily (1 video/day at 1:15 PM IST), with off-peak primary + idempotent backup cron:
+    # 02:23 UTC = 7:53 AM IST (primary morning run -> 1:15 PM IST slot)
+    - cron: "23 2 * * *"
+    # 04:41 UTC = 10:11 AM IST (safety-net backup if GitHub delays/drops the first cron)
+    - cron: "41 4 * * *"
   workflow_dispatch:
     inputs:
       episode_number:
@@ -20,6 +22,10 @@ on:
         options: ["auto", "mythology", "mystery", "comedy", "science"]
       topic_seed:
         description: "Optional custom Hinglish topic (standalone mode)"
+        required: false
+        default: ""
+      publish_at_utc:
+        description: "Optional UTC publish override (YYYY-MM-DDTHH:MM:SSZ)"
         required: false
         default: ""
       allow_upload:
@@ -93,8 +99,12 @@ jobs:
         run: |
           ARGS=(--sync-schedule --sync-analytics --export-state docs/state.json)
           EP_NUM="${{ inputs.episode_number }}"
+          PUB_AT="${{ inputs.publish_at_utc }}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$EP_NUM" ] && [ "$EP_NUM" != "0" ]; then
             ARGS+=(--episode "$EP_NUM")
+            if [ -n "$PUB_AT" ]; then
+              ARGS+=(--publish-at "$PUB_AT")
+            fi
             if [ "${{ inputs.allow_upload }}" = "false" ]; then
               ARGS+=(--no-upload)
             fi
@@ -102,6 +112,9 @@ jobs:
             ARGS+=(--category "${{ inputs.category }}")
             if [ -n "${{ inputs.topic_seed }}" ]; then
               ARGS+=(--topic "${{ inputs.topic_seed }}")
+            fi
+            if [ -n "$PUB_AT" ]; then
+              ARGS+=(--publish-at "$PUB_AT")
             fi
             if [ "${{ inputs.allow_upload }}" = "false" ]; then
               ARGS+=(--no-upload)

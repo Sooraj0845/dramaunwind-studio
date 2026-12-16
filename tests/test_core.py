@@ -692,8 +692,26 @@ class DramaUnwindCoreTests(unittest.TestCase):
         self.assertEqual(second["publish_at_utc"], "2026-12-14T07:45:00Z")
 
         wf_text = (root / ".github" / "workflows" / "pipeline.yml").read_text(encoding="utf-8")
-        self.assertIn('- cron: "0 6 * * *"', wf_text)
+        self.assertIn('- cron: "23 2 * * *"', wf_text)
+        self.assertIn('- cron: "41 4 * * *"', wf_text)
+        self.assertNotIn('- cron: "0 6 * * *"', wf_text)
         self.assertNotIn('- cron: "0 13 * * *"', wf_text)
+        self.assertIn("publish_at_utc:", wf_text)
+
+        # Backup cron guard: if slots[0] is already prepared in 1/day mode, run_tick must not pre-fill tomorrow
+        from app.scheduler.runner import AutomationScheduler
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            settings = Settings.from_env(tmp_root)
+            db = Database(tmp_root / "daily_guard.db")
+            db.set_setting("schedule_config", cfg)
+            upcoming = compute_next_publish_slots(cfg, tz_name=settings.youtube_default_timezone)
+            job_id = db.create_job(job_uid="guard-job-1", category="comedy", scheduled_publish_at=upcoming[0]["publish_at_utc"])
+            db.update_job(job_id, status="completed", current_stage="scheduled_public")
+            tick = AutomationScheduler(settings, db).run_tick(allow_upload=False)
+            self.assertFalse(tick["triggered_new"])
+            self.assertEqual(tick["reason"], "next_slot_already_prepared")
 
     def test_dual_viral_slots_never_collide_on_manual_runs(self) -> None:
         from app.scheduler.runner import select_next_open_slot

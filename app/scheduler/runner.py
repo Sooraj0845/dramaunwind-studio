@@ -153,6 +153,9 @@ class AutomationScheduler:
 
         if next_slot is None:
             return {"resumed": resumed, "triggered_new": False, "reason": "all_upcoming_slots_prepared"}
+        if int(cfg.get("weekly_target", len(slots))) <= 7 and next_slot != slots[0]:
+            # In 1-video/day mode, backup crons must not pre-fill future days once today's slot is prepared
+            return {"resumed": resumed, "triggered_new": False, "reason": "next_slot_already_prepared"}
 
         if cfg.get("series_mode") == "sharma_niwas":
             next_ep = int(self.db.get_setting("sharma_niwas_next_ep", 1))
@@ -228,6 +231,7 @@ def main() -> None:
     parser.add_argument("--episode", type=int, default=0, help="Run a specific Sharma Niwas episode (1-100).")
     parser.add_argument("--category", choices=("mythology", "mystery", "comedy", "science"), help="Force-run a specific category.")
     parser.add_argument("--topic", default=None, help="Optional topic seed for manual run.")
+    parser.add_argument("--publish-at", default="", help="Optional UTC ISO publish timestamp override (YYYY-MM-DDTHH:MM:SSZ).")
     parser.add_argument("--no-upload", action="store_true", help="Produce & QC without uploading to YouTube.")
     parser.add_argument("--sync-schedule", action="store_true", help="Sync root schedule_config.json into SQLite.")
     parser.add_argument("--sync-analytics", action="store_true", help="Sync YouTube analytics if authorized.")
@@ -247,7 +251,7 @@ def main() -> None:
         slots = compute_next_publish_slots(cfg, tz_name=settings.youtube_default_timezone)
         open_slot = select_next_open_slot(slots, db.list_jobs(limit=60))
         fallback_utc = slots[0]["publish_at_utc"] if slots else "2099-01-01T14:45:00Z"
-        pub_utc = open_slot["publish_at_utc"] if open_slot else fallback_utc
+        pub_utc = args.publish_at.strip() or (open_slot["publish_at_utc"] if open_slot else fallback_utc)
         result = scheduler.orchestrator.run_sharma_niwas_episode(
             episode_number=args.episode,
             scheduled_publish_at_utc=pub_utc,
@@ -259,7 +263,7 @@ def main() -> None:
         slots = compute_next_publish_slots(cfg, tz_name=settings.youtube_default_timezone)
         open_slot = select_next_open_slot(slots, db.list_jobs(limit=60), preferred_category=args.category)
         fallback_utc = slots[0]["publish_at_utc"] if slots else "2099-01-01T14:45:00Z"
-        pub_utc = open_slot["publish_at_utc"] if open_slot else fallback_utc
+        pub_utc = args.publish_at.strip() or (open_slot["publish_at_utc"] if open_slot else fallback_utc)
         result = scheduler.orchestrator.create_and_run_job(
             category=args.category,
             scheduled_publish_at_utc=pub_utc,
