@@ -2,11 +2,9 @@ name: DramaUnwind Studio Autonomous Pipeline
 
 on:
   schedule:
-    # Twice daily for 50 days = 100 episodes of Sharma Niwas:
+    # Once daily (100 days = 100 episodes of Sharma Niwas):
     # 06:00 UTC = 11:30 AM IST (prepares & schedules 1:15 PM IST afternoon lunch peak slot)
     - cron: "0 6 * * *"
-    # 13:00 UTC = 6:30 PM IST (prepares & schedules 8:15 PM IST prime evening peak slot)
-    - cron: "0 13 * * *"
   workflow_dispatch:
     inputs:
       episode_number:

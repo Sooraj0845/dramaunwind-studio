@@ -661,12 +661,50 @@ class DramaUnwindCoreTests(unittest.TestCase):
             seen_descriptions.add(desc)
         self.assertEqual(len(seen_descriptions), 100)
 
-    def test_dual_viral_slots_never_collide_on_manual_runs(self) -> None:
-        from datetime import datetime, timezone
-        from app.scheduler.runner import compute_next_publish_slots, select_next_open_slot
+    def test_daily_single_slot_1315_ist_schedule(self) -> None:
+        from app.scheduler.runner import select_next_open_slot
 
-        cfg_path = Path(__file__).resolve().parent.parent / "schedule_config.json"
-        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+        root = Path(__file__).resolve().parent.parent
+        cfg = json.loads((root / "schedule_config.json").read_text(encoding="utf-8"))
+        self.assertEqual(cfg["publish_time_ist"], "13:15")
+        self.assertEqual(cfg["weekly_target"], 7)
+        self.assertEqual(len(cfg["weekly_slots"]), 7)
+        self.assertTrue(all(slot["time_ist"] == "13:15" for slot in cfg["weekly_slots"]))
+
+        # Simulate triggering at 22:00 IST (16:30 UTC) on Saturday before Sunday's 13:15 IST slot
+        now_utc = datetime(2026, 12, 12, 16, 30, 0, tzinfo=timezone.utc)
+        slots = compute_next_publish_slots(cfg, now_utc=now_utc, tz_name="Asia/Kolkata")
+        self.assertEqual(len(slots), 7)
+        self.assertEqual(slots[0]["publish_at_utc"], "2026-12-13T07:45:00Z")  # Sunday 13:15 IST
+        self.assertEqual(slots[1]["publish_at_utc"], "2026-12-14T07:45:00Z")  # Monday 13:15 IST
+        self.assertTrue(all(s["publish_at_utc"].endswith("T07:45:00Z") for s in slots))
+
+        first = select_next_open_slot(slots, [])
+        self.assertIsNotNone(first)
+        self.assertEqual(first["publish_at_utc"], "2026-12-13T07:45:00Z")
+
+        # Once Sunday's 13:15 IST slot is completed, next run picks Monday's 13:15 IST slot
+        second = select_next_open_slot(
+            slots,
+            [{"scheduled_publish_at": first["publish_at_utc"], "status": "completed"}],
+        )
+        self.assertIsNotNone(second)
+        self.assertEqual(second["publish_at_utc"], "2026-12-14T07:45:00Z")
+
+        wf_text = (root / ".github" / "workflows" / "pipeline.yml").read_text(encoding="utf-8")
+        self.assertIn('- cron: "0 6 * * *"', wf_text)
+        self.assertNotIn('- cron: "0 13 * * *"', wf_text)
+
+    def test_dual_viral_slots_never_collide_on_manual_runs(self) -> None:
+        from app.scheduler.runner import select_next_open_slot
+
+        cfg = {
+            "weekly_target": 14,
+            "weekly_slots": [
+                {"day": "Sunday", "category": "comedy", "time_ist": "13:15"},
+                {"day": "Sunday", "category": "comedy", "time_ist": "20:15"},
+            ],
+        }
         # Simulate triggering at 22:00 IST (16:30 UTC) on Saturday before Sunday's two slots
         now_utc = datetime(2026, 12, 12, 16, 30, 0, tzinfo=timezone.utc)
         slots = compute_next_publish_slots(cfg, now_utc=now_utc, tz_name="Asia/Kolkata")
