@@ -743,6 +743,21 @@ class DramaUnwindCoreTests(unittest.TestCase):
         self.assertEqual(second["publish_at_utc"], "2026-12-13T14:45:00Z")
         self.assertNotEqual(first["publish_at_utc"], second["publish_at_utc"])
 
+    def test_doomsday_special_episodes_101_102_preserve_queue(self) -> None:
+        from app.providers.sharma_niwas_renderer import build_anime_flow_prompts
+
+        self.assertEqual(len(get_all_episodes()), 100)
+        for ep_num in (101, 102):
+            ep = get_episode(ep_num)
+            self.assertEqual(ep["ep"], ep_num)
+            self.assertEqual(len(ep["beats"]), 6)
+            title, desc, tags = build_sharma_niwas_metadata(ep, ep_num)
+            self.assertLessEqual(len(title), 95)
+            self.assertIn("#AvengersDoomsday", tags)
+            self.assertIn("Doomsday", title + " " + desc)
+            prompts = build_anime_flow_prompts(ep)
+            self.assertEqual(len(prompts), 6)
+
 
 if __name__ == "__main__":
     unittest.main()

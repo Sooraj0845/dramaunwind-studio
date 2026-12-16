@@ -41,9 +41,15 @@ def _truncate_clean_text(text: str, max_len: int) -> str:
 
 def build_sharma_niwas_metadata(episode: Dict[str, Any], episode_number: int) -> Tuple[str, str, List[str]]:
     """Build high-CTR Shorts title (<=95 chars) and unique YPP-compliant description + hashtags."""
-    base_suffix = f" | Ep {episode_number} | Sharma Niwas #Shorts"
-    ep_short = episode["title"].split("–", 1)[-1].strip() if "–" in episode["title"] else episode["title"]
-    rich_suffix = f" | Ep {episode_number}: {ep_short} | Sharma Niwas #Shorts"
+    is_special = episode_number > 100 or int(episode.get("arc", 1)) == 0
+    if is_special:
+        base_suffix = " | Doomsday Special | Sharma Niwas #Shorts"
+        ep_short = episode["title"].split("–", 1)[-1].strip() if "–" in episode["title"] else episode["title"]
+        rich_suffix = f" | {ep_short} | Sharma Niwas #Shorts"
+    else:
+        base_suffix = f" | Ep {episode_number} | Sharma Niwas #Shorts"
+        ep_short = episode["title"].split("–", 1)[-1].strip() if "–" in episode["title"] else episode["title"]
+        rich_suffix = f" | Ep {episode_number}: {ep_short} | Sharma Niwas #Shorts"
     chosen_suffix = rich_suffix if len(rich_suffix) <= 57 else base_suffix
     hook_budget = max(16, min(38, 95 - len(chosen_suffix)))
     yt_title = f"{_truncate_clean_text(episode['hook'], hook_budget)}{chosen_suffix}"
@@ -63,8 +69,15 @@ def build_sharma_niwas_metadata(episode: Dict[str, Any], episode_number: int) ->
         "#IndianSitcom",
         "#FunnyShorts",
     ]
+    if is_special:
+        hashtags.extend(["#AvengersDoomsday", "#Doomsday", "#MarvelIndia"])
+    arc_label = (
+        episode["arc_title"]
+        if is_special
+        else f"Arc {episode['arc']}: {episode['arc_title']}"
+    )
     description = (
-        f"{episode['title']} | Arc {episode['arc']}: {episode['arc_title']}\n"
+        f"{episode['title']} | {arc_label}\n"
         f"Hook: {episode['hook']}\n"
         f"Characters: {', '.join(speakers)} ({len(episode['beats'])} scenes)\n\n"
         f"Episode Moments:\n{scene_highlights}\n\n"
@@ -431,7 +444,7 @@ class PipelineOrchestrator:
                 youtube_url=up_res.video_url,
                 upload_hash=upload_hash,
             )
-            if episode_number >= int(self.db.get_setting("sharma_niwas_next_ep", 1)):
+            if episode_number <= 100 and episode_number >= int(self.db.get_setting("sharma_niwas_next_ep", 1)):
                 self.db.set_setting("sharma_niwas_next_ep", min(101, episode_number + 1))
             self._notify("Sharma Niwas Scheduled", f"{episode['title']} -> {up_res.video_url}")
             return self.db.get_job(job_id) or {}

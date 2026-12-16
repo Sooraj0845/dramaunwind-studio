@@ -42,6 +42,10 @@ def get_all_episodes() -> List[EpisodeSpec]:
 
 def get_episode(ep_num: int) -> EpisodeSpec:
     mapping: Dict[int, EpisodeSpec] = {ep["ep"]: ep for ep in get_all_episodes()}
-    if ep_num not in mapping:
-        raise KeyError(f"Episode {ep_num} not found (valid range: 1-100).")
-    return mapping[ep_num]
+    if ep_num in mapping:
+        return mapping[ep_num]
+    from app.data.specials import SPECIAL_EPISODES
+
+    if ep_num in SPECIAL_EPISODES:
+        return SPECIAL_EPISODES[ep_num]
+    raise KeyError(f"Episode {ep_num} not found (valid range: 1-100 or special 101-102).")
