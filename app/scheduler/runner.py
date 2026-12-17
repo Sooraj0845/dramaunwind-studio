@@ -244,6 +244,12 @@ def main() -> None:
         sync_repo_schedule_config(settings, db)
 
     allow_upload = not args.no_upload
+    if args.sync_analytics:
+        try:
+            YouTubeUploader(settings, db).sync_analytics()
+        except Exception as exc:
+            db.log_event("WARN", "analytics", "Analytics sync skipped", {"error": str(exc)})
+
     scheduler = AutomationScheduler(settings, db)
 
     if args.episode > 0:
@@ -273,12 +279,6 @@ def main() -> None:
         print(json.dumps({"manual_run": True, "job_uid": result.get("job_uid"), "status": result.get("status")}))
     elif args.once:
         print(json.dumps(scheduler.run_tick(allow_upload=allow_upload)))
-
-    if args.sync_analytics:
-        try:
-            YouTubeUploader(settings, db).sync_analytics()
-        except Exception as exc:
-            db.log_event("WARN", "analytics", "Analytics sync skipped", {"error": str(exc)})
 
     if args.export_state:
         export_public_state(settings, db, Path(args.export_state))

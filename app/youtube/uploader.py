@@ -7,6 +7,7 @@ import importlib.util
 import json
 import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
@@ -262,15 +263,17 @@ class YouTubeUploader:
         )
 
     def sync_analytics(self) -> List[Dict[str, Any]]:
-        """Pull latest view/like/comment counts for uploaded videos."""
+        """Pull latest view/like/comment counts and reconcile early-published scheduled videos."""
         if not self.is_authorized() or not self._google_libs_available():
             return []
         jobs = [j for j in self.db.list_jobs(limit=30) if j.get("youtube_video_id")]
         ids = [j["youtube_video_id"] for j in jobs if j.get("youtube_video_id")]
         if not ids:
             return []
+        job_by_vid = {j["youtube_video_id"]: j for j in jobs if j.get("youtube_video_id")}
         yt = self._build_service()
-        resp = yt.videos().list(part="statistics", id=",".join(ids[:40])).execute()
+        resp = yt.videos().list(part="statistics,status,snippet", id=",".join(ids[:40])).execute()
+        now_utc = datetime.now(timezone.utc)
         results = []
         for item in resp.get("items", []):
             vid = item["id"]
@@ -279,5 +282,40 @@ class YouTubeUploader:
             likes = int(st.get("likeCount", 0))
             comments = int(st.get("commentCount", 0))
             self.db.save_analytics_snapshot(vid, views, likes, comments)
+            self._reconcile_early_publish(job_by_vid.get(vid), item, now_utc)
             results.append({"youtube_video_id": vid, "views": views, "likes": likes, "comments": comments})
         return results
+
+    def _reconcile_early_publish(
+        self,
+        job: Optional[Dict[str, Any]],
+        video_item: Dict[str, Any],
+        now_utc: datetime,
+    ) -> bool:
+        """Free a future schedule slot if YouTube reports the video was manually published early."""
+        if not job or not job.get("scheduled_publish_at"):
+            return False
+        status_info = video_item.get("status", {})
+        if status_info.get("privacyStatus") != "public":
+            return False
+        try:
+            sched_dt = datetime.fromisoformat(job["scheduled_publish_at"].replace("Z", "+00:00"))
+        except ValueError:
+            return False
+        if sched_dt <= now_utc:
+            return False
+        raw_pub = video_item.get("snippet", {}).get("publishedAt")
+        actual_pub = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+        if raw_pub:
+            try:
+                actual_pub = datetime.fromisoformat(raw_pub.replace("Z", "+00:00")).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            except ValueError:
+                pass
+        self.db.update_job(job["id"], scheduled_publish_at=actual_pub, current_stage="published_public")
+        self.db.log_event(
+            "INFO",
+            "analytics",
+            f"Reconciled early-published video {video_item.get('id')} to {actual_pub}; freed scheduled slot",
+            {"job_uid": job.get("job_uid"), "previous_scheduled_publish_at": job["scheduled_publish_at"]},
+        )
+        return True

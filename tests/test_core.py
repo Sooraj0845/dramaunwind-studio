@@ -758,6 +758,51 @@ class DramaUnwindCoreTests(unittest.TestCase):
             prompts = build_anime_flow_prompts(ep)
             self.assertEqual(len(prompts), 6)
 
+    def test_early_manual_publish_reconciles_and_frees_slot(self) -> None:
+        from app.scheduler.runner import select_next_open_slot
+        from app.youtube.uploader import YouTubeUploader
+
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "schedule_config.json").read_text(encoding="utf-8"))
+        now_utc = datetime(2026, 12, 17, 14, 50, 0, tzinfo=timezone.utc)
+        slots = compute_next_publish_slots(cfg, now_utc=now_utc, tz_name="Asia/Kolkata")
+        tomorrow_utc = slots[0]["publish_at_utc"]
+        self.assertEqual(tomorrow_utc, "2026-12-18T07:45:00Z")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            settings = Settings.from_env(tmp_root)
+            db = Database(tmp_root / "reconcile.db")
+            jid = db.create_job(job_uid="sn-ep102-test", category="comedy", scheduled_publish_at=tomorrow_utc)
+            db.update_job(
+                jid,
+                status="completed",
+                current_stage="scheduled_public",
+                youtube_video_id="IYT315ZogIc",
+            )
+            # Before reconciliation, tomorrow's slot appears taken
+            before_open = select_next_open_slot(slots, db.list_jobs(limit=10))
+            self.assertEqual(before_open["publish_at_utc"], "2026-12-19T07:45:00Z")
+
+            uploader = YouTubeUploader(settings, db)
+            job = db.get_job(jid)
+            reconciled = uploader._reconcile_early_publish(
+                job,
+                {
+                    "id": "IYT315ZogIc",
+                    "status": {"privacyStatus": "public"},
+                    "snippet": {"publishedAt": "2026-12-17T14:49:12Z"},
+                },
+                now_utc,
+            )
+            self.assertTrue(reconciled)
+            updated_job = db.get_job(jid)
+            self.assertEqual(updated_job["current_stage"], "published_public")
+            self.assertEqual(updated_job["scheduled_publish_at"], "2026-12-17T14:49:12Z")
+
+            # After reconciliation, tomorrow's Fri Dec 18 13:15 IST slot is free again
+            after_open = select_next_open_slot(slots, db.list_jobs(limit=10))
+            self.assertEqual(after_open["publish_at_utc"], tomorrow_utc)
+
 
 if __name__ == "__main__":
     unittest.main()
