@@ -92,6 +92,7 @@ def compute_next_publish_slots(
             {
                 "day": day_name,
                 "category": slot.get("category", "mythology"),
+                "series": slot.get("series", ""),
                 "publish_at_ist": candidate_local.isoformat(),
                 "publish_at_utc": candidate_local.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             }
@@ -136,19 +137,150 @@ class AutomationScheduler:
         self._stop_event = threading.Event()
         self._thread: Optional[threading.Thread] = None
 
-    def run_tick(self, allow_upload: bool = True) -> Dict[str, Any]:
-        """Resume interrupted jobs and trigger the next scheduled slot (Sharma Niwas 2/day or standard)."""
+    def _missing_flow_clips_for_series(self, series_name: str, ep_num: int) -> List[int]:
+        from app.providers.sharma_niwas_renderer import find_episode_flow_clip
+
+        if series_name == "sharma_niwas":
+            from app.data import get_episode
+
+            episode_spec: Dict[str, Any] = get_episode(ep_num)  # type: ignore[assignment]
+        else:
+            from app.data.secret_wars import get_secret_wars_episode
+            from app.data.secret_wars.adapter import to_episode_adapter
+
+            episode_spec = to_episode_adapter(get_secret_wars_episode(series_name, ep_num))  # type: ignore[arg-type]
+
+        return [
+            idx
+            for idx in range(1, len(episode_spec["beats"]) + 1)
+            if find_episode_flow_clip(episode_spec, idx, self.settings.flow_clips_dir) is None  # type: ignore[arg-type]
+        ]
+
+    def _run_series_slot(
+        self,
+        series_name: str,
+        slot: Dict[str, str],
+        cfg: Dict[str, Any],
+        allow_upload: bool,
+    ) -> Dict[str, Any]:
+        max_map = {
+            "sharma_niwas": 100,
+            "secret_wars_predictions": 15,
+            "secret_wars_saga": 60,
+        }
+        clip_hint_map = {
+            "sharma_niwas": "assets/flow_clips/ep{ep:03d}/",
+            "secret_wars_predictions": "assets/flow_clips/sw_pred/ep{ep:03d}/",
+            "secret_wars_saga": "assets/flow_clips/sw_saga/ep{ep:03d}/",
+        }
+        if series_name not in max_map:
+            return {"series": series_name, "triggered_new": False, "reason": "unknown_series"}
+
+        next_ep = int(self.db.get_setting(f"{series_name}_next_ep", 1))
+        if next_ep > max_map[series_name]:
+            return {
+                "series": series_name,
+                "triggered_new": False,
+                "reason": f"{series_name}_completed",
+            }
+
+        req_map = cfg.get("series_require_flow", {})
+        require_clips = bool(req_map.get(series_name, cfg.get("require_flow_clips", False)))
+        if require_clips:
+            missing_clips = self._missing_flow_clips_for_series(series_name, next_ep)
+            if missing_clips:
+                folder_hint = clip_hint_map[series_name].format(ep=next_ep)
+                self.db.log_event(
+                    "WARN",
+                    "scheduler",
+                    f"Skipped auto-run for {series_name} Ep {next_ep}: awaiting Flow AI clips in {folder_hint}",
+                    {"series": series_name, "episode": next_ep, "missing_beats": missing_clips},
+                )
+                return {
+                    "series": series_name,
+                    "triggered_new": False,
+                    "reason": "awaiting_flow_clips",
+                    "episode": next_ep,
+                }
+
+        if series_name == "sharma_niwas":
+            job = self.orchestrator.run_sharma_niwas_episode(
+                episode_number=next_ep,
+                scheduled_publish_at_utc=slot["publish_at_utc"],
+                allow_upload=allow_upload,
+            )
+        else:
+            job = self.orchestrator.run_secret_wars_episode(
+                series=series_name,
+                episode_number=next_ep,
+                scheduled_publish_at_utc=slot["publish_at_utc"],
+                allow_upload=allow_upload,
+            )
+        return {
+            "series": series_name,
+            "triggered_new": True,
+            "episode": next_ep,
+            "publish_at_utc": slot["publish_at_utc"],
+            "job_uid": job.get("job_uid"),
+            "status": job.get("status"),
+        }
+
+    def run_tick(self, allow_upload: bool = True, now_utc: Optional[datetime] = None) -> Dict[str, Any]:
+        """Resume interrupted jobs and trigger due scheduled slot(s) for single- or multi-series mode."""
         resumed = self.orchestrator.resume_pending_jobs(allow_upload=allow_upload)
         cfg = self.db.get_setting("schedule_config", {})
         if not cfg.get("automation_enabled", False):
             return {"resumed": resumed, "triggered_new": False, "reason": "automation_paused"}
 
-        slots = compute_next_publish_slots(cfg, tz_name=self.settings.youtube_default_timezone)
+        ref_now = now_utc or datetime.now(timezone.utc)
+        slots = compute_next_publish_slots(cfg, now_utc=ref_now, tz_name=self.settings.youtube_default_timezone)
         if not slots:
             return {"resumed": resumed, "triggered_new": False, "reason": "no_slots_configured"}
 
         existing = self.db.list_jobs(limit=60)
-        # Pick the earliest upcoming slot that does not yet have a completed/ready job
+        # Multi-series mode: each slot carries its own "series" and runs independently within a 22h window
+        if any(s.get("series") for s in slots):
+            active_statuses = {"completed", "ready_for_upload", "in_progress", "queued"}
+            taken = {
+                j.get("scheduled_publish_at")
+                for j in existing
+                if j.get("status") in active_statuses and j.get("scheduled_publish_at")
+            }
+            cutoff_utc = ref_now + timedelta(hours=22)
+            seen_series: set[str] = set()
+            results: List[Dict[str, Any]] = []
+            for slot in slots:
+                s_name = slot.get("series") or cfg.get("series_mode", "sharma_niwas")
+                if s_name in seen_series:
+                    continue
+                seen_series.add(s_name)
+                if slot["publish_at_utc"] in taken:
+                    results.append({
+                        "series": s_name,
+                        "triggered_new": False,
+                        "reason": "next_slot_already_prepared",
+                        "publish_at_utc": slot["publish_at_utc"],
+                    })
+                    continue
+                slot_dt = datetime.fromisoformat(slot["publish_at_utc"].replace("Z", "+00:00"))
+                if slot_dt > cutoff_utc:
+                    results.append({
+                        "series": s_name,
+                        "triggered_new": False,
+                        "reason": "slot_outside_22h_window",
+                        "publish_at_utc": slot["publish_at_utc"],
+                    })
+                    continue
+                results.append(self._run_series_slot(s_name, slot, cfg, allow_upload))
+            any_triggered = any(r.get("triggered_new") for r in results)
+            return {
+                "resumed": resumed,
+                "triggered_new": any_triggered,
+                "mode": "multi_series",
+                "results": results,
+            }
+
+        # Pick the earliest upcoming slot that does not yet have a completed/ready job (legacy single-series mode)
         next_slot = select_next_open_slot(slots, existing)
 
         if next_slot is None:
@@ -158,45 +290,9 @@ class AutomationScheduler:
             return {"resumed": resumed, "triggered_new": False, "reason": "next_slot_already_prepared"}
 
         if cfg.get("series_mode") == "sharma_niwas":
-            next_ep = int(self.db.get_setting("sharma_niwas_next_ep", 1))
-            if next_ep > 100:
-                return {"resumed": resumed, "triggered_new": False, "reason": "sharma_niwas_100_episodes_completed"}
-            if cfg.get("require_flow_clips", False):
-                from app.data import get_episode
-                from app.providers.sharma_niwas_renderer import find_episode_flow_clip
-
-                episode_spec = get_episode(next_ep)
-                missing_clips = [
-                    idx
-                    for idx in range(1, len(episode_spec["beats"]) + 1)
-                    if find_episode_flow_clip(episode_spec, idx, self.settings.flow_clips_dir) is None
-                ]
-                if missing_clips:
-                    self.db.log_event(
-                        "WARN",
-                        "scheduler",
-                        f"Skipped auto-run for Ep {next_ep}: awaiting Flow AI clips in assets/flow_clips/ep{next_ep:03d}/",
-                        {"missing_beats": missing_clips},
-                    )
-                    return {
-                        "resumed": resumed,
-                        "triggered_new": False,
-                        "reason": "awaiting_flow_clips",
-                        "episode": next_ep,
-                    }
-            job = self.orchestrator.run_sharma_niwas_episode(
-                episode_number=next_ep,
-                scheduled_publish_at_utc=next_slot["publish_at_utc"],
-                allow_upload=allow_upload,
-            )
-            return {
-                "resumed": resumed,
-                "triggered_new": True,
-                "series": "sharma_niwas",
-                "episode": next_ep,
-                "job_uid": job.get("job_uid"),
-                "status": job.get("status"),
-            }
+            out = self._run_series_slot("sharma_niwas", next_slot, cfg, allow_upload)
+            out["resumed"] = resumed
+            return out
 
         job = self.orchestrator.create_and_run_job(
             category=next_slot["category"],
@@ -228,7 +324,13 @@ class AutomationScheduler:
 def main() -> None:
     parser = argparse.ArgumentParser(description="DramaUnwind Studio Scheduler CLI")
     parser.add_argument("--once", action="store_true", help="Run one scheduled tick.")
-    parser.add_argument("--episode", type=int, default=0, help="Run a specific Sharma Niwas episode (1-100).")
+    parser.add_argument("--episode", type=int, default=0, help="Run a specific episode number.")
+    parser.add_argument(
+        "--series",
+        choices=("sharma_niwas", "secret_wars_predictions", "secret_wars_saga"),
+        default="sharma_niwas",
+        help="Target series when running --episode.",
+    )
     parser.add_argument("--category", choices=("mythology", "mystery", "comedy", "science"), help="Force-run a specific category.")
     parser.add_argument("--topic", default=None, help="Optional topic seed for manual run.")
     parser.add_argument("--publish-at", default="", help="Optional UTC ISO publish timestamp override (YYYY-MM-DDTHH:MM:SSZ).")
@@ -255,15 +357,24 @@ def main() -> None:
     if args.episode > 0:
         cfg = db.get_setting("schedule_config", {})
         slots = compute_next_publish_slots(cfg, tz_name=settings.youtube_default_timezone)
-        open_slot = select_next_open_slot(slots, db.list_jobs(limit=60))
-        fallback_utc = slots[0]["publish_at_utc"] if slots else "2099-01-01T14:45:00Z"
+        target_slots = [s for s in slots if not s.get("series") or s.get("series") == args.series] or slots
+        open_slot = select_next_open_slot(target_slots, db.list_jobs(limit=60))
+        fallback_utc = target_slots[0]["publish_at_utc"] if target_slots else "2099-01-01T14:45:00Z"
         pub_utc = args.publish_at.strip() or (open_slot["publish_at_utc"] if open_slot else fallback_utc)
-        result = scheduler.orchestrator.run_sharma_niwas_episode(
-            episode_number=args.episode,
-            scheduled_publish_at_utc=pub_utc,
-            allow_upload=allow_upload,
-        )
-        print(json.dumps({"manual_episode": args.episode, "job_uid": result.get("job_uid"), "status": result.get("status")}))
+        if args.series == "sharma_niwas":
+            result = scheduler.orchestrator.run_sharma_niwas_episode(
+                episode_number=args.episode,
+                scheduled_publish_at_utc=pub_utc,
+                allow_upload=allow_upload,
+            )
+        else:
+            result = scheduler.orchestrator.run_secret_wars_episode(
+                series=args.series,
+                episode_number=args.episode,
+                scheduled_publish_at_utc=pub_utc,
+                allow_upload=allow_upload,
+            )
+        print(json.dumps({"series": args.series, "manual_episode": args.episode, "job_uid": result.get("job_uid"), "status": result.get("status")}))
     elif args.category:
         cfg = db.get_setting("schedule_config", {})
         slots = compute_next_publish_slots(cfg, tz_name=settings.youtube_default_timezone)

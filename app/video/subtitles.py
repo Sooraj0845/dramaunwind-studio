@@ -116,12 +116,13 @@ def write_episode_subtitles(
     ]
     freeze_start = max(total_duration_sec - 4.0, (timings[-1].end_sec + 0.05) if timings else 0.0)
     if freeze_start < total_duration_sec - 0.5:
+        cta_suffix = str(episode.get("cta_label", "Subscribe for Part 2!")) if isinstance(episode, dict) else "Subscribe for Part 2!"
         cues.append(
             SubtitleCue(
                 index=len(cues) + 1,
                 start_sec=round(freeze_start, 2),
                 end_sec=round(total_duration_sec - 0.1, 2),
-                text=f"{episode['next_hook']} — Subscribe for Part 2!",
+                text=f"{episode['next_hook']} — {cta_suffix}",
             )
         )
 
@@ -132,7 +133,8 @@ def write_episode_subtitles(
     srt_path = out_dir / "subtitles.srt"
     srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
 
-    style_line = ASS_STYLE_MAP["comedy"]
+    ass_key = str(episode.get("ass_style", "comedy")) if isinstance(episode, dict) else "comedy"
+    style_line = ASS_STYLE_MAP.get(ass_key, ASS_STYLE_MAP["comedy"])
     ass_header = (
         "[Script Info]\n"
         "ScriptType: v4.00+\n"

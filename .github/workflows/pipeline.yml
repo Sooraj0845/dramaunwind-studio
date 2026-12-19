@@ -2,15 +2,23 @@ name: DramaUnwind Studio Autonomous Pipeline
 
 on:
   schedule:
-    # Once daily (1 video/day at 1:15 PM IST), with off-peak primary + idempotent backup cron:
-    # 02:23 UTC = 7:53 AM IST (primary morning run -> 1:15 PM IST slot)
+    # Option 2 A/B test: 1:15 PM IST (Sharma Niwas) + 7:00 PM IST (Secret Wars), 22h lookahead guard:
+    # 02:23 UTC = 7:53 AM IST (primary morning run -> today's 1:15 PM & 7:00 PM IST slots)
     - cron: "23 2 * * *"
-    # 04:41 UTC = 10:11 AM IST (safety-net backup if GitHub delays/drops the first cron)
+    # 04:41 UTC = 10:11 AM IST (morning backup if first cron delayed or new clips pushed)
     - cron: "41 4 * * *"
+    # 09:17 UTC = 2:47 PM IST (evening safety net for late-pushed Secret Wars clips -> 7:00 PM IST)
+    - cron: "17 9 * * *"
   workflow_dispatch:
     inputs:
+      series:
+        description: "Target series for manual episode run (auto uses schedule_config.json)"
+        required: true
+        default: "auto"
+        type: choice
+        options: ["auto", "sharma_niwas", "secret_wars_predictions", "secret_wars_saga"]
       episode_number:
-        description: "Sharma Niwas episode number (0 = auto next sequential Ep 1-100)"
+        description: "Episode number (0 = auto next sequential for scheduled slots)"
         required: true
         default: "0"
         type: string
@@ -99,9 +107,13 @@ jobs:
         run: |
           ARGS=(--sync-schedule --sync-analytics --export-state docs/state.json)
           EP_NUM="${{ inputs.episode_number }}"
+          SERIES_IN="${{ inputs.series }}"
           PUB_AT="${{ inputs.publish_at_utc }}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$EP_NUM" ] && [ "$EP_NUM" != "0" ]; then
             ARGS+=(--episode "$EP_NUM")
+            if [ -n "$SERIES_IN" ] && [ "$SERIES_IN" != "auto" ]; then
+              ARGS+=(--series "$SERIES_IN")
+            fi
             if [ -n "$PUB_AT" ]; then
               ARGS+=(--publish-at "$PUB_AT")
             fi

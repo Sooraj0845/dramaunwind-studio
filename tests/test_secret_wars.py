@@ -85,6 +85,68 @@ class SecretWarsSeriesTests(unittest.TestCase):
             seen_descriptions.add(desc)
         self.assertEqual(len(seen_descriptions), 75)
 
+    def test_adapter_clip_subdir_isolation_and_multi_series_tick(self) -> None:
+        import json
+        import tempfile
+        from datetime import datetime, timezone
+        from pathlib import Path
+
+        from app.config import Settings
+        from app.data import get_episode
+        from app.data.secret_wars.adapter import to_episode_adapter
+        from app.db import Database
+        from app.providers.sharma_niwas_renderer import find_episode_flow_clip
+        from app.scheduler.runner import AutomationScheduler
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            settings = Settings.from_env(tmp_root)
+            # Clip directory isolation: ep001/ must NOT satisfy sw_pred/ep001/
+            sn_dir = settings.flow_clips_dir / "ep001"
+            sw_dir = settings.flow_clips_dir / "sw_pred" / "ep001"
+            sn_dir.mkdir(parents=True)
+            sw_dir.mkdir(parents=True)
+            sn_clip = sn_dir / "scene_01.mp4"
+            sw_clip = sw_dir / "scene_01.mp4"
+            sn_clip.write_bytes(b"0" * 15000)
+            sw_clip.write_bytes(b"1" * 15000)
+
+            adapted_pred = to_episode_adapter(get_secret_wars_episode("secret_wars_predictions", 1))
+            adapted_saga = to_episode_adapter(get_secret_wars_episode("secret_wars_saga", 1))
+            self.assertEqual(adapted_pred["clip_subdir"], "sw_pred")
+            self.assertEqual(adapted_saga["clip_subdir"], "sw_saga")
+            self.assertEqual(adapted_pred["style_profile"], "mystery")
+            self.assertEqual(adapted_pred["ass_style"], "mystery")
+            self.assertEqual(find_episode_flow_clip(get_episode(1), 1, settings.flow_clips_dir), sn_clip)
+            self.assertEqual(find_episode_flow_clip(adapted_pred, 1, settings.flow_clips_dir), sw_clip)  # type: ignore[arg-type]
+            self.assertIsNone(find_episode_flow_clip(adapted_saga, 1, settings.flow_clips_dir))  # type: ignore[arg-type]
+
+            # Multi-series Option 2 scheduler: independent guards + 22h lookahead window
+            cfg = json.loads((Path(__file__).resolve().parent.parent / "schedule_config.json").read_text(encoding="utf-8"))
+            db = Database(tmp_root / "multi.db")
+            db.set_setting("schedule_config", cfg)
+            db.set_setting("sharma_niwas_next_ep", 19)
+            db.set_setting("secret_wars_predictions_next_ep", 1)
+
+            # 1) Sunday 07:53 IST (02:23 UTC): both Sun 13:15 & Sun 19:00 are within 22h and await clips independently
+            morning_utc = datetime(2026, 12, 20, 2, 23, 0, tzinfo=timezone.utc)
+            res_am = AutomationScheduler(settings, db).run_tick(allow_upload=False, now_utc=morning_utc)
+            self.assertEqual(res_am["mode"], "multi_series")
+            self.assertFalse(res_am["triggered_new"])
+            by_series = {r["series"]: r for r in res_am["results"]}
+            self.assertEqual(by_series["sharma_niwas"]["reason"], "awaiting_flow_clips")
+            self.assertEqual(by_series["sharma_niwas"]["episode"], 19)
+            self.assertEqual(by_series["secret_wars_predictions"]["reason"], "awaiting_flow_clips")
+            self.assertEqual(by_series["secret_wars_predictions"]["episode"], 1)
+
+            # 2) Sunday 14:47 IST (09:17 UTC): Mon 13:15 Sharma Niwas is >22h away (must skip!),
+            # while Sun 19:00 Secret Wars is 4h13m away (must check clips!)
+            pm_utc = datetime(2026, 12, 20, 9, 17, 0, tzinfo=timezone.utc)
+            res_pm = AutomationScheduler(settings, db).run_tick(allow_upload=False, now_utc=pm_utc)
+            by_pm = {r["series"]: r for r in res_pm["results"]}
+            self.assertEqual(by_pm["secret_wars_predictions"]["reason"], "awaiting_flow_clips")
+            self.assertEqual(by_pm["sharma_niwas"]["reason"], "slot_outside_22h_window")
+
 
 if __name__ == "__main__":
     unittest.main()

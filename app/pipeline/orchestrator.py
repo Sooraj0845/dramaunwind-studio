@@ -454,3 +454,172 @@ class PipelineOrchestrator:
             self.db.log_event("ERROR", "pipeline", f"Sharma Niwas Ep {episode_number} failed", {"error": str(exc)})
             self._notify("Pipeline Failed", f"Sharma Niwas Ep {episode_number}: {exc}")
             return self.db.get_job(job_id) or {}
+
+    def run_secret_wars_episode(
+        self,
+        series: str,
+        episode_number: int,
+        scheduled_publish_at_utc: str,
+        allow_upload: bool = True,
+    ) -> Dict[str, Any]:
+        """Produce, QC, and schedule one episode of Secret Wars (15 predictions or 60 comic saga)."""
+        from app.data.secret_wars import get_secret_wars_episode
+        from app.data.secret_wars.adapter import to_episode_adapter
+        from app.data.secret_wars.metadata import build_secret_wars_metadata
+
+        sw_ep = get_secret_wars_episode(series, episode_number)  # type: ignore[arg-type]
+        adapted = to_episode_adapter(sw_ep)
+        prefix = "swp" if series == "secret_wars_predictions" else "sws"
+        next_ep_key = f"{series}_next_ep"
+        max_ep = sw_ep["total_eps"]
+
+        job_uid = f"{prefix}-ep{episode_number:03d}-{uuid.uuid4().hex[:6]}"
+        job_id = self.db.create_job(job_uid, "mystery", scheduled_publish_at_utc)
+        work_dir = self.settings.output_dir / job_uid
+        work_dir.mkdir(parents=True, exist_ok=True)
+        self.db.update_job(job_id, status="in_progress", current_stage="scripting")
+
+        try:
+            scenes = [
+                SceneSpec(
+                    index=i,
+                    narration=b["hindi"],
+                    subtitle_text=b["hindi"],
+                    visual_prompt=b["visual_cue"],
+                    camera_motion="zoom_in",
+                    sfx_cue=b["sfx"],
+                    duration_sec=7.0,
+                )
+                for i, b in enumerate(sw_ep["beats"], start=1)
+            ]
+            yt_title, yt_description, yt_hashtags, pinned_comment = build_secret_wars_metadata(sw_ep)
+            script = GeneratedScript(
+                category="mystery",
+                topic_seed=f"{adapted['series_label']} Ep {episode_number}/{max_ep}",
+                title=yt_title[:95],
+                hook=sw_ep["hook"],
+                scenes=scenes,
+                description=yt_description,
+                hashtags=yt_hashtags,
+                thumbnail_concept=f"2D graphic-novel thumbnail for {sw_ep['title']}",
+                fiction_disclaimer=(
+                    "Original Hindi commentary & prediction using stylized original 2D art by DramaUnwind Studio."
+                ),
+                provider_used=f"{prefix}_ep_{episode_number:03d}",
+            )
+            c_hash = script.content_hash()
+            if not self.db.story_hash_exists(c_hash):
+                story_id = self.db.save_story(
+                    "mystery",
+                    script.topic_seed,
+                    script.title,
+                    script.hook,
+                    c_hash,
+                    script.to_dict(),
+                    script.provider_used,
+                )
+            else:
+                existing = [r for r in self.db.list_recent_stories(limit=120) if r["content_hash"] == c_hash]
+                story_id = existing[0]["id"] if existing else None
+            if story_id:
+                self.db.update_job(job_id, story_id=story_id)
+            (work_dir / "script.json").write_text(json.dumps(script.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
+
+            # Stage 2: Native Flow AI Hindi narration OR TTS fallback
+            self.db.update_job(job_id, current_stage="voicing")
+            ffmpeg_exe = resolve_ffmpeg_exe()
+            vo_res, timings, total_dur = VoiceoverGenerator(self.settings, self.db, ffmpeg_exe).synthesize_episode_dialogue(
+                adapted, work_dir  # type: ignore[arg-type]
+            )
+            is_flow_native = vo_res.provider_used == "flow_native_audio"
+            self.db.update_job(job_id, voice_path=str(vo_res.audio_path))
+
+            # Stage 3: Millisecond-synced Hindi captions
+            self.db.update_job(job_id, current_stage="subtitling")
+            sub_paths = write_episode_subtitles(adapted, timings, total_dur, work_dir / "subtitles")  # type: ignore[arg-type]
+            self.db.update_job(job_id, subtitle_path=str(sub_paths["srt"]))
+
+            # Stage 4: Flow AI clips OR copyright-safe AI Horde/HF comic panels + motion
+            self.db.update_job(job_id, current_stage="visualizing")
+            raw_visual_mp4 = render_episode_visuals(
+                adapted,  # type: ignore[arg-type]
+                timings,
+                total_dur,
+                work_dir / "visual_comic.mp4",
+                settings=self.settings,
+                db=self.db,
+                voiceover_wav=vo_res.audio_path,
+                native_flow_audio=is_flow_native,
+            )
+            hero_img = next(work_dir.glob("scene_*_horde.webp"), None) or next(work_dir.glob("scene_*_hf.png"), None)
+            thumb_path = render_episode_thumbnail(adapted, work_dir / "thumbnail.png", hero_image=hero_img)  # type: ignore[arg-type]
+
+            # Stage 5 & 6: Final render + QC
+            final_mp4 = work_dir / f"{job_uid}_final.mp4"
+            self.db.update_job(job_id, current_stage="rendering")
+            render_meta = render_sharma_niwas_episode(
+                episode=adapted,  # type: ignore[arg-type]
+                timings=timings,
+                total_duration_sec=total_dur,
+                visual_mp4=raw_visual_mp4,
+                voiceover_wav=vo_res.audio_path,
+                subtitle_ass=sub_paths["ass"],
+                out_mp4=final_mp4,
+                work_dir=work_dir,
+                native_flow_audio=is_flow_native,
+            )
+            self.db.update_job(job_id, current_stage="qc_checking", video_path=str(final_mp4))
+            qc = run_quality_checks(
+                video_path=final_mp4,
+                subtitle_srt=sub_paths["srt"],
+                script=script,
+                music_asset_id=render_meta["music_license"]["asset_id"],
+                min_duration_sec=30.0,
+                max_duration_sec=60.0,
+            )
+            self.db.update_job(job_id, qc_report_json=json.dumps(qc.to_dict()))
+            if not qc.passed:
+                raise RuntimeError("Quality Control rejected Secret Wars episode: " + ", ".join(qc.failures))
+
+            # Stage 7: YouTube upload
+            uploader = YouTubeUploader(self.settings, self.db)
+            if not allow_upload or not uploader.is_authorized():
+                self.db.update_job(job_id, status="ready_for_upload", current_stage="ready_for_upload")
+                return self.db.get_job(job_id) or {}
+
+            self.db.update_job(job_id, current_stage="uploading")
+            upload_hash = compute_upload_hash(final_mp4, script.title)
+            up_res = uploader.upload_video(
+                video_path=final_mp4,
+                title=script.title,
+                description=f"{script.description}\n\n{' '.join(script.hashtags)}",
+                tags=script.hashtags,
+                category="mystery",
+                publish_at_utc_iso=scheduled_publish_at_utc,
+                thumbnail_path=thumb_path if thumb_path.exists() else None,
+            )
+            self.db.update_job(
+                job_id,
+                status="completed",
+                current_stage="scheduled_public",
+                youtube_video_id=up_res.video_id,
+                youtube_url=up_res.video_url,
+                upload_hash=upload_hash,
+            )
+            if episode_number <= max_ep and episode_number >= int(self.db.get_setting(next_ep_key, 1)):
+                self.db.set_setting(next_ep_key, min(max_ep + 1, episode_number + 1))
+            self.db.log_event(
+                "INFO",
+                "notifier",
+                f"Secret Wars Scheduled: {sw_ep['title']} -> {up_res.video_url}",
+                {"series": series, "pinned_comment": pinned_comment},
+            )
+            if self.settings.notify_webhook_url:
+                self._notify(f"{adapted['series_label']} Scheduled", f"{sw_ep['title']} -> {up_res.video_url}")
+            return self.db.get_job(job_id) or {}
+
+        except Exception as exc:
+            self.db.update_job(job_id, status="failed", retry_count=1, error_message=str(exc))
+            self.db.log_event("ERROR", "pipeline", f"{adapted['series_label']} Ep {episode_number} failed", {"error": str(exc)})
+            self._notify("Pipeline Failed", f"{adapted['series_label']} Ep {episode_number}: {exc}")
+            return self.db.get_job(job_id) or {}

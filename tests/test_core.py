@@ -662,51 +662,53 @@ class DramaUnwindCoreTests(unittest.TestCase):
         self.assertEqual(len(seen_descriptions), 100)
 
     def test_daily_single_slot_1315_ist_schedule(self) -> None:
-        from app.scheduler.runner import select_next_open_slot
+        from app.scheduler.runner import AutomationScheduler, select_next_open_slot
 
         root = Path(__file__).resolve().parent.parent
         cfg = json.loads((root / "schedule_config.json").read_text(encoding="utf-8"))
+        # Option 2 A/B test schedule: 7x 13:15 IST (Sharma Niwas) + 7x 19:00 IST (Secret Wars Predictions)
         self.assertEqual(cfg["publish_time_ist"], "13:15")
-        self.assertEqual(cfg["weekly_target"], 7)
-        self.assertEqual(len(cfg["weekly_slots"]), 7)
-        self.assertTrue(all(slot["time_ist"] == "13:15" for slot in cfg["weekly_slots"]))
+        self.assertEqual(cfg["weekly_target"], 14)
+        self.assertEqual(cfg["series_mode"], "multi_series")
+        self.assertEqual(len(cfg["weekly_slots"]), 14)
+        sn_slots = [s for s in cfg["weekly_slots"] if s.get("series") == "sharma_niwas"]
+        sw_slots = [s for s in cfg["weekly_slots"] if s.get("series") == "secret_wars_predictions"]
+        self.assertEqual(len(sn_slots), 7)
+        self.assertEqual(len(sw_slots), 7)
+        self.assertTrue(all(slot["time_ist"] == "13:15" for slot in sn_slots))
+        self.assertTrue(all(slot["time_ist"] == "19:00" for slot in sw_slots))
 
-        # Simulate triggering at 22:00 IST (16:30 UTC) on Saturday before Sunday's 13:15 IST slot
-        now_utc = datetime(2026, 12, 12, 16, 30, 0, tzinfo=timezone.utc)
+        # Check slot ordering on Saturday evening (20:00 IST / 14:30 UTC) -> Sun 13:15 IST then Sun 19:00 IST
+        now_utc = datetime(2026, 12, 19, 14, 30, 0, tzinfo=timezone.utc)
         slots = compute_next_publish_slots(cfg, now_utc=now_utc, tz_name="Asia/Kolkata")
-        self.assertEqual(len(slots), 7)
-        self.assertEqual(slots[0]["publish_at_utc"], "2026-12-13T07:45:00Z")  # Sunday 13:15 IST
-        self.assertEqual(slots[1]["publish_at_utc"], "2026-12-14T07:45:00Z")  # Monday 13:15 IST
-        self.assertTrue(all(s["publish_at_utc"].endswith("T07:45:00Z") for s in slots))
-
-        first = select_next_open_slot(slots, [])
-        self.assertIsNotNone(first)
-        self.assertEqual(first["publish_at_utc"], "2026-12-13T07:45:00Z")
-
-        # Once Sunday's 13:15 IST slot is completed, next run picks Monday's 13:15 IST slot
-        second = select_next_open_slot(
-            slots,
-            [{"scheduled_publish_at": first["publish_at_utc"], "status": "completed"}],
-        )
-        self.assertIsNotNone(second)
-        self.assertEqual(second["publish_at_utc"], "2026-12-14T07:45:00Z")
+        self.assertEqual(len(slots), 14)
+        self.assertEqual(slots[0]["publish_at_utc"], "2026-12-20T07:45:00Z")  # Sunday 13:15 IST (Sharma Niwas)
+        self.assertEqual(slots[0]["series"], "sharma_niwas")
+        self.assertEqual(slots[1]["publish_at_utc"], "2026-12-20T13:30:00Z")  # Sunday 19:00 IST (Secret Wars)
+        self.assertEqual(slots[1]["series"], "secret_wars_predictions")
 
         wf_text = (root / ".github" / "workflows" / "pipeline.yml").read_text(encoding="utf-8")
         self.assertIn('- cron: "23 2 * * *"', wf_text)
         self.assertIn('- cron: "41 4 * * *"', wf_text)
-        self.assertNotIn('- cron: "0 6 * * *"', wf_text)
-        self.assertNotIn('- cron: "0 13 * * *"', wf_text)
+        self.assertIn('- cron: "17 9 * * *"', wf_text)
+        self.assertIn("series:", wf_text)
         self.assertIn("publish_at_utc:", wf_text)
 
-        # Backup cron guard: if slots[0] is already prepared in 1/day mode, run_tick must not pre-fill tomorrow
-        from app.scheduler.runner import AutomationScheduler
-
+        # Single-series legacy backup cron guard still works cleanly
+        single_cfg = {
+            "automation_enabled": True,
+            "series_mode": "sharma_niwas",
+            "require_flow_clips": True,
+            "publish_time_ist": "13:15",
+            "weekly_target": 7,
+            "weekly_slots": [{"day": s["day"], "category": "comedy", "time_ist": "13:15"} for s in sn_slots],
+        }
         with tempfile.TemporaryDirectory() as tmp:
             tmp_root = Path(tmp)
             settings = Settings.from_env(tmp_root)
             db = Database(tmp_root / "daily_guard.db")
-            db.set_setting("schedule_config", cfg)
-            upcoming = compute_next_publish_slots(cfg, tz_name=settings.youtube_default_timezone)
+            db.set_setting("schedule_config", single_cfg)
+            upcoming = compute_next_publish_slots(single_cfg, tz_name=settings.youtube_default_timezone)
             job_id = db.create_job(job_uid="guard-job-1", category="comedy", scheduled_publish_at=upcoming[0]["publish_at_utc"])
             db.update_job(job_id, status="completed", current_stage="scheduled_public")
             tick = AutomationScheduler(settings, db).run_tick(allow_upload=False)
@@ -779,9 +781,10 @@ class DramaUnwindCoreTests(unittest.TestCase):
                 current_stage="scheduled_public",
                 youtube_video_id="IYT315ZogIc",
             )
-            # Before reconciliation, tomorrow's slot appears taken
+            # Before reconciliation, tomorrow's 13:15 IST slot appears taken so next open slot shifts to slots[1]
             before_open = select_next_open_slot(slots, db.list_jobs(limit=10))
-            self.assertEqual(before_open["publish_at_utc"], "2026-12-19T07:45:00Z")
+            self.assertNotEqual(before_open["publish_at_utc"], tomorrow_utc)
+            self.assertEqual(before_open["publish_at_utc"], slots[1]["publish_at_utc"])
 
             uploader = YouTubeUploader(settings, db)
             job = db.get_job(jid)

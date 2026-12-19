@@ -176,7 +176,9 @@ def find_episode_flow_clip(
     """Look up an episode-specific Google Flow AI (.mp4) scene clip."""
     if not flow_clips_dir or not flow_clips_dir.exists():
         return None
-    ep_dir = flow_clips_dir / f"ep{episode['ep']:03d}"
+    clip_subdir = episode.get("clip_subdir") if isinstance(episode, dict) else None
+    base_dir = (flow_clips_dir / str(clip_subdir)) if clip_subdir else flow_clips_dir
+    ep_dir = base_dir / f"ep{episode['ep']:03d}"
     for path in (
         ep_dir / f"scene_{beat_idx:02d}.mp4",
         ep_dir / f"scene_{beat_idx}.mp4",
@@ -277,7 +279,8 @@ def _fetch_episode_ai_images(
     if settings is None or db is None or not missing_indices:
         return {}
     images: Dict[int, Path] = {}
-    all_prompts = {i: p["keyframe_prompt"] for i, p in build_anime_flow_prompts(episode).items()}
+    custom_prompts = episode.get("keyframe_prompts") if isinstance(episode, dict) else None
+    all_prompts = dict(custom_prompts) if custom_prompts else {i: p["keyframe_prompt"] for i, p in build_anime_flow_prompts(episode).items()}
     prompts = {i: all_prompts[i] for i in missing_indices if i in all_prompts}
 
     for provider in settings.visual_provider_order:
@@ -334,7 +337,9 @@ def render_episode_visuals(
         missing_indices.append(bt.index)
 
     if flow_clips and db is not None:
-        db.log_event("INFO", "sharma_visuals", f"Using {len(flow_clips)} Flow AI video clip(s) for Ep {episode['ep']}")
+        s_label = str(episode.get("series_label", "")) if isinstance(episode, dict) else ""
+        ep_tag = f"{s_label} Ep {episode['ep']}" if s_label else f"Ep {episode['ep']}"
+        db.log_event("INFO", "sharma_visuals", f"Using {len(flow_clips)} Flow AI video clip(s) for {ep_tag}")
 
     # 2. Fetch AI Horde 3D Pixar frames for any scenes without a Flow AI clip
     ai_paths = _fetch_episode_ai_images(episode, missing_indices, out_mp4.parent, settings, db)
@@ -425,14 +430,21 @@ def render_episode_visuals(
                     frame = cv2.resize(src_img[dy : dy + crop_h, dx : dx + crop_w], (WIDTH, HEIGHT), interpolation=cv2.INTER_LINEAR)
 
             sp_style = CHARACTER_STYLES.get(active_beat.speaker, CHARACTER_STYLES["Narrator"])
-            sp_color = sp_style["color"]  # type: ignore[assignment]
-            sp_name = str(sp_style["role"])
+            custom_color = episode.get("badge_color") if isinstance(episode, dict) else None
+            sp_color = custom_color if custom_color else sp_style["color"]  # type: ignore[assignment]
+            custom_role = episode.get("role_label") if isinstance(episode, dict) else None
+            sp_name = str(custom_role) if custom_role else str(sp_style["role"])
+            custom_badge = episode.get("badge_label") if isinstance(episode, dict) else None
+            badge_text = str(custom_badge) if custom_badge else f"EP {episode['ep']:02d} | {sp_name}"
+            full_header = str(custom_badge) if custom_badge else f"SHARMA NIWAS  |  EP {episode['ep']:02d}  |  ARC {episode['arc']}"
+            cta_text = str(episode.get("cta_label")) if isinstance(episode, dict) and episode.get("cta_label") else "SUBSCRIBE FOR PART 2 ->"
 
             if native_flow_audio:
                 # Minimal unobtrusive episode badge so Flow AI character faces & acting stay clean
-                cv2.rectangle(frame, (36, 36), (430, 86), (18, 20, 30), -1)
-                cv2.rectangle(frame, (36, 36), (430, 86), sp_color, 2)
-                cv2.putText(frame, f"EP {episode['ep']:02d} | {sp_name}", (52, 70), cv2.FONT_HERSHEY_DUPLEX, 0.72, sp_color, 2, cv2.LINE_AA)
+                badge_w = min(WIDTH - 72, max(430, 48 + len(badge_text) * 16))
+                cv2.rectangle(frame, (36, 36), (badge_w, 86), (18, 20, 30), -1)
+                cv2.rectangle(frame, (36, 36), (badge_w, 86), sp_color, 2)
+                cv2.putText(frame, badge_text, (52, 70), cv2.FONT_HERSHEY_DUPLEX, 0.72, sp_color, 2, cv2.LINE_AA)
             else:
                 if not is_freeze and (active_beat.reaction in ("shock", "steam") or active_beat.sfx in ("vine_boom", "whistle_blow", "glass_shatter")):
                     _draw_anime_speed_lines(frame, cur_sec, (65, 215, 255) if active_beat.reaction == "shock" else (70, 70, 245))
@@ -442,8 +454,8 @@ def render_episode_visuals(
                 cv2.addWeighted(overlay, 0.55, frame, 0.45, 0, frame)
 
                 cv2.rectangle(frame, (45, 52), (WIDTH - 45, 118), (22, 24, 34), -1)
-                cv2.rectangle(frame, (45, 52), (WIDTH - 45, 118), (55, 195, 245), 3)
-                cv2.putText(frame, f"SHARMA NIWAS  |  EP {episode['ep']:02d}  |  ARC {episode['arc']}", (85, 97), cv2.FONT_HERSHEY_DUPLEX, 0.92, (55, 195, 245), 2, cv2.LINE_AA)
+                cv2.rectangle(frame, (45, 52), (WIDTH - 45, 118), sp_color if custom_color else (55, 195, 245), 3)
+                cv2.putText(frame, full_header, (85, 97), cv2.FONT_HERSHEY_DUPLEX, 0.92, sp_color if custom_color else (55, 195, 245), 2, cv2.LINE_AA)
 
                 cv2.rectangle(frame, (45, 136), (520, 194), (20, 22, 32), -1)
                 cv2.rectangle(frame, (45, 136), (520, 194), sp_color, 3)
@@ -459,13 +471,13 @@ def render_episode_visuals(
                 gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
                 frame = cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)
                 frame = cv2.convertScaleAbs(frame, alpha=1.18, beta=-12)
-                cv2.rectangle(frame, (18, 18), (WIDTH - 18, HEIGHT - 18), (55, 195, 245), 10)
+                accent = custom_color if custom_color else (55, 195, 245)
+                cv2.rectangle(frame, (18, 18), (WIDTH - 18, HEIGHT - 18), accent, 10)
                 cv2.rectangle(frame, (60, 250), (WIDTH - 60, 355), (18, 20, 30), -1)
-                cv2.rectangle(frame, (60, 250), (WIDTH - 60, 355), (55, 195, 245), 4)
-                cta_text = "SUBSCRIBE FOR PART 2 ->"
-                (tw, _th), _ = cv2.getTextSize(cta_text, cv2.FONT_HERSHEY_DUPLEX, 1.08, 3)
+                cv2.rectangle(frame, (60, 250), (WIDTH - 60, 355), accent, 4)
+                (tw, _th), _ = cv2.getTextSize(cta_text, cv2.FONT_HERSHEY_DUPLEX, 1.02, 3)
                 tx = max(80, (WIDTH - tw) // 2)
-                cv2.putText(frame, cta_text, (tx, 318), cv2.FONT_HERSHEY_DUPLEX, 1.08, (55, 195, 245), 3, cv2.LINE_AA)
+                cv2.putText(frame, cta_text, (tx, 318), cv2.FONT_HERSHEY_DUPLEX, 1.02, accent, 3, cv2.LINE_AA)
 
             writer.write(frame)
     finally:
@@ -486,10 +498,14 @@ def render_episode_thumbnail(episode: EpisodeSpec, out_png: Path, hero_image: Op
     if canvas is None:
         canvas = _draw_fallback_rich_backdrop(episode, f"EP {episode['ep']:02d}", 0.5)
 
-    cv2.rectangle(canvas, (30, 30), (WIDTH - 30, HEIGHT - 30), (55, 195, 245), 8)
+    accent = episode.get("badge_color") if isinstance(episode, dict) and episode.get("badge_color") else (55, 195, 245)
+    thumb_header = str(episode.get("thumb_header")) if isinstance(episode, dict) and episode.get("thumb_header") else f"SHARMA NIWAS  EP {episode['ep']:02d}"
+    cv2.rectangle(canvas, (30, 30), (WIDTH - 30, HEIGHT - 30), accent, 8)
     cv2.rectangle(canvas, (65, 80), (WIDTH - 65, 190), (16, 18, 28), -1)
-    cv2.rectangle(canvas, (65, 80), (WIDTH - 65, 190), (55, 195, 245), 4)
-    cv2.putText(canvas, f"SHARMA NIWAS  EP {episode['ep']:02d}", (135, 152), cv2.FONT_HERSHEY_DUPLEX, 1.35, (55, 195, 245), 3, cv2.LINE_AA)
+    cv2.rectangle(canvas, (65, 80), (WIDTH - 65, 190), accent, 4)
+    (htw, _hth), _ = cv2.getTextSize(thumb_header, cv2.FONT_HERSHEY_DUPLEX, 1.25, 3)
+    htx = max(85, (WIDTH - htw) // 2)
+    cv2.putText(canvas, thumb_header, (htx, 152), cv2.FONT_HERSHEY_DUPLEX, 1.25, accent, 3, cv2.LINE_AA)
     out_png.parent.mkdir(parents=True, exist_ok=True)
     cv2.imwrite(str(out_png), canvas)
     return out_png

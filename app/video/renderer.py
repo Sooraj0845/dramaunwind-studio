@@ -273,7 +273,8 @@ def render_sharma_niwas_episode(
     ffmpeg_exe = resolve_ffmpeg_exe()
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     music_wav = work_dir / "music_bed.wav"
-    music_meta = synthesize_music_bed("sitcom", total_duration_sec + 1.0, music_wav)
+    music_style = str(episode.get("style_profile", "sitcom")) if isinstance(episode, dict) else "sitcom"
+    music_meta = synthesize_music_bed(music_style, total_duration_sec + 1.0, music_wav)
 
     escaped_ass = _escape_ffmpeg_filter_path(subtitle_ass)
     if native_flow_audio:
