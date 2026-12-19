@@ -437,7 +437,9 @@ def render_episode_visuals(
             custom_badge = episode.get("badge_label") if isinstance(episode, dict) else None
             badge_text = str(custom_badge) if custom_badge else f"EP {episode['ep']:02d} | {sp_name}"
             full_header = str(custom_badge) if custom_badge else f"SHARMA NIWAS  |  EP {episode['ep']:02d}  |  ARC {episode['arc']}"
-            cta_text = str(episode.get("cta_label")) if isinstance(episode, dict) and episode.get("cta_label") else "SUBSCRIBE FOR PART 2 ->"
+            ep_num = int(episode.get("ep", 0))
+            default_cta = f"NEXT: EP {ep_num + 1} -> SUBSCRIBE" if 1 <= ep_num < 100 else "NEXT EPISODE -> SUBSCRIBE"
+            cta_text = str(episode.get("cta_label")) if isinstance(episode, dict) and episode.get("cta_label") else default_cta
 
             if native_flow_audio:
                 # Minimal unobtrusive episode badge so Flow AI character faces & acting stay clean
@@ -468,16 +470,17 @@ def render_episode_visuals(
                     cv2.rectangle(frame, (bx, 188 - bh), (bx + 26, 188), sp_color, -1)
 
             if is_freeze:
-                gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-                frame = cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)
-                frame = cv2.convertScaleAbs(frame, alpha=1.18, beta=-12)
+                # Keep ending vibrant (no harsh grayscale drop that causes early swipe-aways)
                 accent = custom_color if custom_color else (55, 195, 245)
+                tint = frame.copy()
+                cv2.rectangle(tint, (0, 0), (WIDTH, HEIGHT), (12, 16, 28), -1)
+                cv2.addWeighted(tint, 0.25, frame, 0.75, 0, frame)
                 cv2.rectangle(frame, (18, 18), (WIDTH - 18, HEIGHT - 18), accent, 10)
-                cv2.rectangle(frame, (60, 250), (WIDTH - 60, 355), (18, 20, 30), -1)
-                cv2.rectangle(frame, (60, 250), (WIDTH - 60, 355), accent, 4)
-                (tw, _th), _ = cv2.getTextSize(cta_text, cv2.FONT_HERSHEY_DUPLEX, 1.02, 3)
+                cv2.rectangle(frame, (60, 230), (WIDTH - 60, 335), (18, 20, 30), -1)
+                cv2.rectangle(frame, (60, 230), (WIDTH - 60, 335), accent, 4)
+                (tw, _th), _ = cv2.getTextSize(cta_text, cv2.FONT_HERSHEY_DUPLEX, 0.98, 3)
                 tx = max(80, (WIDTH - tw) // 2)
-                cv2.putText(frame, cta_text, (tx, 318), cv2.FONT_HERSHEY_DUPLEX, 1.02, accent, 3, cv2.LINE_AA)
+                cv2.putText(frame, cta_text, (tx, 298), cv2.FONT_HERSHEY_DUPLEX, 0.98, accent, 3, cv2.LINE_AA)
 
             writer.write(frame)
     finally:

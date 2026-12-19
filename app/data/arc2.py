@@ -6,7 +6,7 @@ EPISODES: list[EpisodeSpec] = [
     {
         "ep": 21, "arc": 2, "arc_title": "Society Bachao", "title": "Ep 21 – Notice Ka Matlab",
         "location": "tripathi_flat",
-        "hook": "बिल्डिंग टूटेगी?! पिंकी को दिखा स्विमिंग पूल, रमेश को हार्ट अटैक!",
+        "hook": "बिल्डिंग टूटेगी?! पिंकी को पूल, रमेश को झटका!",
         "beats": [
             _b("Pinky", "ओह माय गॉड! नया फ़्लैट, मार्बल फ़्लोर और छत पर स्विमिंग पूल! मैं तो पहले ही कर्टन सिलेक्ट कर रही हूँ!", "ding_idea", "smug"),
             _b("Ramesh", "अरे पिंकी जी, स्विमिंग पूल नहीं — बैंक ई.एम.आई. का समंदर मिलेगा! मेरी किडनी तक मॉर्गेज हो जाएगी!", "vine_boom", "shock"),
@@ -20,7 +20,7 @@ EPISODES: list[EpisodeSpec] = [
     {
         "ep": 22, "arc": 2, "arc_title": "Society Bachao", "title": "Ep 22 – Committee Ka Chunav",
         "location": "terrace",
-        "hook": "छत पर असली इलेक्शन रैली! पापा रोए, आंटियाँ भिड़ीं!",
+        "hook": "छत पर चुनाव रैली! पापा रोए, आंटियाँ भिड़ीं!",
         "beats": [
             _b("Tripathi", "माइक टेस्टिंग! अध्यक्ष मैं, और पूरे पैसे का कोषाध्यक्ष सीधा रमेश जी!", "whistle_blow", "smug"),
             _b("Ramesh", "हे भगवान! मैं तो सब्ज़ी वाले से दस रुपये का हिसाब भूल जाता हूँ, सोसायटी क्या संभालूँगा?!", "sweat", "shock"),
@@ -34,7 +34,7 @@ EPISODES: list[EpisodeSpec] = [
     {
         "ep": 23, "arc": 2, "arc_title": "Society Bachao", "title": "Ep 23 – Chanda Collection",
         "location": "staircase",
-        "hook": "सौ रुपये चंदा मांगा तो पड़ोसी ने दरवाज़े के पीछे से गोवा बना दिया!",
+        "hook": "सौ रुपये चंदा मांगा, पड़ोसी बोला गोवा हूँ!",
         "beats": [
             _b("Ramesh", "बिल्डिंग बचाने के लिए बस सौ रुपये चंदा! दरवाज़ा खोलिए भाई साहब!", "whoosh", "normal"),
             _b("Narrator", "दरवाज़े में सिर्फ़ एक इंच की चेन खुली — अंदर से प्रेशर कुकर की तेज़ सीटी बजी!", "whistle_blow", "shock"),
@@ -48,7 +48,7 @@ EPISODES: list[EpisodeSpec] = [
     {
         "ep": 24, "arc": 2, "arc_title": "Society Bachao", "title": "Ep 24 – Chanda War",
         "location": "staircase",
-        "hook": "सात हज़ार! दस हज़ार! और सुनीता ने अपना स्टील टिफ़िन दांव पर लगाया!",
+        "hook": "दस हज़ार! और सुनीता ने टिफ़िन दांव पर लगाया!",
         "beats": [
             _b("Pinky", "ओहो! पाँच हज़ार एक? तो मेरी तरफ़ से पूरे सात हज़ार, बिल्कुल कैश!", "whoosh", "smug"),
             _b("Sunita", "सात हज़ार सौ! और ऊपर से दो किलो देसी घी वाले लड्डू फ्री!", "ding_idea", "smug"),
@@ -62,7 +62,7 @@ EPISODES: list[EpisodeSpec] = [
     {
         "ep": 25, "arc": 2, "arc_title": "Society Bachao", "title": "Ep 25 – Receipt Book Gayab",
         "location": "compound",
-        "hook": "बत्तीस हज़ार की रसीद बुक चोरी! चोर निकला घर का सबसे बड़ा गुंडा!",
+        "hook": "रसीद बुक चोरी! चोर निकला घर का गुंडा!",
         "beats": [
             _b("Ramesh", "हाय रब्बा! मेरी रसीद बुक कहाँ गई?! उसमें पूरे बत्तीस हज़ार रुपये का एक-एक नाम लिखा था!", "vine_boom", "shock"),
             _b("Pintu", "पापा चिल करो! आपने स्मार्ट आदमी की तरह फ़ोन में बैकअप फ़ोटो तो खींच ली थी ना?", "sweat", "normal"),
@@ -76,7 +76,7 @@ EPISODES: list[EpisodeSpec] = [
     {
         "ep": 26, "arc": 2, "arc_title": "Society Bachao", "title": "Ep 26 – Moti Ka Chase",
         "location": "gate",
-        "hook": "पापा बनाम मोती — चंदनपुर की सबसे तेज़ एनीमे रेस!",
+        "hook": "पापा बनाम मोती — चंदनपुर की सबसे तेज़ रेस!",
         "beats": [
             _b("Ramesh", "मोती रुक जा मेरे बाप! तुझे दो नहीं, पूरा पार्ले-जी का कार्टन और ए.सी. वाली जगह दूँगा!", "whoosh", "sweat"),
             _b("Moti", "भौं! मोती स्लो-मोशन में पार्कौर करके सीधा राजू के स्कूटर के ऊपर से उड़ गया!", "dog_bark", "smug"),
@@ -90,7 +90,7 @@ EPISODES: list[EpisodeSpec] = [
     {
         "ep": 27, "arc": 2, "arc_title": "Society Bachao", "title": "Ep 27 – Tripathi Ka Bhashan",
         "location": "tripathi_flat",
-        "hook": "रात दो बजे बेलन को माइक बनाकर त्रिपाठी जी बने नेता जी!",
+        "hook": "रात 2 बजे बेलन माइक लेकर नेता बने त्रिपाठी!",
         "beats": [
             _b("Tripathi", "भाइयों और बहनों... नहीं, बहनों और उनके पतियों! आज इतिहास बदलने की रात आ गई है!", "whoosh", "smug"),
             _b("Narrator", "रात के दो बजे सन्नाटे में झींगुर भी कान बंद करके छत से कूद गए!", "record_scratch", "normal"),
@@ -104,7 +104,7 @@ EPISODES: list[EpisodeSpec] = [
     {
         "ep": 28, "arc": 2, "arc_title": "Society Bachao", "title": "Ep 28 – Local News Wale",
         "location": "gate",
-        "hook": "लाइव न्यूज़ में दादी ने बिल्डर को धो डाला — और रिपोर्टर रो पड़ा!",
+        "hook": "लाइव न्यूज़ में दादी ने बिल्डर को धो डाला!",
         "beats": [
             _b("Iyer", "ब्रेकिंग न्यूज़! फ़ॉइल लिपटी कंघी माइक लेकर लल्लन न्यूज़ सीधा शर्मा निवास के गेट पर लाइव है!", "whoosh", "normal"),
             _b("Tripathi", "कैमरा इधर घुमाओ! मैं इस सोसायटी का सुप्रीम कमांडर, सी.ई.ओ. और...", "whistle_blow", "smug"),
@@ -118,7 +118,7 @@ EPISODES: list[EpisodeSpec] = [
     {
         "ep": 29, "arc": 2, "arc_title": "Society Bachao", "title": "Ep 29 – Dadi Viral",
         "location": "living_room",
-        "hook": "दादी के वीडियो पर 2 मिलियन व्यूज़! दादी ने भिगोई 50 किलो दाल!",
+        "hook": "2 मिलियन व्यूज़! दादी ने भिगोई 50 किलो दाल!",
         "beats": [
             _b("Ria", "दादी! दादी! आपका लाइव टीवी वाला वीडियो बीस लाख यानी दो मिलियन लोगों ने देख लिया!", "vine_boom", "shock"),
             _b("Dadi", "हे राम! दो मिलियन लोग?! सुनीता! जल्दी पचास किलो दाल भिगो दे, इतने मेहमान कहाँ बैठेंगे?!", "shock", "shock"),
@@ -132,7 +132,7 @@ EPISODES: list[EpisodeSpec] = [
     {
         "ep": 30, "arc": 2, "arc_title": "Society Bachao", "title": "Ep 30 – Dadi Ka Brand Deal",
         "location": "terrace",
-        "hook": "लाख रुपये का टीवी विज्ञापन — दादी ने लाइव शूट में पूरा ब्रांड उड़ा दिया!",
+        "hook": "लाख का टीवी ऐड — दादी ने लाइव सच बोल दिया!",
         "beats": [
             _b("Iyer", "लाइट्स, कैमरा, एक्शन! दादी बस मुस्कुराकर बोलिए — दम दम पाक, खाओ और बन जाओ फ़ौलाद!", "whoosh", "normal"),
             _b("Dadi", "कैसा डामर जैसा नाम रखा है च्यवनप्राश का? पहले ज़हर जैसी शक्ल तो देखो इसकी!", "record_scratch", "normal"),

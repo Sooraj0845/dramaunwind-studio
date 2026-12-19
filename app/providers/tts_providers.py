@@ -539,7 +539,8 @@ class VoiceoverGenerator:
             chunks.append(frames)
             cursor += actual_dur
 
-        freeze_tail = 1.2 if cursor <= 56.8 else round(max(0.0, min(1.0, 59.0 - cursor)), 2)
+        # Tight 0.55s outro tail keeps viewers looping smoothly back to the opening hook
+        freeze_tail = 0.55 if cursor <= 57.45 else round(max(0.0, min(0.55, 59.0 - cursor)), 2)
         if freeze_tail > 0.0:
             chunks.append(b"\x00" * (int(round(freeze_tail * sr)) * 2))
         total_dur = round(cursor + freeze_tail, 2)

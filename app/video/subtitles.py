@@ -20,10 +20,10 @@ class SubtitleCue:
 
 
 ASS_STYLE_MAP: Dict[str, str] = {
-    "mythology": "Style: Default,Noto Sans Devanagari,56,&H006EF5FF,&H00FFFFFF,&H00000000,&HB0080A14,1,0,0,0,100,100,0,0,3,14,0,2,70,70,250,1",
-    "mystery": "Style: Default,Noto Sans Devanagari,54,&H00FFFFFF,&H00FFFFFF,&H00121280,&HB0120808,1,0,0,0,100,100,0,0,3,14,0,2,70,70,250,1",
-    "comedy": "Style: Default,Noto Sans Devanagari,58,&H0000E5FF,&H00FFFFFF,&H00000000,&HB0000000,1,0,0,0,102,102,0,0,3,14,0,2,65,65,260,1",
-    "science": "Style: Default,Noto Sans Devanagari,54,&H00FFF066,&H00FFFFFF,&H00101828,&HB008101C,1,0,0,0,100,100,0,0,3,14,0,2,70,70,250,1",
+    "mythology": "Style: Default,Noto Sans Devanagari,56,&H006EF5FF,&H00FFFFFF,&H00000000,&HB0080A14,1,0,0,0,100,100,0,0,3,14,0,2,70,70,350,1",
+    "mystery": "Style: Default,Noto Sans Devanagari,54,&H00FFFFFF,&H00FFFFFF,&H00121280,&HB0120808,1,0,0,0,100,100,0,0,3,14,0,2,70,70,350,1",
+    "comedy": "Style: Default,Noto Sans Devanagari,56,&H0000E5FF,&H00FFFFFF,&H00000000,&HB0000000,1,0,0,0,102,102,0,0,3,14,0,2,65,65,365,1",
+    "science": "Style: Default,Noto Sans Devanagari,54,&H00FFF066,&H00FFFFFF,&H00101828,&HB008101C,1,0,0,0,100,100,0,0,3,14,0,2,70,70,350,1",
 }
 
 
@@ -116,7 +116,9 @@ def write_episode_subtitles(
     ]
     freeze_start = max(total_duration_sec - 4.0, (timings[-1].end_sec + 0.05) if timings else 0.0)
     if freeze_start < total_duration_sec - 0.5:
-        cta_suffix = str(episode.get("cta_label", "Subscribe for Part 2!")) if isinstance(episode, dict) else "Subscribe for Part 2!"
+        ep_num = int(episode.get("ep", 0))
+        default_cta = f"Next: Ep {ep_num + 1} — Subscribe!" if 1 <= ep_num < 100 else "Subscribe for next episode!"
+        cta_suffix = str(episode.get("cta_label", default_cta)) if isinstance(episode, dict) else default_cta
         cues.append(
             SubtitleCue(
                 index=len(cues) + 1,

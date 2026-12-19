@@ -35,7 +35,7 @@ def _truncate_clean_text(text: str, max_len: int) -> str:
         cut = cut.rsplit(" ", 1)[0]
     while cut and (unicodedata.combining(cut[-1]) or cut[-1] == "\u094d"):
         cut = cut[:-1]
-    cut = cut.rstrip(" ,;:-।?!")
+    cut = cut.rstrip(" ,;:-—–।?!")
     return f"{cut}…" if cut else clean[:budget]
 
 
@@ -45,17 +45,22 @@ def build_sharma_niwas_metadata(episode: Dict[str, Any], episode_number: int) ->
     if is_special:
         base_suffix = " | Doomsday Special | Sharma Niwas #Shorts"
         ep_short = episode["title"].split("–", 1)[-1].strip() if "–" in episode["title"] else episode["title"]
-        rich_suffix = f" | {ep_short} | Sharma Niwas #Shorts"
+        hook_budget = max(14, 95 - len(f"{ep_short} | Sharma Niwas #Shorts") - 3)
+        hook_clean = _truncate_clean_text(episode["hook"], hook_budget)
+        yt_title = f"{ep_short} — {hook_clean} | Sharma Niwas #Shorts"
+        if len(yt_title) > 95:
+            yt_title = f"{_truncate_clean_text(episode['hook'], max(12, 95 - len(base_suffix)))}{base_suffix}"[:95]
     else:
         base_suffix = f" | Ep {episode_number} | Sharma Niwas #Shorts"
         ep_short = episode["title"].split("–", 1)[-1].strip() if "–" in episode["title"] else episode["title"]
-        rich_suffix = f" | Ep {episode_number}: {ep_short} | Sharma Niwas #Shorts"
-    chosen_suffix = rich_suffix if len(rich_suffix) <= 57 else base_suffix
-    hook_budget = max(16, min(38, 95 - len(chosen_suffix)))
-    yt_title = f"{_truncate_clean_text(episode['hook'], hook_budget)}{chosen_suffix}"
-    if len(yt_title) > 95:
-        hook_part = _truncate_clean_text(episode["hook"], max(12, 95 - len(base_suffix)))
-        yt_title = f"{hook_part}{base_suffix}"[:95]
+        prefix = f"{ep_short}: "
+        hook_budget = 95 - len(prefix) - len(base_suffix)
+        if hook_budget >= 20:
+            yt_title = f"{prefix}{_truncate_clean_text(episode['hook'], hook_budget)}{base_suffix}"
+        else:
+            yt_title = f"{_truncate_clean_text(episode['hook'], max(12, 95 - len(base_suffix)))}{base_suffix}"
+        if len(yt_title) > 95:
+            yt_title = f"{_truncate_clean_text(episode['hook'], max(12, 95 - len(base_suffix)))}{base_suffix}"[:95]
 
     speakers = list(dict.fromkeys(b["speaker"] for b in episode["beats"]))
     scene_highlights = "\n".join(f"• {b['speaker']}: {b['hindi']}" for b in episode["beats"])
@@ -68,9 +73,35 @@ def build_sharma_niwas_metadata(episode: Dict[str, Any], episode_number: int) ->
         "#DesiComedy",
         "#IndianSitcom",
         "#FunnyShorts",
+        "#HindiCartoon",
+        "#MiddleClassFamily",
     ]
+    char_tag_map = {
+        "Dadi": "#DadiComedy",
+        "Sunita": "#IndianMom",
+        "Ramesh": "#IndianDad",
+        "Tripathi": "#SocietyDrama",
+        "Pinky": "#AuntyGossip",
+        "Pintu": "#DesiStartup",
+        "Golu": "#IndianKids",
+        "Moti": "#DogComedy",
+    }
+    for sp in speakers:
+        tag = char_tag_map.get(sp)
+        if tag and tag not in hashtags and len(hashtags) < 14:
+            hashtags.append(tag)
     if is_special:
-        hashtags.extend(["#AvengersDoomsday", "#Doomsday", "#MarvelIndia"])
+        hashtags = hashtags[:11] + ["#AvengersDoomsday", "#Doomsday", "#MarvelIndia"]
+    if "Dadi" in speakers:
+        comment_prompt = "💬 आपके घर में भी ऐसी ही सैवेज दादी हैं क्या? कमेंट में बताओ!"
+    elif "Sunita" in speakers and "Pinky" in speakers:
+        comment_prompt = "💬 सुनीता मम्मी vs पिंकी आंटी — इस जंग में आप किसकी टीम में हो? कमेंट करो!"
+    elif "Tripathi" in speakers:
+        comment_prompt = "💬 क्या आपकी सोसायटी में भी ऐसे ही अंकल हैं? कमेंट में नाम (या 'हाँ') लिखो!"
+    elif "Pintu" in speakers:
+        comment_prompt = "💬 पिंटू का ये आइडिया हिट होगा या फ्लॉप? कमेंट में 1-10 रेट करो!"
+    else:
+        comment_prompt = "💬 इस एपिसोड का सबसे फनी डायलॉग कौन सा लगा? कमेंट में बताओ!"
     arc_label = (
         episode["arc_title"]
         if is_special
@@ -80,6 +111,7 @@ def build_sharma_niwas_metadata(episode: Dict[str, Any], episode_number: int) ->
         f"{episode['title']} | {arc_label}\n"
         f"Hook: {episode['hook']}\n"
         f"Characters: {', '.join(speakers)} ({len(episode['beats'])} scenes)\n\n"
+        f"{comment_prompt}\n\n"
         f"Episode Moments:\n{scene_highlights}\n\n"
         f"{episode['next_hook']}\n\n"
         "Original fictional 2D anime comedy story & script created by DramaUnwind Studio."
