@@ -666,26 +666,19 @@ class DramaUnwindCoreTests(unittest.TestCase):
 
         root = Path(__file__).resolve().parent.parent
         cfg = json.loads((root / "schedule_config.json").read_text(encoding="utf-8"))
-        # Option 2 A/B test schedule: 7x 13:15 IST (Sharma Niwas) + 7x 19:00 IST (Secret Wars Predictions)
+        # Secret Wars is paused on hold; schedule_config.json runs Sharma Niwas 1/day at 13:15 IST
         self.assertEqual(cfg["publish_time_ist"], "13:15")
-        self.assertEqual(cfg["weekly_target"], 14)
-        self.assertEqual(cfg["series_mode"], "multi_series")
-        self.assertEqual(len(cfg["weekly_slots"]), 14)
-        sn_slots = [s for s in cfg["weekly_slots"] if s.get("series") == "sharma_niwas"]
-        sw_slots = [s for s in cfg["weekly_slots"] if s.get("series") == "secret_wars_predictions"]
-        self.assertEqual(len(sn_slots), 7)
-        self.assertEqual(len(sw_slots), 7)
-        self.assertTrue(all(slot["time_ist"] == "13:15" for slot in sn_slots))
-        self.assertTrue(all(slot["time_ist"] == "19:00" for slot in sw_slots))
+        self.assertEqual(cfg["weekly_target"], 7)
+        self.assertEqual(cfg["series_mode"], "sharma_niwas")
+        self.assertEqual(len(cfg["weekly_slots"]), 7)
+        self.assertTrue(all(slot["time_ist"] == "13:15" for slot in cfg["weekly_slots"]))
 
-        # Check slot ordering on Saturday evening (20:00 IST / 14:30 UTC) -> Sun 13:15 IST then Sun 19:00 IST
+        # Verify Sunday 13:15 IST ordering from Saturday evening (20:00 IST / 14:30 UTC)
         now_utc = datetime(2026, 12, 19, 14, 30, 0, tzinfo=timezone.utc)
         slots = compute_next_publish_slots(cfg, now_utc=now_utc, tz_name="Asia/Kolkata")
-        self.assertEqual(len(slots), 14)
-        self.assertEqual(slots[0]["publish_at_utc"], "2026-12-20T07:45:00Z")  # Sunday 13:15 IST (Sharma Niwas)
-        self.assertEqual(slots[0]["series"], "sharma_niwas")
-        self.assertEqual(slots[1]["publish_at_utc"], "2026-12-20T13:30:00Z")  # Sunday 19:00 IST (Secret Wars)
-        self.assertEqual(slots[1]["series"], "secret_wars_predictions")
+        self.assertEqual(len(slots), 7)
+        self.assertEqual(slots[0]["publish_at_utc"], "2026-12-20T07:45:00Z")  # Sunday 13:15 IST
+        self.assertEqual(slots[1]["publish_at_utc"], "2026-12-21T07:45:00Z")  # Monday 13:15 IST
 
         wf_text = (root / ".github" / "workflows" / "pipeline.yml").read_text(encoding="utf-8")
         self.assertIn('- cron: "23 2 * * *"', wf_text)
@@ -694,15 +687,8 @@ class DramaUnwindCoreTests(unittest.TestCase):
         self.assertIn("series:", wf_text)
         self.assertIn("publish_at_utc:", wf_text)
 
-        # Single-series legacy backup cron guard still works cleanly
-        single_cfg = {
-            "automation_enabled": True,
-            "series_mode": "sharma_niwas",
-            "require_flow_clips": True,
-            "publish_time_ist": "13:15",
-            "weekly_target": 7,
-            "weekly_slots": [{"day": s["day"], "category": "comedy", "time_ist": "13:15"} for s in sn_slots],
-        }
+        # Single-series backup cron guard still works cleanly
+        single_cfg = dict(cfg)
         with tempfile.TemporaryDirectory() as tmp:
             tmp_root = Path(tmp)
             settings = Settings.from_env(tmp_root)

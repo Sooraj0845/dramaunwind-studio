@@ -155,7 +155,25 @@ class SecretWarsSeriesTests(unittest.TestCase):
             self.assertIsNone(find_episode_flow_clip(adapted_saga, 1, settings.flow_clips_dir))  # type: ignore[arg-type]
 
             # Multi-series Option 2 scheduler: independent guards + 22h lookahead window
-            cfg = json.loads((Path(__file__).resolve().parent.parent / "schedule_config.json").read_text(encoding="utf-8"))
+            cfg = {
+                "automation_enabled": True,
+                "series_mode": "multi_series",
+                "require_flow_clips": True,
+                "series_require_flow": {
+                    "sharma_niwas": True,
+                    "secret_wars_predictions": True,
+                    "secret_wars_saga": False,
+                },
+                "publish_time_ist": "13:15",
+                "weekly_target": 14,
+                "weekly_slots": [
+                    {"day": day, "category": "comedy", "time_ist": "13:15", "series": "sharma_niwas"}
+                    for day in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+                ] + [
+                    {"day": day, "category": "mystery", "time_ist": "19:00", "series": "secret_wars_predictions"}
+                    for day in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+                ],
+            }
             db = Database(tmp_root / "multi.db")
             db.set_setting("schedule_config", cfg)
             db.set_setting("sharma_niwas_next_ep", 19)
