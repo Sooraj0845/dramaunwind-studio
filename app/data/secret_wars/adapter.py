@@ -15,10 +15,8 @@ def to_episode_adapter(sw_ep: SecretWarsEpisodeSpec) -> Dict[str, Any]:
     total = sw_ep["total_eps"]
     ep_num = sw_ep["ep"]
 
-    if sw_ep["label"] == "known_reports":
-        role_label = "REPORTS"
-    elif sw_ep["label"] == "prediction":
-        role_label = "FAN THEORY"
+    if sw_ep["series"] == "secret_wars_predictions":
+        role_label = "STORY"
     else:
         role_label = "COMIC SAGA"
 

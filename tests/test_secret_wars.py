@@ -65,6 +65,22 @@ class SecretWarsSeriesTests(unittest.TestCase):
             for b in ep["beats"]:
                 self.assertTrue(DEVANAGARI_RE.search(b["hindi"]))
                 self.assertTrue(b["visual_cue"].strip())
+                if ep["series"] == "secret_wars_predictions":
+                    for meta_word in (
+                        "प्रेडिक्शन",
+                        "रिपोर्ट्स",
+                        "क्रिटिक्स",
+                        "रूमर",
+                        "मेरा मानना",
+                        "मेरा अंदाज़ा",
+                        "2015 की कॉमिक",
+                        "डायरेक्टर",
+                    ):
+                        self.assertNotIn(
+                            meta_word,
+                            b["hindi"],
+                            f"Explainer word '{meta_word}' leaked into story beat in ep {ep['ep']}",
+                        )
 
             prompts = build_secret_wars_flow_prompts(ep)
             self.assertEqual(len(prompts), 6)

@@ -29,17 +29,11 @@ def build_secret_wars_metadata(episode: SecretWarsEpisodeSpec) -> Tuple[str, str
     part_tag = f"Part {episode['ep']}/{episode['total_eps']}"
     if episode["series"] == "secret_wars_predictions":
         suffix = f" | {part_tag} | Secret Wars #Shorts"
-        series_name = "Avengers: Secret Wars (2027) — Hindi Predictions"
-        if episode["label"] == "known_reports":
-            disclosure = (
-                "Note: Contains spoiler commentary based on publicly reported Doomsday ending summaries "
-                "and critic reviews (not official movie footage). Original Hindi script & commentary by DramaUnwind Studio."
-            )
-        else:
-            disclosure = (
-                "Note: Fan prediction & analytical commentary based on reports and the 2015 comic arc — "
-                "not a confirmed leak. Original Hindi script & commentary by DramaUnwind Studio."
-            )
+        series_name = "Secret Wars (2027) — Hindi Story Series"
+        disclosure = (
+            "Note: Unofficial dramatic Hindi fan-story inspired by comic lore and publicly reported setups "
+            "(not official movie footage or leaks). Original Hindi story & stylized 2D art by DramaUnwind Studio."
+        )
         hashtags = [
             "#Shorts",
             "#SecretWars",

@@ -41,16 +41,16 @@ EMOTION_CUES: Dict[str, str] = {
 }
 
 VOICE_TONE_CUES: Dict[str, str] = {
-    "shock": "shocked breathless energetic Hindi",
+    "shock": "shocked breathless cinematic Hindi",
     "tense": "suspenseful gripping low-pitched Hindi",
     "epic": "powerful dramatic movie-trailer Hindi",
     "dramatic": "intense emotional storytelling Hindi",
-    "curious": "intriguing fast-paced explainer Hindi",
-    "excited": "hyped enthusiastic creator Hindi",
+    "curious": "mysterious intriguing cinematic storyteller Hindi",
+    "excited": "thrilling high-energy action storyteller Hindi",
     "emotional": "heartfelt warm emotional Hindi",
     "somber": "calm reflective serious Hindi",
     "intense": "urgent high-energy action Hindi",
-    "happy": "cheerful lively friendly Hindi",
+    "happy": "warm uplifting cinematic Hindi",
     "cliffhanger": "dramatic cliffhanger hook Hindi",
 }
 
@@ -71,7 +71,7 @@ def build_secret_wars_flow_prompts(episode: SecretWarsEpisodeSpec) -> Dict[int, 
         keyframe_prompt = f"{style_base}, {beat['visual_cue']}, {mood}."
         video_prompt = (
             f"2D graphic-novel anime motion comic animation with subtle camera push-in, floating particles, "
-            f"and expressive energy lighting. Off-screen energetic Indian YouTube storyteller narrator speaks "
+            f"and expressive energy lighting. Off-screen dramatic Indian anime storyteller narrator speaks "
             f'clearly in {tone}: "{beat["hindi"]}". '
             f"Audio: {sfx_cue}, crisp Hindi narration voiceover, no background music, no logos or trademarks."
         )
@@ -101,7 +101,7 @@ def export_secret_wars_prompts_markdown(out_file: Path | None = None) -> str:
         "",
         "---",
         "",
-        "# Series A: Avengers: Secret Wars (2027) — Predicted Story (15 Episodes)",
+        "# Series A: Secret Wars (2027) — Cinematic Hindi Story (15 Episodes)",
         "",
     ]
 
