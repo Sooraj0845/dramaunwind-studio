@@ -11,7 +11,20 @@ from app.data.secret_wars import (
     get_prediction_episodes,
     get_saga_episodes,
 )
-from app.providers.sharma_niwas_renderer import SFX_FLOW_CUES
+
+SW_SFX_CUES: Dict[str, str] = {
+    "whoosh": "sleek cinematic dimensional whoosh transition sound effect",
+    "ba_dum_tss": "crisp punchy dramatic drum hit outro sound effect",
+    "vine_boom": "deep cinematic sub-bass boom impact sound effect",
+    "ding_idea": "bright sharp cinematic chime reveal sound effect",
+    "sweat": "subtle tense low atmospheric rumble and rising pulse sound effect",
+    "record_scratch": "sudden dramatic tape-stop freeze sting sound effect",
+    "sad_trombone": "soft melancholic low brass fade sound effect",
+    "dun_dun_dun": "epic dark orchestral suspense sting sound effect",
+    "shock": "intense dramatic cinematic gasp and bass drop sting sound effect",
+    "glass_shatter": "sharp cinematic crystalline glass shatter impact sound effect",
+    "none": "subtle quiet cosmic ambient atmosphere",
+}
 
 EMOTION_CUES: Dict[str, str] = {
     "shock": "dramatic wide-eyed cinematic shock framing, sharp ink speed lines, pulsing rim light",
@@ -53,7 +66,7 @@ def build_secret_wars_flow_prompts(episode: SecretWarsEpisodeSpec) -> Dict[int, 
     for idx, beat in enumerate(episode["beats"], start=1):
         mood = EMOTION_CUES.get(beat["emotion"], EMOTION_CUES["dramatic"])
         tone = VOICE_TONE_CUES.get(beat["emotion"], VOICE_TONE_CUES["dramatic"])
-        sfx_cue = SFX_FLOW_CUES.get(beat["sfx"], "dramatic subtle cinematic impact sound effect")
+        sfx_cue = SW_SFX_CUES.get(beat["sfx"], "dramatic subtle cinematic impact sound effect")
 
         keyframe_prompt = f"{style_base}, {beat['visual_cue']}, {mood}."
         video_prompt = (

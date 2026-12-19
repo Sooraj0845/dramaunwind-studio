@@ -74,6 +74,8 @@ class SecretWarsSeriesTests(unittest.TestCase):
                 for forbidden in FORBIDDEN_VISUAL_TERMS:
                     self.assertNotIn(forbidden, kf_low, f"Forbidden term '{forbidden}' in {ep['series']} ep {ep['ep']} keyframe")
                     self.assertNotIn(forbidden, vp_low, f"Forbidden term '{forbidden}' in {ep['series']} ep {ep['ep']} video")
+                for comedy_word in ("funny cartoon", "hilarious cartoon", "comical sweat", "comedy vine boom"):
+                    self.assertNotIn(comedy_word, vp_low, f"Unexpected sitcom SFX '{comedy_word}' in {ep['series']} ep {ep['ep']}")
 
             title, desc, tags, pinned = build_secret_wars_metadata(ep)
             self.assertLessEqual(len(title), 95, f"Title too long ({len(title)}): {title}")
