@@ -1,0 +1,147 @@
+"""Copyright-safe Google Flow AI 2D comic-anime prompt builder & exporter for Secret Wars Hindi series."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+from typing import Dict, List
+
+from app.data.secret_wars import (
+    SecretWarsEpisodeSpec,
+    get_prediction_episodes,
+    get_saga_episodes,
+)
+from app.providers.sharma_niwas_renderer import SFX_FLOW_CUES
+
+EMOTION_CUES: Dict[str, str] = {
+    "shock": "dramatic wide-eyed cinematic shock framing, sharp ink speed lines, pulsing rim light",
+    "tense": "high-contrast brooding suspense framing, moody shadows, dramatic diagonal angle",
+    "epic": "sweeping grand heroic low-angle comic-book composition, glowing atmospheric sparks",
+    "dramatic": "intense theatrical graphic-novel chiaroscuro lighting, bold crisp ink linework",
+    "curious": "intriguing mysterious framing, warm-cool split lighting, subtle glowing clues",
+    "excited": "dynamic high-energy kinetic motion lines, vibrant comic color pop",
+    "emotional": "poignant soft cinematic rim light, expressive heartfelt graphic-novel mood",
+    "somber": "quiet melancholic muted twilight palette, soft falling ash or mist particles",
+    "intense": "explosive kinetic action-panel composition, blazing energy arcs, fierce contrast",
+    "happy": "bright celebratory warm golden highlights, uplifting vibrant palette",
+    "cliffhanger": "sharp suspenseful zoom-in graphic-novel cliffhanger frame with glowing silhouette",
+}
+
+VOICE_TONE_CUES: Dict[str, str] = {
+    "shock": "shocked breathless energetic Hindi",
+    "tense": "suspenseful gripping low-pitched Hindi",
+    "epic": "powerful dramatic movie-trailer Hindi",
+    "dramatic": "intense emotional storytelling Hindi",
+    "curious": "intriguing fast-paced explainer Hindi",
+    "excited": "hyped enthusiastic creator Hindi",
+    "emotional": "heartfelt warm emotional Hindi",
+    "somber": "calm reflective serious Hindi",
+    "intense": "urgent high-energy action Hindi",
+    "happy": "cheerful lively friendly Hindi",
+    "cliffhanger": "dramatic cliffhanger hook Hindi",
+}
+
+
+def build_secret_wars_flow_prompts(episode: SecretWarsEpisodeSpec) -> Dict[int, Dict[str, str]]:
+    """Build copyright-safe 2D graphic-novel anime prompts (no logos, no actor likenesses, no comic copies)."""
+    style_base = (
+        "Original stylized 2D graphic-novel anime illustration, bold crisp black ink linework, "
+        "rich cinematic cel shading, dramatic comic-book color grading, 9:16 vertical frame, "
+        "no text, no logos, no watermarks, no brand emblems, no celebrity likenesses"
+    )
+    prompts: Dict[int, Dict[str, str]] = {}
+    for idx, beat in enumerate(episode["beats"], start=1):
+        mood = EMOTION_CUES.get(beat["emotion"], EMOTION_CUES["dramatic"])
+        tone = VOICE_TONE_CUES.get(beat["emotion"], VOICE_TONE_CUES["dramatic"])
+        sfx_cue = SFX_FLOW_CUES.get(beat["sfx"], "dramatic subtle cinematic impact sound effect")
+
+        keyframe_prompt = f"{style_base}, {beat['visual_cue']}, {mood}."
+        video_prompt = (
+            f"2D graphic-novel anime motion comic animation with subtle camera push-in, floating particles, "
+            f"and expressive energy lighting. Off-screen energetic Indian YouTube storyteller narrator speaks "
+            f'clearly in {tone}: "{beat["hindi"]}". '
+            f"Audio: {sfx_cue}, crisp Hindi narration voiceover, no background music, no logos or trademarks."
+        )
+        prompts[idx] = {
+            "keyframe_prompt": keyframe_prompt,
+            "video_prompt": video_prompt,
+        }
+    return prompts
+
+
+def export_secret_wars_prompts_markdown(out_file: Path | None = None) -> str:
+    pred_eps = get_prediction_episodes()
+    saga_eps = get_saga_episodes()
+    lines: List[str] = [
+        "# Secret Wars Hindi Series — Copyright-Safe Google Flow AI Prompts",
+        "",
+        "Optimized for **Indian Hindi YouTube Shorts (`9:16`, `45–58s`)** with **100% original stylized 2D graphic-novel anime art**",
+        "(zero copied comic panels, zero movie clips, zero brand logos, zero celebrity likenesses — safe for Flow moderation & YPP monetization).",
+        "",
+        "## Production Settings",
+        "- **Folder Convention:**",
+        "  - Series A (`15` Predictions): `assets/flow_clips/sw_pred/ep001/scene_01.mp4` ... `ep015/`",
+        "  - Series B (`60` Comic Saga): `assets/flow_clips/sw_saga/ep001/scene_01.mp4` ... `ep060/`",
+        "- **Full Flow AI Mode (`6` clips × `8s` ≈ `46s` @ `1.05x`):** `Nano Banana 2.1` (`9:16`, 0-credit keyframe) -> `Veo 3.1 - Lite` (`Video -> Ingredients`, `720p`, `8s`, `9:16`, `Return silent videos OFF`).",
+        "- **Low-Credit / Zero-Credit Tip:** For the 60-ep comic saga (`3,600` credits if full Veo), you can instead generate only the `Nano Banana` keyframes + Hindi voiceover + FFmpeg Ken Burns zoom/pan for **0 video credits**, saving Veo clips for Ep 1–15 Predictions or hook/climax scenes!",
+        "- **Overlay Card Tip:** Add `Part X/15` or `Part X/60` and the `रिपोर्ट्स पर आधारित` / `फैन प्रेडिक्शन` badge in editing/captions (keeps Flow images clean without garbled AI text).",
+        "",
+        "---",
+        "",
+        "# Series A: Avengers: Secret Wars (2027) — Predicted Story (15 Episodes)",
+        "",
+    ]
+
+    for ep in pred_eps:
+        prompts = build_secret_wars_flow_prompts(ep)
+        lines.append(f"## {ep['title']} (`assets/flow_clips/sw_pred/ep{ep['ep']:03d}/`) — *{ep['part_title']}*")
+        lines.append(f"- **Hook:** {ep['hook']}")
+        lines.append(f"- **On-screen guide:** {ep['on_screen']}")
+        lines.append(f"- **Pinned Comment CTA:** {ep['comment_cta']}")
+        for idx, beat in enumerate(ep["beats"], start=1):
+            pair = prompts[idx]
+            lines.append(f"- **`scene_{idx:02d}.mp4`** (*{beat['emotion']}*, sfx: `{beat['sfx']}`):")
+            lines.append(f"  - **Hindi VO:** {beat['hindi']}")
+            lines.append(f"  - **Keyframe (`Nano Banana 2.1`):** `{pair['keyframe_prompt']}`")
+            lines.append(f"  - **Video (`Veo 3.1 - Lite`, audio ON):** `{pair['video_prompt']}`")
+        lines.append("")
+
+    lines.extend([
+        "---",
+        "",
+        "# Series B: Marvel Secret Wars Complete Comic Saga (60 Episodes)",
+        "",
+    ])
+
+    current_part = 0
+    for ep in saga_eps:
+        if ep["part"] != current_part:
+            current_part = ep["part"]
+            lines.append(f"### Part {current_part}: {ep['part_title']}")
+            lines.append("")
+        prompts = build_secret_wars_flow_prompts(ep)
+        lines.append(f"## {ep['title']} (`assets/flow_clips/sw_saga/ep{ep['ep']:03d}/`)")
+        lines.append(f"- **Hook:** {ep['hook']}")
+        lines.append(f"- **On-screen guide:** {ep['on_screen']}")
+        lines.append(f"- **Pinned Comment CTA:** {ep['comment_cta']}")
+        for idx, beat in enumerate(ep["beats"], start=1):
+            pair = prompts[idx]
+            lines.append(f"- **`scene_{idx:02d}.mp4`** (*{beat['emotion']}*, sfx: `{beat['sfx']}`):")
+            lines.append(f"  - **Hindi VO:** {beat['hindi']}")
+            lines.append(f"  - **Keyframe (`Nano Banana 2.1`):** `{pair['keyframe_prompt']}`")
+            lines.append(f"  - **Video (`Veo 3.1 - Lite`, audio ON):** `{pair['video_prompt']}`")
+        lines.append("")
+
+    content = "\n".join(lines)
+    if out_file is not None:
+        out_file.parent.mkdir(parents=True, exist_ok=True)
+        out_file.write_text(content, encoding="utf-8")
+    return content
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Export Secret Wars Hindi Flow AI prompts markdown.")
+    parser.add_argument("--out", default="docs/secret_wars_prompts.md")
+    args = parser.parse_args()
+    export_secret_wars_prompts_markdown(Path(args.out))
+    print(f"Exported 75 Secret Wars episodes (15 predictions + 60 saga) to {args.out}")
