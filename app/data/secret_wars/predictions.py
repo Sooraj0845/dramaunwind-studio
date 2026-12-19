@@ -87,7 +87,7 @@ EPISODES: List[SecretWarsEpisodeSpec] = [
             ),
             _b(
                 "कहानी शुरू हुई थी एक चिटकी हुई तस्वीर से — उसकी पत्नी और बच्चा अब इस ब्रह्मांड में नहीं थे।",
-                "cracked glowing family portrait drifting between green energy smoke and shadow",
+                "cracked glowing silhouette glass frame drifting between emerald smoke and shadow",
                 "vine_boom",
                 "shock",
             ),
@@ -99,13 +99,13 @@ EPISODES: List[SecretWarsEpisodeSpec] = [
             ),
             _b(
                 "एक पुराना, जानी-पहचानी-सी झलक वाला चेहरा अब हरे नकाब के पीछे हमेशा के लिए पत्थर बन चुका था।",
-                "dramatic split graphic comparing a shadowed gold-red mech helmet outline with a green-hooded silver mask",
+                "dramatic split graphic comparing a cracked bronze-tinted visor silhouette with a hooded silver fantasy mask",
                 "ding_idea",
                 "curious",
             ),
             _b(
                 "अब जंग किसी ताज की नहीं रही — एक बाप सब कुछ खो बैठा था, और दूसरा अपने दिल में आग लिए ज़िंदा था।",
-                "split-screen standoff of a bearded tactical soldier silhouette vs the cloaked masked ruler",
+                "split-screen standoff of an anonymous hooded blue-armored warrior silhouette vs a green-cloaked iron-masked ruler",
                 "vine_boom",
                 "dramatic",
             ),
@@ -187,13 +187,13 @@ EPISODES: List[SecretWarsEpisodeSpec] = [
         "beats": [
             _b(
                 "धूल उड़ रही थी, हज़ारों आँखें चीख़ रही थीं — और अरीना के बीचों-बीच एक दाढ़ी वाला योद्धा उतरा: नोमैड!",
-                "bearded lone tactical warrior in worn navy armor stepping into a dusty spotlighted arena",
+                "anonymous hooded tactical warrior silhouette in worn navy armor stepping into a dusty spotlighted arena",
                 "vine_boom",
                 "dramatic",
             ),
             _b(
                 "वो अपना बेटा खो चुका था — फिर भी हर शाम भीड़ के मनोरंजन के लिए अपनी ढाल पर वार झेलता था।",
-                "battle-scarred round metal shield reflecting sparks during intense kinetic duel",
+                "battle-scarred glowing energy buckler reflecting orange sparks during an intense kinetic arena duel",
                 "whoosh",
                 "emotional",
             ),
@@ -246,7 +246,7 @@ EPISODES: List[SecretWarsEpisodeSpec] = [
             ),
             _b(
                 "दरवाज़ा खुला और कोट पहने एक पुराना कमांडर सामने आया — निक फ्यूरी! स्टीव की आँखों में चमक लौट आई।",
-                "silhouette of a trench-coated one-eyed spy commander joining the bearded warrior and masked outsiders",
+                "shadowed long-coated strategist silhouette joining hooded warriors around a glowing hologram map",
                 "vine_boom",
                 "epic",
             ),
@@ -352,7 +352,7 @@ EPISODES: List[SecretWarsEpisodeSpec] = [
             ),
             _b(
                 "डूम ने सिर्फ़ दुनिया नहीं जीती थी — उसने रीड का पूरा परिवार, उसकी यादें और उसकी पहचान ही मिटा दी थी!",
-                "royal family portrait style frame with an armored emperor beside a glowing regal woman",
+                "ornate dark fantasy throne frame with an armored emperor silhouette beside a mysterious cloaked noble silhouette",
                 "vine_boom",
                 "shock",
             ),
@@ -417,7 +417,7 @@ EPISODES: List[SecretWarsEpisodeSpec] = [
             ),
             _b(
                 "अचानक उन्हीं में से एक योद्धा ने रास्ता रोका — और स्टीव की ढाल पकड़ने वाली बाहें काँप उठीं!",
-                "bearded tactical soldier lifting scarred shield against a lightning-charged silhouette",
+                "anonymous hooded warrior silhouette raising a cracked energy buckler against a lightning-charged guardian silhouette",
                 "sweat",
                 "dramatic",
             ),

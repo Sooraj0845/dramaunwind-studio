@@ -57,5 +57,8 @@ def to_episode_adapter(sw_ep: SecretWarsEpisodeSpec) -> Dict[str, Any]:
         "cta_label": cta_label,
         "ass_style": "mystery",
         "style_profile": "mystery",
+        "force_tts_voiceover": True,
+        "tts_category": "mystery",
+        "narrator_persona": "a deep, dramatic, gripping Indian cinematic anime storyteller",
         "keyframe_prompts": keyframe_prompts,
     }

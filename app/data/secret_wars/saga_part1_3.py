@@ -513,7 +513,7 @@ EPISODES: List[SecretWarsEpisodeSpec] = [
         "hook": "जंग खत्म हुई — पर हर कोई धरती वापस नहीं गया!",
         "beats": [
             _b("ज़ाजी के अंतिम संस्कार के बाद पता चला कि बियॉन्डर की छूटी एनर्जी से बैटलवर्ल्ड ख्वाहिश पूरी करने वाला ग्रह बन गया!", "soft shimmering golden aura glowing warmly across a tranquil twilight alien field", "whoosh", "emotional"),
-            _b("इसी जादू से कैप्टन अमेरिका की टूटी ढाल फिर जुड़ गई और रीड ने घर जाने का पोर्टल बना लिया!", "gleaming round metal shield reforming cleanly beside a humming golden portal archway", "ding_idea", "excited"),
+            _b("इसी जादू से कैप्टन अमेरिका की टूटी ढाल फिर जुड़ गई और रीड ने घर जाने का पोर्टल बना लिया!", "gleaming energy buckler reforming cleanly beside a humming golden portal archway", "ding_idea", "excited"),
             _b("पर सबसे हैरान करने वाला फैसला किया थिंग यानी बेन ग्रिम ने — यहाँ वो जब चाहे इंसान बन सकता था!", "rocky orange powerhouse glowing softly into a joyful ordinary human man smiling freely", "ding_idea", "emotional"),
             _b("उसने पूरे एक साल के लिए बैटलवर्ल्ड पर ही रुकने का फैसला किया!", "lone human silhouette turning calmly back toward glowing sunset cliffs beside fading portal", "whoosh", "somber"),
             _b("धरती पर शी-हल्क ने फैंटास्टिक फोर में उसकी जगह ली, कोलोसस का ब्रेकअप हुआ और हल्क के पैर में चोट रह गई।", "split panel of green female powerhouse, misty heartbreak silhouette, and limping giant", "sweat", "curious"),

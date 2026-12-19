@@ -24,6 +24,18 @@ FORBIDDEN_VISUAL_TERMS = (
     "avengers logo",
     "disney logo",
     "official comic panel",
+    "one-eyed",
+    "bearded",
+    "round metal shield",
+    "gold-red mech helmet",
+    "family portrait",
+    "blonde woman",
+    "स्टीव",
+    "डूम",
+    "निक फ्यूरी",
+    "वांडा",
+    "थॉर",
+    "लोकी",
 )
 
 DEVANAGARI_RE = re.compile(r"[\u0900-\u097F]")
@@ -135,6 +147,9 @@ class SecretWarsSeriesTests(unittest.TestCase):
             self.assertEqual(adapted_saga["clip_subdir"], "sw_saga")
             self.assertEqual(adapted_pred["style_profile"], "mystery")
             self.assertEqual(adapted_pred["ass_style"], "mystery")
+            self.assertTrue(adapted_pred["force_tts_voiceover"])
+            self.assertEqual(adapted_pred["tts_category"], "mystery")
+            self.assertTrue(adapted_saga["force_tts_voiceover"])
             self.assertEqual(find_episode_flow_clip(get_episode(1), 1, settings.flow_clips_dir), sn_clip)
             self.assertEqual(find_episode_flow_clip(adapted_pred, 1, settings.flow_clips_dir), sw_clip)  # type: ignore[arg-type]
             self.assertIsNone(find_episode_flow_clip(adapted_saga, 1, settings.flow_clips_dir))  # type: ignore[arg-type]

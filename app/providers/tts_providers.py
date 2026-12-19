@@ -126,17 +126,25 @@ class GeminiEmotionalTTSAdapter:
         self.db = db
         self.ffmpeg_exe = ffmpeg_exe
 
-    def synthesize(self, text: str, out_wav: Path, speaker: str = "Narrator", reaction: str = "normal") -> VoiceoverResult:
+    def synthesize(
+        self,
+        text: str,
+        out_wav: Path,
+        speaker: str = "Narrator",
+        reaction: str = "normal",
+        persona_override: str = "",
+    ) -> VoiceoverResult:
         if not self.settings.gemini_api_key:
             raise RuntimeError("GEMINI_API_KEY not configured.")
         if not self.db.check_and_increment_quota("gemini_tts", self.settings.gemini_tts_max_daily_requests):
             raise RuntimeError("Gemini TTS free daily quota cap reached (zero-budget guard).")
 
-        voice_name, persona = GEMINI_VOICE_CAST.get(speaker, GEMINI_VOICE_CAST["Narrator"])
+        voice_name, default_persona = GEMINI_VOICE_CAST.get(speaker, GEMINI_VOICE_CAST["Narrator"])
+        persona = persona_override.strip() or default_persona
         emotion_cue = EMOTION_DIRECTIONS.get(reaction, EMOTION_DIRECTIONS["normal"])
         prompt = (
             f"Act as {persona} speaking authentic Indian Hindi {emotion_cue}. "
-            f"Speak ONLY the exact dialogue line clearly with genuine sitcom emotion:\n{text}"
+            f"Speak ONLY the exact dialogue line clearly with genuine dramatic emotion:\n{text}"
         )
 
         url = (
@@ -358,6 +366,7 @@ class VoiceoverGenerator:
         category: str = "mythology",
         speaker: str = "Narrator",
         reaction: str = "normal",
+        persona_override: str = "",
     ) -> VoiceoverResult:
         errors: List[str] = []
         edge_voice = "hi-IN-SwaraNeural" if category == "comedy" else "hi-IN-MadhurNeural"
@@ -366,7 +375,7 @@ class VoiceoverGenerator:
             try:
                 if provider == "gemini_tts":
                     res = GeminiEmotionalTTSAdapter(self.settings, self.db, self.ffmpeg_exe).synthesize(
-                        text, out_wav, speaker=speaker, reaction=reaction
+                        text, out_wav, speaker=speaker, reaction=reaction, persona_override=persona_override
                     )
                     self.db.log_event("INFO", "tts_generator", f"Voiceover via Gemini Emotional TTS ({speaker})")
                     return res
@@ -562,11 +571,14 @@ class VoiceoverGenerator:
     def synthesize_episode_dialogue(
         self, episode: EpisodeSpec, work_dir: Path, target_min_sec: float = 45.5, target_max_sec: float = 57.0
     ) -> Tuple[VoiceoverResult, List[BeatTiming], float]:
-        """Use Flow AI native dialogue+SFX audio when uploaded with audio, else Gemini/gTTS."""
-        native_flow = self._try_native_flow_dialogue(episode, work_dir)
+        """Use Flow AI native dialogue+SFX audio when uploaded with audio (unless force_tts_voiceover), else Gemini/gTTS."""
+        force_tts = bool(episode.get("force_tts_voiceover", False)) if isinstance(episode, dict) else False
+        native_flow = None if force_tts else self._try_native_flow_dialogue(episode, work_dir)
         if native_flow is not None:
             return native_flow
 
+        tts_category = str(episode.get("tts_category", "comedy")) if isinstance(episode, dict) else "comedy"
+        narrator_persona = str(episode.get("narrator_persona", "")) if isinstance(episode, dict) else ""
         lines_dir = work_dir / "lines"
         lines_dir.mkdir(parents=True, exist_ok=True)
         line_wavs: List[Path] = []
@@ -582,9 +594,10 @@ class VoiceoverGenerator:
             vo = self.generate(
                 beat["hindi"],
                 raw_wav,
-                category="comedy",
+                category=tts_category,
                 speaker=beat["speaker"],
                 reaction=beat["reaction"],
+                persona_override=narrator_persona if beat["speaker"] == "Narrator" else "",
             )
             used_provider = vo.provider_used
             if vo.provider_used == "gemini_tts":

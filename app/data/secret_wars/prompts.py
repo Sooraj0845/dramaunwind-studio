@@ -56,24 +56,25 @@ VOICE_TONE_CUES: Dict[str, str] = {
 
 
 def build_secret_wars_flow_prompts(episode: SecretWarsEpisodeSpec) -> Dict[int, Dict[str, str]]:
-    """Build copyright-safe 2D graphic-novel anime prompts (no logos, no actor likenesses, no comic copies)."""
+    """Build 100% prominent-person-safe, SILENT visual-only 2D anime prompts for Google Flow.
+
+    Hindi narration is spoken by the pipeline's single consistent TTS narrator (`force_tts_voiceover=True`)
+    so Flow/Veo NEVER sees famous character names or triggers prominent-person safety blocks.
+    """
     style_base = (
-        "Original stylized 2D graphic-novel anime illustration, bold crisp black ink linework, "
-        "rich cinematic cel shading, dramatic comic-book color grading, 9:16 vertical frame, "
-        "no text, no logos, no watermarks, no brand emblems, no celebrity likenesses"
+        "Original faceless stylized 2D graphic-novel anime illustration, bold crisp black ink linework, "
+        "rich cinematic cel shading, non-photorealistic dark fantasy comic art, anonymous silhouettes only, "
+        "9:16 vertical frame, no real people, no celebrity likenesses, no text, no logos, no watermarks"
     )
     prompts: Dict[int, Dict[str, str]] = {}
     for idx, beat in enumerate(episode["beats"], start=1):
         mood = EMOTION_CUES.get(beat["emotion"], EMOTION_CUES["dramatic"])
-        tone = VOICE_TONE_CUES.get(beat["emotion"], VOICE_TONE_CUES["dramatic"])
-        sfx_cue = SW_SFX_CUES.get(beat["sfx"], "dramatic subtle cinematic impact sound effect")
-
         keyframe_prompt = f"{style_base}, {beat['visual_cue']}, {mood}."
         video_prompt = (
-            f"2D graphic-novel anime motion comic animation with subtle camera push-in, floating particles, "
-            f"and expressive energy lighting. Off-screen dramatic Indian anime storyteller narrator speaks "
-            f'clearly in {tone}: "{beat["hindi"]}". '
-            f"Audio: {sfx_cue}, crisp Hindi narration voiceover, no background music, no logos or trademarks."
+            f"Silent stylized 2D graphic-novel anime motion shot: {beat['visual_cue']}, {mood}. "
+            f"Smooth slow cinematic camera push-in, drifting glowing particles, dynamic pulsing rim lighting. "
+            f"Strictly silent visual-only animation, NO speech, NO dialogue, NO voiceover, "
+            f"anonymous fictional dark-fantasy ink art, no real people, no prominent persons, no text, no logos."
         )
         prompts[idx] = {
             "keyframe_prompt": keyframe_prompt,
@@ -95,8 +96,8 @@ def export_secret_wars_prompts_markdown(out_file: Path | None = None) -> str:
         "- **Folder Convention:**",
         "  - Series A (`15` Predictions): `assets/flow_clips/sw_pred/ep001/scene_01.mp4` ... `ep015/`",
         "  - Series B (`60` Comic Saga): `assets/flow_clips/sw_saga/ep001/scene_01.mp4` ... `ep060/`",
-        "- **Full Flow AI Mode (`6` clips × `8s` ≈ `46s` @ `1.05x`):** `Nano Banana 2.1` (`9:16`, 0-credit keyframe) -> `Veo 3.1 - Lite` (`Video -> Ingredients`, `720p`, `8s`, `9:16`, `Return silent videos OFF`).",
-        "- **Low-Credit / Zero-Credit Tip:** For the 60-ep comic saga (`3,600` credits if full Veo), you can instead generate only the `Nano Banana` keyframes + Hindi voiceover + FFmpeg Ken Burns zoom/pan for **0 video credits**, saving Veo clips for Ep 1–15 Predictions or hook/climax scenes!",
+        "- **SILENT Visual-Only Flow Mode (`Return silent videos` ON!):** Generate pure visual 2D graphic-novel anime clips in Flow **with NO Hindi narration or character names pasted into Flow** (prevents Veo `prominent person` blocks & refunds!). Our pipeline automatically adds **one consistent deep Hindi storyteller voice (`Gemini TTS` / `edge-tts hi-IN-MadhurNeural`) + dark score + cinematic SFX + synced Hindi captions!**",
+        "- **Low-Credit / Zero-Credit Tip:** For the 60-ep comic saga (`3,600` credits if full Veo), you can instead generate only the `Nano Banana` keyframes + pipeline Hindi voiceover + FFmpeg Ken Burns zoom/pan for **0 video credits**, saving Veo clips for Series A or hook/climax scenes!",
         "- **Overlay Card Tip:** Add `Part X/15` or `Part X/60` and the `रिपोर्ट्स पर आधारित` / `फैन प्रेडिक्शन` badge in editing/captions (keeps Flow images clean without garbled AI text).",
         "",
         "---",
@@ -114,9 +115,9 @@ def export_secret_wars_prompts_markdown(out_file: Path | None = None) -> str:
         for idx, beat in enumerate(ep["beats"], start=1):
             pair = prompts[idx]
             lines.append(f"- **`scene_{idx:02d}.mp4`** (*{beat['emotion']}*, sfx: `{beat['sfx']}`):")
-            lines.append(f"  - **Hindi VO:** {beat['hindi']}")
+            lines.append(f"  - **Pipeline Hindi VO (auto-voiced by GitHub Actions — do NOT paste into Flow):** {beat['hindi']}")
             lines.append(f"  - **Keyframe (`Nano Banana 2.1`):** `{pair['keyframe_prompt']}`")
-            lines.append(f"  - **Video (`Veo 3.1 - Lite`, audio ON):** `{pair['video_prompt']}`")
+            lines.append(f"  - **Video (`Veo 3.1 - Lite`, `Return silent videos` ON):** `{pair['video_prompt']}`")
         lines.append("")
 
     lines.extend([
@@ -140,9 +141,9 @@ def export_secret_wars_prompts_markdown(out_file: Path | None = None) -> str:
         for idx, beat in enumerate(ep["beats"], start=1):
             pair = prompts[idx]
             lines.append(f"- **`scene_{idx:02d}.mp4`** (*{beat['emotion']}*, sfx: `{beat['sfx']}`):")
-            lines.append(f"  - **Hindi VO:** {beat['hindi']}")
+            lines.append(f"  - **Pipeline Hindi VO (auto-voiced by GitHub Actions — do NOT paste into Flow):** {beat['hindi']}")
             lines.append(f"  - **Keyframe (`Nano Banana 2.1`):** `{pair['keyframe_prompt']}`")
-            lines.append(f"  - **Video (`Veo 3.1 - Lite`, audio ON):** `{pair['video_prompt']}`")
+            lines.append(f"  - **Video (`Veo 3.1 - Lite`, `Return silent videos` ON):** `{pair['video_prompt']}`")
         lines.append("")
 
     content = "\n".join(lines)
