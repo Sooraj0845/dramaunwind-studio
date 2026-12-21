@@ -71,27 +71,9 @@ def build_sharma_niwas_metadata(episode: Dict[str, Any], episode_number: int) ->
         "#HindiComedy",
         "#AnimeComedy",
         "#DesiComedy",
-        "#IndianSitcom",
-        "#FunnyShorts",
-        "#HindiCartoon",
-        "#MiddleClassFamily",
     ]
-    char_tag_map = {
-        "Dadi": "#DadiComedy",
-        "Sunita": "#IndianMom",
-        "Ramesh": "#IndianDad",
-        "Tripathi": "#SocietyDrama",
-        "Pinky": "#AuntyGossip",
-        "Pintu": "#DesiStartup",
-        "Golu": "#IndianKids",
-        "Moti": "#DogComedy",
-    }
-    for sp in speakers:
-        tag = char_tag_map.get(sp)
-        if tag and tag not in hashtags and len(hashtags) < 14:
-            hashtags.append(tag)
     if is_special:
-        hashtags = hashtags[:11] + ["#AvengersDoomsday", "#Doomsday", "#MarvelIndia"]
+        hashtags.extend(["#AvengersDoomsday", "#Doomsday"])
     if "Dadi" in speakers:
         comment_prompt = "💬 आपके घर में भी ऐसी ही सैवेज दादी हैं क्या? कमेंट में बताओ!"
     elif "Sunita" in speakers and "Pinky" in speakers:

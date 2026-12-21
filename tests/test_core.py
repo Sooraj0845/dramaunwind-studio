@@ -658,6 +658,7 @@ class DramaUnwindCoreTests(unittest.TestCase):
             self.assertIn("Original fictional 2D anime comedy story & script created by DramaUnwind Studio.", desc)
             for tag in ("#Shorts", "#SharmaNiwas", "#DramaUnwindStudio", "#HindiComedy", "#AnimeComedy"):
                 self.assertIn(tag, tags)
+            self.assertLessEqual(len(tags), 6)
             seen_descriptions.add(desc)
         self.assertEqual(len(seen_descriptions), 100)
 
