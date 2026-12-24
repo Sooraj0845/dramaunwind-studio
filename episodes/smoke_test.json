@@ -1,0 +1,23 @@
+{
+  "id": "smoke_test",
+  "title": "Secret Wars Smoke Test",
+  "description": "Automated CI smoke test for DramaUnwind Secret Wars pipeline. #SecretWars #Shorts",
+  "tags": [
+    "Secret Wars",
+    "Shorts",
+    "DramaUnwind Studio"
+  ],
+  "aspect_ratio": "9:16",
+  "voice": "hi-IN-MadhurNeural",
+  "style": "anime-3d",
+  "category_id": "24",
+  "scenes": [
+    {
+      "chapter_title": "Smoke Test",
+      "narration": "आसमान चटक रहा था। उस रात डॉक्टर डूम ने पूरा मल्टीवर्स बदल दिया!",
+      "visual_prompt": "Dynamic vertical cel-shaded 3D anime frame of a fracturing golden-emerald sky above an obsidian citadel, cinematic rim lighting",
+      "background_file": "smoke_000.png",
+      "mood": "epic"
+    }
+  ]
+}

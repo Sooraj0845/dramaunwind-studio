@@ -70,3 +70,6 @@ DramaUnwind Studio is a modular, crash-resumable Python + FastAPI + SQLite + FFm
    uvicorn app.api.server:app --host 127.0.0.1 --port 8000
    ```
 6. Open `http://127.0.0.1:8000`, authorize your YouTube channel via official OAuth, configure your schedule, and start automation.
+
+## Secret Wars Standalone Long-Form / Shorts Pipeline
+See [SECRET_WARS_PIPELINE.md](SECRET_WARS_PIPELINE.md) for the zero-investment `edge-tts` + `FFmpeg` + GitHub Actions pipeline (`scripts/`, `episodes/ep01.json`–`ep10.json`, `assets/backgrounds/`, and `.github/workflows/secret_wars_pipeline.yml`).

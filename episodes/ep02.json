@@ -1,0 +1,364 @@
+{
+  "id": "ep02",
+  "title": "Secret Wars Ep 2: Aakhiri Bagawat Aur Doom Ka Patan | Hindi Story",
+  "description": "Secret Wars Ep 2: Aakhiri Bagawat Aur Doom Ka Patan | Hindi Story\n\nSecret Wars full cinematic Hindi movie narration by DramaUnwind Studio.\nDisclaimer: Unofficial fan-story / comic-lore adaptation created with AI-assisted visuals & voiceover.\n\n#SecretWars #GodEmperorDoom #MarvelHindi #HindiStory #DramaUnwindStudio",
+  "tags": [
+    "Secret Wars",
+    "Secret Wars Hindi",
+    "God Emperor Doom",
+    "Avengers Secret Wars 2027",
+    "Hindi Movie Story",
+    "DramaUnwind Studio"
+  ],
+  "aspect_ratio": "16:9",
+  "voice": "hi-IN-MadhurNeural",
+  "voice_rate": "-4%",
+  "voice_pitch": "-5Hz",
+  "style": "anime-3d",
+  "category_id": "24",
+  "scenes": [
+    {
+      "chapter_title": "प्रारंभ (Cold Open)",
+      "narration": "बर्फीली ज़मीन काँप रही थी। हज़ारों बिजली के बादलों के बीच, एक अकेला योद्धा उस राजा की सेना के सामने खड़ा था जिसने पूरे मल्टीवर्स को गुलाम बना रखा था।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, lone hooded warrior silhouette on cracked icy plain before an endless storm army under emerald-gold lightning, no text",
+      "background_file": "ep02_scene_000.png",
+      "mood": "epic"
+    },
+    {
+      "chapter_title": "थॉर की सेना!",
+      "narration": "सबको याद था वो खौफनाक पल जब सिंहासन के सामने डूम की हरी बिजली ने थॉर को ज़मीन पर पटक दिया था।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, thunder warrior silhouette blasted backward by emerald mystic energy in a dark hall, zero text, zero logos",
+      "background_file": "ep02_scene_001.png",
+      "mood": "shock"
+    },
+    {
+      "chapter_title": "थॉर की सेना!",
+      "narration": "पर आज आसमान चीरकर एक नहीं — दर्जनों हथौड़े वाले रक्षक बादलों से नीचे उतर आए!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, squadron of armored thunder warriors descending through storm clouds holding glowing hammers, zero text, zero logos",
+      "background_file": "ep02_scene_002.png",
+      "mood": "epic"
+    },
+    {
+      "chapter_title": "थॉर की सेना!",
+      "narration": "वे डूम के कानून की पहरेदार सेना थे — हर गली, हर बगावत को बिजली से राख करने को तैयार!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, single weathered silver hammer humming with pale blue sparks on ruined steps, zero text, zero logos",
+      "background_file": "ep02_scene_003.png",
+      "mood": "tense"
+    },
+    {
+      "chapter_title": "थॉर की सेना!",
+      "narration": "अचानक उन्हीं में से एक योद्धा ने रास्ता रोका — और स्टीव की ढाल पकड़ने वाली बाहें काँप उठीं!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, anonymous hooded warrior silhouette raising a cracked energy buckler against a lightning-charged guardian silhouette, zero text, zero logos",
+      "background_file": "ep02_scene_004.png",
+      "mood": "dramatic"
+    },
+    {
+      "chapter_title": "थॉर की सेना!",
+      "narration": "सामने कोई अजनबी नहीं, अपने ही पुराने भाई की शक्ल थी — पर उन आँखों में पहचान का नाम तक नहीं था!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, split lightning flash illuminating sorrowful eyes on the soldier vs cold stormy eyes ahead, zero text, zero logos",
+      "background_file": "ep02_scene_005.png",
+      "mood": "emotional"
+    },
+    {
+      "chapter_title": "थॉर की सेना!",
+      "narration": "स्टीव उसे रोक पाता उससे पहले ही नीचे बर्फीली तिजोरी से लाल चिंगारियाँ फूट पड़ीं!।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, crimson energy pulse rippling across frost-covered steel vault doors, zero text, zero logos",
+      "background_file": "ep02_scene_006.png",
+      "mood": "cliffhanger"
+    },
+    {
+      "chapter_title": "वांडा जाग उठी!",
+      "narration": "डूम ने पूरी ज़िंदगी में सिर्फ़ एक ही ताकत से खौफ खाया था — इसलिए उसने वांडा को बर्फ़ में जकड़ दिया था।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, frost-bound vault revealing a crimson-cloaked mystic figure sealed inside thick glowing ice, zero text, zero logos",
+      "background_file": "ep02_scene_007.png",
+      "mood": "shock"
+    },
+    {
+      "chapter_title": "वांडा जाग उठी!",
+      "narration": "पर जैसे ही बाग़ियों के कदम तिजोरी के बाहर रुके — अंदर जमी हुई उंगलियों में लाल आग सुलग उठी!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, spiderweb cracks exploding outward from glowing scarlet chaos hands inside the crystal, zero text, zero logos",
+      "background_file": "ep02_scene_008.png",
+      "mood": "epic"
+    },
+    {
+      "chapter_title": "वांडा जाग उठी!",
+      "narration": "बर्फ़ की मोटी दीवार धमाके से फटी! वांडा की लाल आँखें खुलीं — उसके अंदर सिर्फ़ हिसाब की भूख थी!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, swirling crimson energy ribbons rising fiercely around glowing red eyes in darkness, zero text, zero logos",
+      "background_file": "ep02_scene_009.png",
+      "mood": "intense"
+    },
+    {
+      "chapter_title": "वांडा जाग उठी!",
+      "narration": "वो किसी की दोस्ती या भाषण के लिए नहीं जागी थी — उसने अपने सीने में छिने हुए वक्त की आग रखी थी।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, red reality ripples turning cold metallic vault walls into floating glowing shards, zero text, zero logos",
+      "background_file": "ep02_scene_010.png",
+      "mood": "epic"
+    },
+    {
+      "chapter_title": "वांडा जाग उठी!",
+      "narration": "जहाँ वांडा का पैर पड़ा, लोहे की दीवारें काँच की तरह पिघलकर हवा में तैरने लगीं!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, crimson shockwave clashing directly against emerald rune barriers across the vault, zero text, zero logos",
+      "background_file": "ep02_scene_011.png",
+      "mood": "dramatic"
+    },
+    {
+      "chapter_title": "वांडा जाग उठी!",
+      "narration": "और दूर तहखाने में, एक हरा चमकता हुआ दिल पहली बार खतरे में धड़का!।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, emerald glowing heart hovering in darkness behind spinning magical rings, zero text, zero logos",
+      "background_file": "ep02_scene_012.png",
+      "mood": "cliffhanger"
+    },
+    {
+      "chapter_title": "उधार की ताकत!",
+      "narration": "वांडा की दहाड़ ने कैसल डूम के नीचे छुपे उस सबसे बड़े राज़ को आखिरकार उजागर कर दिया!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, cosmic beam draining from a towering cloaked silhouette into a fragile glowing core, zero text, zero logos",
+      "background_file": "ep02_scene_013.png",
+      "mood": "curious"
+    },
+    {
+      "chapter_title": "उधार की ताकत!",
+      "narration": "हवा में लोहे के छल्लों के बीच लटका था लोकी से छीना हुआ 'वर्ल्ड हार्ट' — हरी आग में धड़कता हुआ!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, ancient emerald glowing tree core suspended inside floating iron-and-rune rings, zero text, zero logos",
+      "background_file": "ep02_scene_014.png",
+      "mood": "dramatic"
+    },
+    {
+      "chapter_title": "उधार की ताकत!",
+      "narration": "उसी की पतली सुनहरी नसें हर महाद्वीप से जुड़ी थीं — और उसी में बंधी थी जेम्स की वो आखिरी निशानी।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, thin golden threads linking the glowing heart outward to every patchwork continent, zero text, zero logos",
+      "background_file": "ep02_scene_015.png",
+      "mood": "tense"
+    },
+    {
+      "chapter_title": "उधार की ताकत!",
+      "narration": "डूम खुद कभी अमर भगवान बना ही नहीं था — जैसे ही यह धागा कटता, उसकी सारी शक्ति हवा हो जाती!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, digital-style vertical power meter beside the armored shadow dropping rapidly toward red, zero text, zero logos",
+      "background_file": "ep02_scene_016.png",
+      "mood": "epic"
+    },
+    {
+      "chapter_title": "उधार की ताकत!",
+      "narration": "बाग़ियों के हाथ अब एक सीधा निशाना था — और डूम के सिंहासन की सबसे बड़ी कमज़ोरी!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, three silhouettes pointing up at the pulsing emerald energy sky pillar, zero text, zero logos",
+      "background_file": "ep02_scene_017.png",
+      "mood": "excited"
+    },
+    {
+      "chapter_title": "उधार की ताकत!",
+      "narration": "पर कैसल के अंदर घुसने का रास्ता कौन खोलेगा? तभी अंधेरे से एक सुनहरा चक्र घूमा!।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, mystic golden portal ring silently flickering behind an obsidian pillar, zero text, zero logos",
+      "background_file": "ep02_scene_018.png",
+      "mood": "cliffhanger"
+    },
+    {
+      "chapter_title": "स्ट्रेंज की चाल!",
+      "narration": "महीनों से हर दरबार में डूम की दाईं ओर एक खामोश साया खड़ा रहता था — डॉक्टर स्ट्रेंज!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dark royal sorcerer silhouette standing solemnly behind an emerald-lit throne, zero text, zero logos",
+      "background_file": "ep02_scene_019.png",
+      "mood": "tense"
+    },
+    {
+      "chapter_title": "स्ट्रेंज की चाल!",
+      "narration": "डूम को लगा उसने स्ट्रेंज को भी तोड़ दिया है — पर उस रात वक़्त के पहिये उल्टे घूम पड़े!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, golden arcane mandala rotating backward behind a floating crimson-caped mystic, zero text, zero logos",
+      "background_file": "ep02_scene_020.png",
+      "mood": "shock"
+    },
+    {
+      "chapter_title": "स्ट्रेंज की चाल!",
+      "narration": "अंधेरे गलियारे में स्ट्रेंज ने एक चमकता सुनहरा कम्पास चुपके से बाग़ियों की तरफ़ सरका दिया।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, mystic hands secretly sliding a glowing golden compass through a tiny dark portal, zero text, zero logos",
+      "background_file": "ep02_scene_021.png",
+      "mood": "curious"
+    },
+    {
+      "chapter_title": "स्ट्रेंज की चाल!",
+      "narration": "वो ऐसे पुराने जादू का इस्तेमाल कर रहा था जिसे अहंकार में डूबा डूम कभी समझ ही नहीं पाया!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, complex golden geometric runes outshining jagged green technological spell glyphs, zero text, zero logos",
+      "background_file": "ep02_scene_022.png",
+      "mood": "epic"
+    },
+    {
+      "chapter_title": "स्ट्रेंज की चाल!",
+      "narration": "कैसल के विशाल दरवाज़े खुल गए — बाग़ियों को वो मौका मिल गया... पर बदले में स्ट्रेंज का लबादा राख बन गया!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, crimson cloak drifting away into glowing dust as golden doors burst wide open, zero text, zero logos",
+      "background_file": "ep02_scene_023.png",
+      "mood": "emotional"
+    },
+    {
+      "chapter_title": "स्ट्रेंज की चाल!",
+      "narration": "पहली बार सिंहासन पर बैठे डूम का हाथ काँप उठा!।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, armored gloved hand trembling slightly while gripping a cracked framed photo, zero text, zero logos",
+      "background_file": "ep02_scene_024.png",
+      "mood": "cliffhanger"
+    },
+    {
+      "chapter_title": "डूम के अंदर की दरार!",
+      "narration": "उस रात भारी बारिश और राख के बीच, कैसल के सबसे ऊँचे सिंहासन पर डूम बिल्कुल अकेला बैठा था।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, lonely masked tyrant slumped on a massive dark throne under falling ash and rain, zero text, zero logos",
+      "background_file": "ep02_scene_025.png",
+      "mood": "somber"
+    },
+    {
+      "chapter_title": "डूम के अंदर की दरार!",
+      "narration": "सू की नाराज़ आँखें, रीड की लौटती समझ और स्टीव की ज़िद — हर आवाज़ उसके पुराने ज़ख्म कुरेद रही थी।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, three faint translucent ghost images hovering in green mist around the dark throne, zero text, zero logos",
+      "background_file": "ep02_scene_026.png",
+      "mood": "emotional"
+    },
+    {
+      "chapter_title": "डूम के अंदर की दरार!",
+      "narration": "शीशे के फर्श पर उसे अपनी नहीं, अपने सबसे पुराने दुश्मन की परछाई दिखी — शांत और बेदाग।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, two rival silhouettes mirrored across a shattered glass floor, zero text, zero logos",
+      "background_file": "ep02_scene_027.png",
+      "mood": "curious"
+    },
+    {
+      "chapter_title": "डूम के अंदर की दरार!",
+      "narration": "डूम ने सोचा था वो ऐसी दुनिया बना देगा जहाँ कोई किसी को कभी न खो पाए...",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, frozen miniature golden globe resting inside cold steel gauntlets, zero text, zero logos",
+      "background_file": "ep02_scene_028.png",
+      "mood": "somber"
+    },
+    {
+      "chapter_title": "डूम के अंदर की दरार!",
+      "narration": "पर आज पहली बार उसे दिखा — उसने स्वर्ग नहीं, एक खौफनाक लोहे की जेल बना दी थी!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, camera pulling back to show jagged iron bars encircling the glowing patchwork world, zero text, zero logos",
+      "background_file": "ep02_scene_029.png",
+      "mood": "dramatic"
+    },
+    {
+      "chapter_title": "डूम के अंदर की दरार!",
+      "narration": "तभी दूर घाटियों में हज़ारों मशालें जल उठीं — हर दुनिया कैसल डूम की तरफ़ दौड़ पड़ी!।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, thousands of glowing specks rushing across stormy valleys toward one dark citadel, zero text, zero logos",
+      "background_file": "ep02_scene_030.png",
+      "mood": "cliffhanger"
+    },
+    {
+      "chapter_title": "कैसल डूम पर महायुद्ध!",
+      "narration": "ज़मीन काँप उठी — उस रात कैसल डूम के बाहर हर ब्रह्मांड का गुस्सा एक तूफ़ान बनकर उतर आया!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, epic wide vertical shot of vast glowing battlefield converging on a towering gothic castle, zero text, zero logos",
+      "background_file": "ep02_scene_031.png",
+      "mood": "epic"
+    },
+    {
+      "chapter_title": "कैसल डूम पर महायुद्ध!",
+      "narration": "एक तरफ़ बाग़ियों की फौज, आज़ाद कैदी और लाल आग बरसाती वांडा — और सामने डूम का काला समुद्र!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, waves of heroes, glowing scarlet energy arcs, and shadowy armored troops colliding, zero text, zero logos",
+      "background_file": "ep02_scene_032.png",
+      "mood": "intense"
+    },
+    {
+      "chapter_title": "कैसल डूम पर महायुद्ध!",
+      "narration": "तभी आसमान में चमकती बिजली घूमी — जिन रक्षकों को डूम ने अपना समझा, वे आखिरी पल में पलट गए!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, lightning warriors and blue-suited allies flipping sides mid-air with bright shockwaves, zero text, zero logos",
+      "background_file": "ep02_scene_033.png",
+      "mood": "excited"
+    },
+    {
+      "chapter_title": "कैसल डूम पर महायुद्ध!",
+      "narration": "हर दिशा से दर्जनों चमकते पोर्टल्स खुले — और अनगिनत चेहरों ने एक साथ दहाड़ लगाई!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dynamic vertical comic collage of portals bursting open from every sky direction, zero text, zero logos",
+      "background_file": "ep02_scene_034.png",
+      "mood": "epic"
+    },
+    {
+      "chapter_title": "कैसल डूम पर महायुद्ध!",
+      "narration": "नीली, सुनहरी और लाल रोशनियाँ बादलों को चीरकर उस एक काले महल पर टूट पड़ीं!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, golden, blue, and crimson beams piercing dark thunderclouds above the citadel, zero text, zero logos",
+      "background_file": "ep02_scene_035.png",
+      "mood": "dramatic"
+    },
+    {
+      "chapter_title": "कैसल डूम पर महायुद्ध!",
+      "narration": "अचानक थ्रोनरूम का भारी दरवाज़ा धमाके से उड़ गया — अंदर सिर्फ़ दो परछाइयाँ खड़ी थीं!।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, obsidian throne room doors exploding open into bright silhouette light, zero text, zero logos",
+      "background_file": "ep02_scene_036.png",
+      "mood": "cliffhanger"
+    },
+    {
+      "chapter_title": "स्टीव vs डूम!",
+      "narration": "बाहर का शोर थम सा गया — टूटे पत्थर के बीच स्टीव रॉजर्स और डॉक्टर डूम फिर से आमने-सामने थे।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, intense face-off in a cracked obsidian throne room lit by blazing emerald and blue light, zero text, zero logos",
+      "background_file": "ep02_scene_037.png",
+      "mood": "dramatic"
+    },
+    {
+      "chapter_title": "स्टीव vs डूम!",
+      "narration": "इस बार वार लोहे या जादू के नहीं थे — हवा में दोनों के खोए परिवारों की चीख़ें गूँज रही थीं।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, ethereal flickering echoes of a lost son and lost family shimmering between both silhouettes, zero text, zero logos",
+      "background_file": "ep02_scene_038.png",
+      "mood": "emotional"
+    },
+    {
+      "chapter_title": "स्टीव vs डूम!",
+      "narration": "स्टीव की ढाल पर बेटे जेम्स की याद थी, और डूम के हाथों पर अपनी ही लगाई आग का भारी बोझ।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, tactical soldier holding scarred shield steady while emerald lightning trembles around the tyrant, zero text, zero logos",
+      "background_file": "ep02_scene_039.png",
+      "mood": "intense"
+    },
+    {
+      "chapter_title": "स्टीव vs डूम!",
+      "narration": "ठीक तभी ऊपर लटकता वर्ल्ड हार्ट काँच की तरह चटका — और डूम की उधार की सारी ताकत बिखर गई!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing emerald core shattering gently into warm golden dust across the hall, zero text, zero logos",
+      "background_file": "ep02_scene_040.png",
+      "mood": "epic"
+    },
+    {
+      "chapter_title": "स्टीव vs डूम!",
+      "narration": "घुटनों पर गिरते डूम की भारी आवाज़ काँपी — मैंने जिन्हें बचाना चाहा, मेरी ज़िद ने उन्हीं को सबसे ज़्यादा तोड़ा!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, cracked silver metal mask tilting downward as emerald light fades into quiet dawn, zero text, zero logos",
+      "background_file": "ep02_scene_041.png",
+      "mood": "emotional"
+    },
+    {
+      "chapter_title": "स्टीव vs डूम!",
+      "narration": "और उस खामोशी के बाद, पूरे आसमान को एक सफेद रोशनी ने निगल लिया!।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, blinding white cosmic bloom sweeping gently outward from the collapsing castle, zero text, zero logos",
+      "background_file": "ep02_scene_042.png",
+      "mood": "cliffhanger"
+    },
+    {
+      "chapter_title": "महा-रीसेट!",
+      "narration": "टूटी हुई ज़मीनें सुनहरी धूल में घुलीं — और जिन चेहरों को डूम ने उजाड़ा था, उन्हीं ने नया आसमान रच दिया!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, patchwork dark planet dissolving into ribbons of golden stardust forming a bright blue Earth, zero text, zero logos",
+      "background_file": "ep02_scene_043.png",
+      "mood": "epic"
+    },
+    {
+      "chapter_title": "महा-रीसेट!",
+      "narration": "सुबह की पहली किरण में एक खामोश पिता ने सामने हाथ बढ़ाया — और शायद उसे अपना खोया बेटा फिर मिल गया।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, quiet sunrise silhouette of a father reaching out beneath soft glowing amber sky, zero text, zero logos",
+      "background_file": "ep02_scene_044.png",
+      "mood": "emotional"
+    },
+    {
+      "chapter_title": "महा-रीसेट!",
+      "narration": "दूर कहीं सितारों में नए रास्ते जाग रहे थे — न कोई दीवार, न कोई कैद, बस एक अनंत नया सफ़र।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, sleek glowing futuristic horizon with new cosmic constellations igniting across space, zero text, zero logos",
+      "background_file": "ep02_scene_045.png",
+      "mood": "excited"
+    },
+    {
+      "chapter_title": "महा-रीसेट!",
+      "narration": "पुराने ज़ख्म अब कहानियों में बदल चुके थे — और नए हीरोज़ की एक ताज़ा पीढ़ी साँस ले रही थी!",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing geometric 'A' style emblem morphing seamlessly into vibrant prism particles, zero text, zero logos",
+      "background_file": "ep02_scene_046.png",
+      "mood": "epic"
+    },
+    {
+      "chapter_title": "महा-रीसेट!",
+      "narration": "जिस रात सब खत्म हुआ लगा था, उसी रात असल में सबसे बड़ी शुरुआत लिखी गई थी।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, bright calendar card showing glowing golden rays beside the reborn planet, zero text, zero logos",
+      "background_file": "ep02_scene_047.png",
+      "mood": "happy"
+    },
+    {
+      "chapter_title": "अगला अध्याय",
+      "narration": "सफेद रौशनी थमी, और सदियों की कैद टूट गई। डूम का ताज राख में मिल चुका था... पर असली शुरुआत 1984 के एक रहस्यमयी अरीना से हुई थी।",
+      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, brilliant white-gold dawn breaking across a shattered dark iron crown lying in drifting ashes, no text",
+      "background_file": "ep02_scene_048.png",
+      "mood": "cliffhanger"
+    }
+  ]
+}

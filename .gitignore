@@ -8,6 +8,8 @@ __pycache__/
 *.db-journal
 /data/
 /renders/
+output/
+client_secret.json
 *.mp4
 !assets/flow_clips/**/*.mp4
 !assets/flow_clips/*.mp4
