@@ -26,12 +26,24 @@ on:
         default: "24"
         type: choice
         options: ["24", "30"]
+      upload_to_youtube:
+        description: "Upload finished MP4 to YouTube as private"
+        required: true
+        default: true
+        type: boolean
+      upload_only_run_id:
+        description: "Optional: skip render & upload existing artifact from this run ID (e.g. 51624375665)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   render-hyperframes:
+    if: ${{ !inputs.upload_only_run_id }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -115,3 +127,53 @@ jobs:
             output/hyperframes_check.json
           retention-days: 7
           if-no-files-found: ignore
+
+      - name: Step 5 — Upload to YouTube (private)
+        if: ${{ inputs.upload_to_youtube }}
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_PRIVACY_STATUS: "private"
+        run: |
+          pip install google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv
+          python hyperframes/scripts/upload_mp4.py --video output/secret_wars_ep02_hyperframes.mp4 --privacy private
+
+  upload-existing-artifact:
+    if: ${{ inputs.upload_only_run_id != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download rendered HyperFrames artifact
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.upload_only_run_id }}
+          path: downloaded_artifact
+
+      - name: Install YouTube API dependencies
+        run: pip install google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv
+
+      - name: Upload to YouTube (private)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_PRIVACY_STATUS: "private"
+        run: |
+          MP4=$(find downloaded_artifact -name "*.mp4" | head -n 1)
+          echo "Uploading: $MP4"
+          test -n "$MP4"
+          python hyperframes/scripts/upload_mp4.py --video "$MP4" --privacy private
