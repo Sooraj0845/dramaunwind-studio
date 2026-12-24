@@ -1,0 +1,60 @@
+{
+  "style_anchor": "16:9 widescreen dark theatrical anime keyframe, Ufotable and Castlevania cinematic cel-shaded linework, dramatic volumetric rim lighting, deep shadows, high contrast, crisp ink contours, zero text, zero letters, zero logos, zero watermarks, zero comic borders, zero white frames, zero real-world celebrity likeness",
+  "palette": {
+    "primary_dark": "#050912",
+    "doom_emerald": "#34D399",
+    "multiverse_gold": "#F5C445",
+    "nomad_cyan": "#6ED5FF",
+    "rebel_crimson": "#EF4444"
+  },
+  "characters": {
+    "DOOM": {
+      "label": "DOCTOR DOOM",
+      "ass_color": "&H0055E8B8",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "-14%",
+      "pitch": "-17Hz",
+      "visual_prompt": "towering armored anime sovereign ruler wearing cold scratched silver plate armor, iron mask with glowing emerald-green slit eyes, and tattered deep emerald hooded velvet cloak"
+    },
+    "STEVE": {
+      "label": "NOMAD • STEVE",
+      "ass_color": "&H00FFD56E",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "-3%",
+      "pitch": "-4Hz",
+      "visual_prompt": "battle-scarred bearded hooded nomad warrior in worn tactical dark-steel armor holding a cracked glowing electric-blue circular energy shield"
+    },
+    "REED": {
+      "label": "REED RICHARDS",
+      "ass_color": "&H00FFAA80",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "-9%",
+      "pitch": "+2Hz",
+      "visual_prompt": "weary dark-haired strategist scientist with silver-streaked temples wearing a torn navy-blue armored coat, exhausted haunted eyes"
+    },
+    "FURY": {
+      "label": "NICK FURY",
+      "ass_color": "&H0048BFFF",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "-1%",
+      "pitch": "-13Hz",
+      "visual_prompt": "hardened underground rebel commander in a weathered dark trench coat standing in dramatic crimson rim light"
+    },
+    "STRANGER": {
+      "label": "MYSTERY VOICE",
+      "ass_color": "&H009978FF",
+      "voice": "hi-IN-SwaraNeural",
+      "rate": "-8%",
+      "pitch": "-6Hz",
+      "visual_prompt": "mysterious cloaked anime watcher standing in shadowed stone gallery with faint glowing crimson-violet eyes"
+    },
+    "SUSAN": {
+      "label": "SUSAN",
+      "ass_color": "&H00FFE6B0",
+      "voice": "hi-IN-SwaraNeural",
+      "rate": "-6%",
+      "pitch": "+0Hz",
+      "visual_prompt": "pale silver-blonde royal anime woman in dark velvet ceremonial armor with hypnotized distant eyes and faint emerald spell wisps"
+    }
+  }
+}

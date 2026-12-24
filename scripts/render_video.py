@@ -161,11 +161,27 @@ def prepare_styled_frame(
     crop_variant: int,
     mood: str,
     out_png: Path,
+    focus_crop: str = "",
 ) -> Path:
-    """Fit image cleanly with subtle anime color grading & distinct camera crop."""
+    """Fit image cleanly with subtle anime color grading & intentional cinematic camera framing."""
     im = Image.open(src_path).convert("RGB")
     w, h = im.size
-    if crop_variant == 1:
+    fc = (focus_crop or "").strip().lower()
+    if fc == "tight_center":
+        im = im.crop((int(w * 0.22), int(h * 0.14), int(w * 0.78), int(h * 0.78)))
+    elif fc == "upper_center":
+        im = im.crop((int(w * 0.18), int(h * 0.04), int(w * 0.82), int(h * 0.66)))
+    elif fc == "lower_left":
+        im = im.crop((int(w * 0.02), int(h * 0.28), int(w * 0.64), int(h * 0.96)))
+    elif fc == "right_third":
+        im = im.crop((int(w * 0.28), int(h * 0.06), w, int(h * 0.92)))
+    elif fc == "left_third":
+        im = im.crop((0, int(h * 0.06), int(w * 0.72), int(h * 0.92)))
+    elif fc == "flip":
+        im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    elif fc == "full":
+        pass
+    elif crop_variant == 1:
         im = im.crop((int(w * 0.08), int(h * 0.05), int(w * 0.90), int(h * 0.92)))
     elif crop_variant == 2:
         im = im.crop((int(w * 0.14), int(h * 0.06), w, int(h * 0.94)))
@@ -184,14 +200,56 @@ def prepare_styled_frame(
         top = (ch - nh) // 2
         im = im.crop((0, top, cw, top + nh))
     im = im.resize((tw, th), Image.Resampling.LANCZOS)
-    im = ImageEnhance.Contrast(im).enhance(1.12)
-    im = ImageEnhance.Color(im).enhance(1.14)
+    im = ImageEnhance.Contrast(im).enhance(1.13)
+    im = ImageEnhance.Color(im).enhance(1.15)
+    im = ImageEnhance.Sharpness(im).enhance(1.08)
 
     tint = MOOD_TINT.get(mood)
     if tint:
         ov = Image.new("RGBA", im.size, tint)
         im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
     im.save(out_png, quality=92)
+    return out_png
+
+
+def make_rain_overlay(width: int, height: int, seed: int, out_png: Path) -> Path:
+    """Crisp diagonal anime rain streaks overlay (oversized for smooth continuous fall)."""
+    rng = np.random.default_rng(seed)
+    pad_w, pad_h = 220, 220
+    cw, ch = width + pad_w * 2, height + pad_h * 2
+    ov = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(ov)
+    for _ in range(180):
+        x = int(rng.uniform(0, cw))
+        y = int(rng.uniform(0, ch))
+        ln = int(rng.integers(45, 115))
+        dr.line(
+            [(x, y), (x - int(ln * 0.28), y + ln)],
+            fill=(195, 225, 255, int(rng.integers(55, 130))),
+            width=int(rng.integers(1, 3)),
+        )
+    ov.save(out_png)
+    return out_png
+
+
+def make_lightning_overlay(width: int, height: int, seed: int, out_png: Path) -> Path:
+    """High-contrast glowing white-emerald forked anime lightning bolt layer."""
+    rng = np.random.default_rng(seed)
+    ov = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(ov)
+    for b_idx in range(2):
+        x = int(width * (0.28 if b_idx == 0 else 0.72) + rng.uniform(-90, 90))
+        y = 0
+        pts = [(x, y)]
+        while y < height * 0.78:
+            x += int(rng.uniform(-55, 55))
+            y += int(rng.uniform(45, 95))
+            pts.append((x, y))
+        glow_col = (110, 250, 210, 145) if b_idx == 0 else (160, 220, 255, 145)
+        dr.line(pts, fill=glow_col, width=10)
+        dr.line(pts, fill=(245, 255, 255, 235), width=3)
+    ov = ov.filter(ImageFilter.GaussianBlur(radius=1.1))
+    ov.save(out_png)
     return out_png
 
 
@@ -407,28 +465,51 @@ def render_episode_video(
         part_cache: Dict[str, Path] = {}
         for p_mode in ("embers", "snow", "speed_lines"):
             part_cache[p_mode] = make_particle_overlay(width, height, p_mode, seed=hash(p_mode) & 0xFFFF, out_png=tmp_dir / f"p_{p_mode}.png")
+        rain_png = make_rain_overlay(width, height, seed=404, out_png=tmp_dir / "vfx_rain.png")
+        bolt_png = make_lightning_overlay(width, height, seed=909, out_png=tmp_dir / "vfx_lightning.png")
 
         seg_files: List[Path] = []
         for i, sc in enumerate(scenes):
             dur = max(0.8, float(sc.get("duration_sec", 4.0)))
             frames = max(1, int(round(dur * fps)))
             mood = str(sc.get("mood", "dramatic"))
+            focus_crop = str(sc.get("focus_crop") or "")
+            vfx_mode = str(sc.get("vfx") or "none").strip().lower()
             bg_name = str(sc.get("background_file") or "").strip()
             bg_path = (BG_DIR / bg_name) if bg_name else None
+            # Auto-upgrade any image keyframe to its companion animated .mp4 hero clip when present!
+            if bg_path and bg_path.suffix.lower() not in (".mp4", ".mov", ".webm", ".mkv"):
+                hero_mp4 = bg_path.with_suffix(".mp4")
+                if hero_mp4.exists():
+                    bg_path = hero_mp4
             seg_mp4 = tmp_dir / f"seg_{i:03d}.mp4"
 
             is_video_loop = bool(bg_path and bg_path.exists() and bg_path.suffix.lower() in (".mp4", ".mov", ".webm", ".mkv"))
             if is_video_loop and bg_path is not None:
-                vf = f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},fps={fps},format=yuv420p"
+                # Smooth ping-pong boomerang loop + lanczos 1080p upscale & subtle crispness sharpen
+                fade_out = max(0.2, dur - 0.24)
+                clip_dur = max(0.5, probe_duration_sec(bg_path, ffmpeg_exe))
+                slow_factor = 1.35 if clip_dur < dur * 0.6 else 1.0
+                boomerang = (
+                    f"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,"
+                    f"crop={width}:{height},unsharp=5:5:0.45:5:5:0.0,setpts={slow_factor}*PTS,"
+                    f"fps={fps},split[fwd][rev];"
+                    f"[rev]reverse[rev_out];"
+                    f"[fwd][rev_out]concat=n=2:v=1:a=0,vignette=PI/6.5,loop=loop=-1:size=600:start=0,"
+                    f"fade=t=in:st=0:d=0.20,fade=t=out:st={fade_out:.3f}:d=0.22,format=yuv420p"
+                )
                 cmd = [
-                    ffmpeg_exe, "-y", "-stream_loop", "-1", "-i", str(bg_path), "-t", f"{dur:.3f}",
-                    "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", str(seg_mp4),
+                    ffmpeg_exe, "-y", "-i", str(bg_path), "-t", f"{dur:.3f}",
+                    "-filter_complex", boomerang, "-an",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(seg_mp4),
                 ]
             else:
                 if bg_path and bg_path.exists():
                     seen = bg_use_count.get(bg_name, 0)
                     bg_use_count[bg_name] = seen + 1
-                    img_src = prepare_styled_frame(bg_path, zp_w, zp_h, seen % 5, mood, tmp_dir / f"bg_{i:03d}.png")
+                    img_src = prepare_styled_frame(
+                        bg_path, zp_w, zp_h, seen % 5, mood, tmp_dir / f"bg_{i:03d}.png", focus_crop=focus_crop
+                    )
                 else:
                     img_src = generate_procedural_anime_bg(
                         zp_w, zp_h, seed_key=f"{ep_id}_{i}_{sc.get('visual_prompt','')}",
@@ -457,23 +538,50 @@ def render_episode_video(
                     p_mode = "embers"
                 p_png = part_cache[p_mode]
                 fade_out = max(0.2, dur - 0.24)
-                flash_expr = ",eq=brightness='if(lt(t,0.14),0.26*(1-t/0.14),0)':eval=frame" if sc.get("impact_flash") else ""
+                fx_filters: List[str] = []
+                if sc.get("impact_flash"):
+                    fx_filters.append("eq=brightness='if(lt(t,0.14),0.26*(1-t/0.14),0)':eval=frame")
+                if vfx_mode == "flicker":
+                    fx_filters.append("eq=brightness='0.03*sin(t*10.5)+0.02*cos(t*17.2)':eval=frame")
+                elif vfx_mode == "glitch":
+                    fx_filters.append(
+                        "format=gbrp,rgbashift=rh=14:bv=-10:edge=smear:enable='lt(t,0.42)',format=yuv420p"
+                    )
+                fx_chain = ("," + ",".join(fx_filters)) if fx_filters else ""
+
                 if p_mode == "speed_lines":
                     ov_expr = "x='-20+sin(t*42)*8':y='-20+cos(t*36)*6':format=auto"
                 elif p_mode == "snow":
                     ov_expr = "x='-80+sin(t*0.85)*26':y='-80+cos(t*0.65)*32':format=auto"
                 else:
                     ov_expr = "x='-80+sin(t*1.1)*24':y='-80+cos(t*0.8)*36':format=auto"
+
+                inputs = ["-i", str(img_src), "-loop", "1", "-i", str(p_png)]
                 p_drift = (
                     f"[1:v]format=rgba,colorchannelmixer=aa=0.58[p];"
-                    f"[0:v]{zp}{flash_expr},vignette=PI/4.8[base];"
-                    f"[base][p]overlay={ov_expr},"
-                    f"fade=t=in:st=0:d=0.20,fade=t=out:st={fade_out:.3f}:d=0.22,format=yuv420p"
+                    f"[0:v]{zp}{fx_chain},vignette=PI/4.8[base];"
+                    f"[base][p]overlay={ov_expr}[comp1];"
                 )
+                last_pad = "[comp1]"
+                if vfx_mode == "rain":
+                    inputs.extend(["-loop", "1", "-i", str(rain_png)])
+                    p_drift += (
+                        f"[2:v]format=rgba,colorchannelmixer=aa=0.68[rn];"
+                        f"{last_pad}[rn]overlay=x='-mod(t*190\\,220)':y='mod(t*680\\,220)-220':format=auto[comp2];"
+                    )
+                    last_pad = "[comp2]"
+                elif vfx_mode == "lightning":
+                    inputs.extend(["-loop", "1", "-i", str(bolt_png)])
+                    p_drift += (
+                        f"[2:v]format=rgba[lt];"
+                        f"{last_pad}[lt]overlay=0:0:format=auto:enable='between(t,0.06,0.22)+between(t,0.34,0.42)'[comp2];"
+                    )
+                    last_pad = "[comp2]"
+                p_drift += f"{last_pad}fade=t=in:st=0:d=0.20,fade=t=out:st={fade_out:.3f}:d=0.22,format=yuv420p"
+
                 cmd = [
                     ffmpeg_exe, "-y",
-                    "-i", str(img_src),
-                    "-loop", "1", "-i", str(p_png),
+                    *inputs,
                     "-t", f"{dur:.3f}",
                     "-filter_complex", p_drift,
                     "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", str(seg_mp4),

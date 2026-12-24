@@ -152,6 +152,18 @@ def upload_episode(episode_id: str) -> Dict[str, str]:
     video_id = response["id"]
     url = f"https://youtu.be/{video_id}"
     print(f"UPLOAD COMPLETE: {url} (id={video_id}, privacy={privacy_status})")
+
+    thumb_path = OUTPUT_DIR / f"{ep_id}_thumb.jpg"
+    if thumb_path.exists():
+        try:
+            youtube.thumbnails().set(
+                videoId=video_id,
+                media_body=MediaFileUpload(str(thumb_path), mimetype="image/jpeg", resumable=False),
+            ).execute()
+            print(f"THUMBNAIL ATTACHED: {thumb_path.name}")
+        except Exception as thumb_exc:
+            print(f"[WARN] Could not attach custom thumbnail ({thumb_exc}); upload itself succeeded.")
+
     return {"video_id": video_id, "url": url, "privacy_status": privacy_status}
 
 

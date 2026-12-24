@@ -27,6 +27,7 @@ def main() -> int:
 
     py = sys.executable
     run_step([py, str(SCRIPTS_DIR / "generate_voice.py"), "--episode", args.episode, "--tts", args.tts])
+    run_step([py, str(SCRIPTS_DIR / "generate_thumbnail.py"), "--episode", args.episode])
 
     render_cmd = [py, str(SCRIPTS_DIR / "render_video.py"), "--episode", args.episode]
     if args.aspect_ratio:

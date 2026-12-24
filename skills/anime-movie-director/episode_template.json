@@ -1,0 +1,39 @@
+{
+  "id": "ep02",
+  "title": "Secret Wars: Ep 2 Title Hook | Hindi Anime Movie Ep 2",
+  "series_badge": "SECRET WARS • EP 2 (DIRECTOR'S CUT)",
+  "thumbnail": {
+    "background_file": "sw_ep01_02_doom_throne.jpg",
+    "kicker": "SECRET WARS",
+    "headline": "TITLE HOOK",
+    "subline": "HINDI ANIME MOVIE",
+    "badge": "EP 2",
+    "accent": "#34D399"
+  },
+  "description": "Episode description with concise story hook and hashtags.\n\n#SecretWars #HindiAnime #DramaUnwindStudio",
+  "tags": ["Secret Wars", "Secret Wars Hindi", "Hindi Anime Story", "DramaUnwind Studio"],
+  "aspect_ratio": "16:9",
+  "voice": "hi-IN-MadhurNeural",
+  "style": "anime-3d",
+  "category_id": "24",
+  "scenes": [
+    {
+      "chapter_title": "अध्याय 1: शीर्षक",
+      "show_chapter_card": true,
+      "speaker": "NARRATOR",
+      "narration": "पहले 3 सेकंड का दमदार हुक संवाद यहाँ लिखें।",
+      "mood": "ominous",
+      "music_cue": "dark_drone",
+      "sfx": "thunder",
+      "camera": "punch_shake",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "embers",
+      "vfx": "lightning",
+      "hero_animate": true,
+      "motion_prompt": "Dramatic slow push-in, lightning crackling through dark clouds, drifting embers, consistent dark anime linework",
+      "background_file": "sw_ep02_01_hook.jpg",
+      "visual_prompt": "Describe original stylized dark anime shot using character_bible.json"
+    }
+  ]
+}

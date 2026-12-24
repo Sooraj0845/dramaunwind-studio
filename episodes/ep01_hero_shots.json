@@ -1,0 +1,61 @@
+{
+  "episode": "ep01",
+  "engine_policy": "NO_WAN — LTX-Video 2B primary, SVD 1.0 14-frame FP16 fallback",
+  "count": 6,
+  "shots": [
+    {
+      "scene_index": 1,
+      "source_image": "sw_ep01_01_sky.jpg",
+      "source_url": "https://raw.githubusercontent.com/Sooraj0845/dramaunwind-studio/main/assets/backgrounds/sw_ep01_01_sky.jpg",
+      "target_mp4": "sw_ep01_01_sky.mp4",
+      "motion_prompt": "Slow ominous push-in toward dark gothic citadel, glowing gold and emerald fractures pulsing in the night sky, lightning arcing between floating monoliths, rising ash embers, smooth dark anime movie motion",
+      "speaker": "NARRATOR",
+      "vfx": "lightning"
+    },
+    {
+      "scene_index": 2,
+      "source_image": "sw_ep01_02_doom_throne.jpg",
+      "source_url": "https://raw.githubusercontent.com/Sooraj0845/dramaunwind-studio/main/assets/backgrounds/sw_ep01_02_doom_throne.jpg",
+      "target_mp4": "sw_ep01_02_doom_throne.mp4",
+      "motion_prompt": "Slow regal camera push-in toward armored sovereign on jagged obsidian throne, green braziers flickering violently, emerald cloak shifting softly in cold draft, glowing green embers rising, dark anime linework",
+      "speaker": "NARRATOR",
+      "vfx": "flicker"
+    },
+    {
+      "scene_index": 8,
+      "source_image": "sw_ep01_05_doom_balcony.jpg",
+      "source_url": "https://raw.githubusercontent.com/Sooraj0845/dramaunwind-studio/main/assets/backgrounds/sw_ep01_05_doom_balcony.jpg",
+      "target_mp4": "sw_ep01_05_doom_balcony.mp4",
+      "motion_prompt": "Tattered emerald hooded cloak billowing dramatically in cold storm wind, blowing snow and glowing orange ash sweeping across gothic stone balcony, subtle green rift pulsing on fractured planet below, dark anime movie shot",
+      "speaker": "NARRATOR",
+      "vfx": "rain"
+    },
+    {
+      "scene_index": 11,
+      "source_image": "sw_ep01_06_arena.jpg",
+      "source_url": "https://raw.githubusercontent.com/Sooraj0845/dramaunwind-studio/main/assets/backgrounds/sw_ep01_06_arena.jpg",
+      "target_mp4": "sw_ep01_06_arena.mp4",
+      "motion_prompt": "Dynamic anime action motion, electric-blue lightning crackling violently off circular energy shield, swirling arena dust and orange torch embers whipping past bearded hooded warrior, crisp cel-shaded style",
+      "speaker": "NARRATOR",
+      "vfx": "flicker"
+    },
+    {
+      "scene_index": 15,
+      "source_image": "sw_ep01_07_bunker.jpg",
+      "source_url": "https://raw.githubusercontent.com/Sooraj0845/dramaunwind-studio/main/assets/backgrounds/sw_ep01_07_bunker.jpg",
+      "target_mp4": "sw_ep01_07_bunker.mp4",
+      "motion_prompt": "Crimson holographic fractured planet slowly spinning and pulsing red energy waves above steel war table, floating dust motes and sparks drifting, subtle breathing camera movement inside dark steel bunker, anime style",
+      "speaker": "NARRATOR",
+      "vfx": "flicker"
+    },
+    {
+      "scene_index": 21,
+      "source_image": "sw_ep01_08_hammer.jpg",
+      "source_url": "https://raw.githubusercontent.com/Sooraj0845/dramaunwind-studio/main/assets/backgrounds/sw_ep01_08_hammer.jpg",
+      "target_mp4": "sw_ep01_08_hammer.mp4",
+      "motion_prompt": "Blinding blue-white lightning bolts surging fiercely around massive silver war hammer embedded in cracked obsidian ground, shockwave dust and shattered rocks vibrating outward under dark storm clouds, dramatic anime cliffhanger",
+      "speaker": "NARRATOR",
+      "vfx": "lightning"
+    }
+  ]
+}
