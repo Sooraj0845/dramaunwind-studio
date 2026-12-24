@@ -1,0 +1,117 @@
+name: HyperFrames + FFmpeg + Whisper Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      audio_file:
+        description: "Voiceover file inside assets/voiceovers/ (e.g. ep02_vo.mp3)"
+        required: true
+        default: "ep02_vo.mp3"
+        type: string
+      aspect_ratio:
+        description: "Output video aspect ratio"
+        required: true
+        default: "9:16"
+        type: choice
+        options: ["9:16", "16:9"]
+      whisper_model:
+        description: "OpenAI Whisper model for auto-captions"
+        required: true
+        default: "small"
+        type: choice
+        options: ["tiny", "base", "small"]
+      fps:
+        description: "Render FPS (24 recommended for fast cinema motion)"
+        required: true
+        default: "24"
+        type: choice
+        options: ["24", "30"]
+
+permissions:
+  contents: read
+
+jobs:
+  render-hyperframes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg, FFprobe & Noto Devanagari fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-lohit-deva
+
+      - name: Install OpenAI Whisper (CPU) & NumPy
+        run: |
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu torch openai-whisper numpy
+
+      - name: Prepare local fonts, GSAP & HyperFrames browser
+        run: |
+          mkdir -p hyperframes/assets/fonts hyperframes/assets/vendor output
+          FONT_PATH=$(find /usr/share/fonts -iname "*NotoSansDevanagari*Bold*.ttf" | head -n 1)
+          if [ -z "$FONT_PATH" ]; then
+            FONT_PATH=$(find /usr/share/fonts -iname "*Devanagari*.ttf" | head -n 1)
+          fi
+          echo "Using font: $FONT_PATH"
+          cp "$FONT_PATH" hyperframes/assets/fonts/NotoSansDevanagari-Bold.ttf
+          curl -fsSL "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" -o hyperframes/assets/vendor/gsap.min.js
+          npx --yes hyperframes@0.10.68 doctor --json || true
+          npx --yes hyperframes@0.10.68 browser || true
+
+      - name: Step 1 — Generate Whisper Auto-Captions
+        run: |
+          python hyperframes/scripts/whisper_captions.py \
+            --audio "assets/voiceovers/${{ inputs.audio_file }}" \
+            --model "${{ inputs.whisper_model }}" \
+            --language hi \
+            --out-json "output/ep02_whisper_captions.json" \
+            --out-srt "output/ep02_whisper.srt"
+
+      - name: Step 2 — Build Multi-Plane HyperFrames Composition
+        run: |
+          python hyperframes/scripts/build_composition.py \
+            --audio "assets/voiceovers/${{ inputs.audio_file }}" \
+            --captions "output/ep02_whisper_captions.json" \
+            --aspect-ratio "${{ inputs.aspect_ratio }}" \
+            --fps "${{ inputs.fps }}"
+
+      - name: Step 3 — Check & Render with HyperFrames
+        working-directory: hyperframes
+        run: |
+          npx --yes hyperframes@0.10.68 lint || true
+          npx --yes hyperframes@0.10.68 check --json > ../output/hyperframes_check.json || true
+          npx --yes hyperframes@0.10.68 render --quality looks -o ../output/raw_hf.mp4
+
+      - name: Step 4 — FFmpeg Mix VO + Score/SFX (-14 LUFS)
+        run: |
+          python hyperframes/scripts/finalize_video.py \
+            --video output/raw_hf.mp4 \
+            --audio "assets/voiceovers/${{ inputs.audio_file }}" \
+            --out output/secret_wars_ep02_hyperframes.mp4
+          rm -f output/raw_hf.mp4
+
+      - name: Upload Final MP4, SRT & Captions Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperframes-ep02-${{ github.run_number }}
+          path: |
+            output/secret_wars_ep02_hyperframes.mp4
+            output/ep02_whisper.srt
+            output/ep02_whisper_captions.json
+            output/hyperframes_check.json
+          retention-days: 7
+          if-no-files-found: ignore

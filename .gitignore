@@ -15,6 +15,7 @@ client_secret.json
 !assets/flow_clips/*.mp4
 *.wav
 *.mp3
+!assets/voiceovers/*.mp3
 *.onnx
 *.onnx.json
 .pytest_cache/
