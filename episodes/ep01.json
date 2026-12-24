@@ -1,329 +1,306 @@
 {
   "id": "ep01",
-  "title": "Secret Wars Ep 1: Jab Villain Jeet Gaya — God Emperor Doom | Hindi Story",
-  "description": "Secret Wars Ep 1: Jab Villain Jeet Gaya — God Emperor Doom | Hindi Story\n\nSecret Wars full cinematic Hindi movie narration by DramaUnwind Studio.\nDisclaimer: Unofficial fan-story / comic-lore adaptation created with AI-assisted visuals & voiceover.\n\n#SecretWars #GodEmperorDoom #MarvelHindi #HindiStory #DramaUnwindStudio",
+  "title": "Secret Wars: Jab Villain Jeet Gaya — God Emperor Doom | Hindi Anime Movie Ep 1",
+  "series_badge": "SECRET WARS • EP 1 (DIRECTOR'S CUT)",
+  "description": "Secret Wars: Jab Villain Jeet Gaya — God Emperor Doom | Hindi Anime Movie Ep 1\n\nमल्टीवर्स जल रहा है। हर हीरो हार चुका है। और सिंहासन पर बैठा है सिर्फ़ एक भगवान — डॉक्टर डूम! मल्टी-कैरेक्टर वॉइस एक्टिंग, ओरिजिनल सिनेमैटिक स्कोर और डार्क एनीमे स्टाइल एडिट के साथ देखें एपिसोड 1। \n\nDisclaimer: Original unofficial fan-story adaptation created by DramaUnwind Studio (AI-assisted voice & anime visuals).\n\n#SecretWars #GodEmperorDoom #HindiAnime #MarvelHindi #DramaUnwindStudio",
   "tags": [
     "Secret Wars",
     "Secret Wars Hindi",
     "God Emperor Doom",
+    "Hindi Anime Story",
     "Avengers Secret Wars 2027",
-    "Hindi Movie Story",
     "DramaUnwind Studio"
   ],
   "aspect_ratio": "16:9",
   "voice": "hi-IN-MadhurNeural",
-  "voice_rate": "-4%",
-  "voice_pitch": "-5Hz",
   "style": "anime-3d",
   "category_id": "24",
   "scenes": [
     {
-      "chapter_title": "प्रारंभ (Cold Open)",
-      "narration": "धुआँ, टूटे हुए तारे... और एक चीख़, जो पूरे ब्रह्मांड में गूँज उठी। उस रात न कोई अवेंजर बचा, न कोई उम्मीद। जब आखिरी रौशनी बुझी, तो सिंहासन पर सिर्फ़ एक साया बैठा था — गॉड एम्परर डूम।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, shattering multiverse sky fracturing into emerald and gold rifts above a towering gothic obsidian citadel, dramatic volumetric rim lighting, drifting embers, no text",
-      "background_file": "ep01_scene_000.png",
-      "mood": "epic"
+      "chapter_title": "आसमान टूटा — डूम का सिंहासन",
+      "show_chapter_card": true,
+      "speaker": "NARRATOR",
+      "narration": "जिस रात आसमान चटका... उस रात भगवान भी रो पड़े थे।",
+      "mood": "ominous",
+      "music_cue": "dark_drone",
+      "sfx": "thunder",
+      "camera": "punch_shake",
+      "impact_flash": true,
+      "particles": "embers",
+      "background_file": "sw_ep01_01_sky.jpg",
+      "visual_prompt": "Anime movie shot of midnight sky fracturing into gold and emerald glass above a gothic floating fortress"
     },
     {
-      "chapter_title": "डूम जीत चुका है!",
-      "narration": "आसमान चटक रहा था। उस रात डॉक्टर डूम ने वो कर दिखाया जिसे सोचकर थानोस भी काँप उठता!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, cracking golden cosmic title energy behind a hooded green-cloaked metal-masked tyrant silhouette, zero text, zero logos",
-      "background_file": "ep01_scene_001.png",
-      "mood": "shock"
+      "speaker": "NARRATOR",
+      "narration": "न कोई अवेंजर बचा। न कोई उम्मीद। सिर्फ़ राख... और एक भारी साया।",
+      "mood": "ominous",
+      "music_cue": "dark_drone",
+      "sfx": "boom",
+      "camera": "zoom_in",
+      "impact_flash": true,
+      "particles": "embers",
+      "background_file": "sw_ep01_02_doom_throne.jpg",
+      "visual_prompt": "Anime villain in silver armor and emerald cloak sitting forward on jagged obsidian throne"
     },
     {
-      "chapter_title": "डूम जीत चुका है!",
-      "narration": "काले बादलों के नीचे, स्टीव रॉजर्स के मासूम बेटे जेम्स की बलि से एक खौफनाक जादू जाग उठा।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dark emerald lightning swirling around an ancient glowing altar in a shadowy stone citadel, zero text, zero logos",
-      "background_file": "ep01_scene_002.png",
-      "mood": "tense"
+      "speaker": "DOOM",
+      "narration": "तुम सब कहते थे... मुझे कोई नहीं हरा सकता। और आज... सब मेरे पैरों में हैं।",
+      "mood": "ominous",
+      "music_cue": "silence",
+      "sfx": "metal_clang",
+      "camera": "zoom_in",
+      "impact_flash": false,
+      "particles": "embers",
+      "background_file": "sw_ep01_02_doom_throne.jpg",
+      "visual_prompt": "Close anime shot on cold silver iron mask with glowing green slit eyes"
     },
     {
-      "chapter_title": "डूम जीत चुका है!",
-      "narration": "लोकी से छीना हुआ वर्ल्ड हार्ट और उस खून की ताकत मिली — और राख से जन्म हुआ बैटलवर्ल्ड का!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, radiant emerald tree heart energy fusing into a stitched patchwork planet floating in space, zero text, zero logos",
-      "background_file": "ep01_scene_003.png",
-      "mood": "epic"
+      "speaker": "NARRATOR",
+      "narration": "बलि चढ़ाई गई थी स्टीव रॉजर्स के मासूम बेटे की। लोकी से छीना गया वर्ल्ड हार्ट। और उस खौफनाक संगम से जन्म हुआ... बैटलवर्ल्ड का।",
+      "mood": "tense",
+      "music_cue": "tension_pulse",
+      "sfx": "riser",
+      "camera": "pan_right",
+      "impact_flash": false,
+      "particles": "embers",
+      "background_file": "sw_ep01_03_patchwork.jpg",
+      "visual_prompt": "Wide anime panorama of stitched patchwork planet joined by glowing golden seams"
     },
     {
-      "chapter_title": "डूम जीत चुका है!",
-      "narration": "अगली सुबह, रीड रिचर्ड्स खुद सिर झुकाकर डूम के सिंहासन के सामने जश्न मना रहा था।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, brainwashed genius scientist in dark blue armor bowing before an imposing obsidian throne hall, zero text, zero logos",
-      "background_file": "ep01_scene_004.png",
-      "mood": "shock"
+      "speaker": "NARRATOR",
+      "narration": "अगली सुबह — सबसे तेज़ दिमाग़, रीड रिचर्ड्स... खुद डूम के आगे घुटनों पर था।",
+      "mood": "heartbreak",
+      "music_cue": "sorrow_strings",
+      "sfx": "heartbeat",
+      "camera": "zoom_in",
+      "impact_flash": false,
+      "particles": "snow",
+      "background_file": "sw_ep01_04_reed_kneel.jpg",
+      "visual_prompt": "Anime interior shot of broken scientist kneeling in emerald fire hall before tyrant"
     },
     {
-      "chapter_title": "डूम जीत चुका है!",
-      "narration": "बाकी सारे हीरोज़ बिखर चुके थे — किसी के पास ताकत नहीं बची, तो किसी के पास पुरानी यादें।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, fractured glowing glass shards showing fallen heroic silhouettes drifting in mist, zero text, zero logos",
-      "background_file": "ep01_scene_005.png",
-      "mood": "somber"
+      "speaker": "REED",
+      "narration": "मालिक... आपकी आज्ञा ही अब कानून है। मेरी पुरानी ज़िंदगी... एक झूठा सपना थी।",
+      "mood": "whisper",
+      "music_cue": "sorrow_strings",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "impact_flash": false,
+      "particles": "snow",
+      "background_file": "sw_ep01_04_reed_kneel.jpg",
+      "visual_prompt": "Close anime shot on trembling fists reflecting emerald flames on obsidian floor"
     },
     {
-      "chapter_title": "डूम जीत चुका है!",
-      "narration": "दुनिया पर अब एक ही राजा था — गॉड एम्परर डूम! पर इस तबाही की असली वजह क्या थी?।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, metal-masked ruler gazing over a glowing fractured planet from a high balcony cliffhanger, zero text, zero logos",
-      "background_file": "ep01_scene_006.png",
-      "mood": "cliffhanger"
+      "speaker": "DOOM",
+      "narration": "नहीं रीड... यह सपना नहीं। यही एकमात्र सच्चाई है। गॉड एम्परर डूम की दुनिया।",
+      "mood": "ominous",
+      "music_cue": "dark_drone",
+      "sfx": "boom",
+      "camera": "punch_shake",
+      "impact_flash": true,
+      "particles": "embers",
+      "background_file": "sw_ep01_02_doom_throne.jpg",
+      "visual_prompt": "Low-angle anime frame of God Emperor Doom gripping obsidian throne armrests"
     },
     {
-      "chapter_title": "डूम का असली दर्द!",
-      "narration": "ऊँची बालकनी पर अकेला खड़ा डूम हर रात उस दुनिया को देखता था — जो उसने सब कुछ जलाकर बनाई थी।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, masked armored figure standing alone in falling ash under cold moonlight, zero text, zero logos",
-      "background_file": "ep01_scene_007.png",
-      "mood": "somber"
+      "chapter_title": "डूम का छुपा हुआ ज़ख़्म",
+      "show_chapter_card": true,
+      "speaker": "NARRATOR",
+      "narration": "पर उस ठंडे लोहे के नकाब के पीछे... एक इंसान अब भी हर रात जलता था।",
+      "mood": "heartbreak",
+      "music_cue": "sorrow_strings",
+      "sfx": "whoosh",
+      "camera": "pan_left",
+      "impact_flash": false,
+      "particles": "snow",
+      "background_file": "sw_ep01_05_doom_balcony.jpg",
+      "visual_prompt": "Anime rear shot of emerald-cloaked ruler standing alone on gothic balcony in ash"
     },
     {
-      "chapter_title": "डूम का असली दर्द!",
-      "narration": "कहानी शुरू हुई थी एक चिटकी हुई तस्वीर से — उसकी पत्नी और बच्चा अब इस ब्रह्मांड में नहीं थे।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, cracked glowing silhouette glass frame drifting between emerald smoke and shadow, zero text, zero logos",
-      "background_file": "ep01_scene_008.png",
-      "mood": "shock"
+      "speaker": "DOOM",
+      "narration": "मेरी पत्नी... मेरा बच्चा... सब राख हो गए। अगर मेरा घर नहीं रहा... तो किसी का नहीं रहेगा।",
+      "mood": "rage",
+      "music_cue": "silence",
+      "sfx": "glass_shatter",
+      "camera": "punch_shake",
+      "impact_flash": true,
+      "particles": "embers",
+      "background_file": "sw_ep01_05_doom_balcony.jpg",
+      "visual_prompt": "Cracked glass memory frame exploding into green lightning sparks"
     },
     {
-      "chapter_title": "डूम का असली दर्द!",
-      "narration": "अपनी उस बर्बादी का हर इल्ज़ाम डूम ने स्टीव रॉजर्स पर मढ़ दिया: अगर मेरा परिवार नहीं, तो किसी का नहीं!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, emerald magic shockwave shattering glowing planetary spheres across dark cosmos, zero text, zero logos",
-      "background_file": "ep01_scene_009.png",
-      "mood": "intense"
+      "speaker": "NARRATOR",
+      "narration": "और उस नफ़रत ने एक पूरे ब्रह्मांड को काटकर... आपस में सिल दिया। रेगिस्तान के बगल में बर्फीले किले। नीयॉन शहरों के नीचे खूनी अखाड़े।",
+      "mood": "epic",
+      "music_cue": "tension_pulse",
+      "sfx": "portal",
+      "camera": "pan_right",
+      "impact_flash": false,
+      "particles": "embers",
+      "background_file": "sw_ep01_03_patchwork.jpg",
+      "visual_prompt": "Aerial anime sweep over deserts, neon towers, ice cliffs, and dark citadels stitched together"
     },
     {
-      "chapter_title": "डूम का असली दर्द!",
-      "narration": "एक पुराना, जानी-पहचानी-सी झलक वाला चेहरा अब हरे नकाब के पीछे हमेशा के लिए पत्थर बन चुका था।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dramatic split graphic comparing a cracked bronze-tinted visor silhouette with a hooded silver fantasy mask, zero text, zero logos",
-      "background_file": "ep01_scene_010.png",
-      "mood": "curious"
+      "chapter_title": "अरीना में नोमैड",
+      "show_chapter_card": true,
+      "speaker": "NARRATOR",
+      "narration": "हज़ारों चीखती हुई आँखें। उड़ती हुई धूल। और उस मौत के अरीना में उतरा... एक दाढ़ी वाला साया।",
+      "mood": "battle",
+      "music_cue": "rebel_march",
+      "sfx": "crowd_roar",
+      "camera": "pan_left",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "background_file": "sw_ep01_06_arena.jpg",
+      "visual_prompt": "Intense anime action shot inside torchlit colosseum with rugged warrior holding blue shield"
     },
     {
-      "chapter_title": "डूम का असली दर्द!",
-      "narration": "अब जंग किसी ताज की नहीं रही — एक बाप सब कुछ खो बैठा था, और दूसरा अपने दिल में आग लिए ज़िंदा था।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, split-screen standoff of an anonymous hooded blue-armored warrior silhouette vs a green-cloaked iron-masked ruler, zero text, zero logos",
-      "background_file": "ep01_scene_011.png",
-      "mood": "dramatic"
+      "speaker": "NARRATOR",
+      "narration": "उसकी ढाल पर आज भी चोटें थीं। उसे अपना बेटा छिनने का दर्द याद था — और दुनिया को जगाने की आग भी।",
+      "mood": "heroic",
+      "music_cue": "rebel_march",
+      "sfx": "metal_clang",
+      "camera": "punch_shake",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "background_file": "sw_ep01_06_arena.jpg",
+      "visual_prompt": "Dynamic anime clash of sparks erupting off a glowing blue energy shield"
     },
     {
-      "chapter_title": "डूम का असली दर्द!",
-      "narration": "उधर सूरज के नीचे, बैटलवर्ल्ड की धरती अजीब दुनियाओं से सिले किसी नक्शे जैसी खुलने लगी!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing portal tearing open to reveal a stitched patchwork world map, zero text, zero logos",
-      "background_file": "ep01_scene_012.png",
-      "mood": "cliffhanger"
+      "speaker": "STEVE",
+      "narration": "मेरा नाम मिटा सकते हो डूम... पर मेरी यादें नहीं। मैं वापस आऊँगा।",
+      "mood": "heroic",
+      "music_cue": "tension_pulse",
+      "sfx": "boom",
+      "camera": "zoom_in",
+      "impact_flash": false,
+      "particles": "embers",
+      "background_file": "sw_ep01_06_arena.jpg",
+      "visual_prompt": "Close anime shot on bearded hooded warrior glaring upward from dusty arena floor"
     },
     {
-      "chapter_title": "बैटलवर्ल्ड का नक्शा!",
-      "narration": "पुरानी ज़मीनें मिट चुकी थीं — अब जो बचा था, वो था अलग-अलग दुनियाओं के टुकड़ों से सिला बैटलवर्ल्ड!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, vast vertical aerial pan over a giant patchwork planet stitched from clashing biomes and cities, zero text, zero logos",
-      "background_file": "ep01_scene_013.png",
-      "mood": "epic"
+      "speaker": "STRANGER",
+      "narration": "वो ढाल... सिर्फ़ एक ही आदमी के पास थी। वक्त आ गया है।",
+      "mood": "twist",
+      "music_cue": "silence",
+      "sfx": "riser",
+      "camera": "zoom_in",
+      "impact_flash": false,
+      "particles": "snow",
+      "background_file": "sw_ep01_07_bunker.jpg",
+      "visual_prompt": "Cloaked anime stranger watching silently from shadow gallery with glowing eyes"
     },
     {
-      "chapter_title": "बैटलवर्ल्ड का नक्शा!",
-      "narration": "कहीं जलते रेगिस्तान की सरहद चमकते फ्यूचर शहर से मिलती थी, तो कहीं बर्फीली वादियों के पार पुराने किले।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing golden map lines stitching deserts, futuristic towers, snowy peaks, and dark castles together, zero text, zero logos",
-      "background_file": "ep01_scene_014.png",
-      "mood": "curious"
+      "chapter_title": "आखिरी बगावत",
+      "show_chapter_card": true,
+      "speaker": "NARRATOR",
+      "narration": "उस रात अरीना के नीचे... एक गुप्त लोहे का दरवाज़ा खुला।",
+      "mood": "tense",
+      "music_cue": "tension_pulse",
+      "sfx": "portal",
+      "camera": "pan_right",
+      "impact_flash": false,
+      "particles": "embers",
+      "background_file": "sw_ep01_07_bunker.jpg",
+      "visual_prompt": "Underground anime rebel command bunker lit by glowing crimson holographic maps"
     },
     {
-      "chapter_title": "बैटलवर्ल्ड का नक्शा!",
-      "narration": "सबके ठीक बीचो-बीच आसमान चीरता खड़ा था कैसल डूम — जहाँ हर इलाके का राजा सिर झुकाने आता था।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, colossal gothic obsidian fortress rising at the glowing center of the stitched world, zero text, zero logos",
-      "background_file": "ep01_scene_015.png",
-      "mood": "dramatic"
+      "speaker": "FURY",
+      "narration": "सुनो सब। डूम को लगता है पूरा मल्टीवर्स मर चुका है। पर हम अब भी ज़िंदा हैं।",
+      "mood": "heroic",
+      "music_cue": "rebel_march",
+      "sfx": "boom",
+      "camera": "zoom_in",
+      "impact_flash": true,
+      "particles": "embers",
+      "background_file": "sw_ep01_07_bunker.jpg",
+      "visual_prompt": "Gritty long-coated anime strategist slamming palm onto glowing tactical map table"
     },
     {
-      "chapter_title": "बैटलवर्ल्ड का नक्शा!",
-      "narration": "हर डोमेन में अलग ज़माना, अलग नियम, अलग चेहरे — पर हर गली में एक ही नाम का खौफ था।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, split panels of retro cityscape, neon sci-fi skyline, medieval kingdom, and misty wasteland, zero text, zero logos",
-      "background_file": "ep01_scene_016.png",
-      "mood": "excited"
+      "speaker": "FURY",
+      "narration": "एक साथ लड़ोगे तो मारे जाओगे। तीन टीमें। तीन मिशन। आज रात... बैटलवर्ल्ड की नींव हिला दो।",
+      "mood": "battle",
+      "music_cue": "epic_climax",
+      "sfx": "whoosh",
+      "camera": "pan_left",
+      "impact_flash": false,
+      "particles": "speed_lines",
+      "background_file": "sw_ep01_07_bunker.jpg",
+      "visual_prompt": "Three glowing crimson tactical arrows splitting across stitched anime world hologram"
     },
     {
-      "chapter_title": "बैटलवर्ल्ड का नक्शा!",
-      "narration": "किसी को याद नहीं था कि आसमान कभी नीला हुआ करता था — या आज़ादी किसे कहते हैं।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, giant shadowed cape looming across glowing domain borderlines from the clouds, zero text, zero logos",
-      "background_file": "ep01_scene_017.png",
-      "mood": "epic"
+      "speaker": "NARRATOR",
+      "narration": "तभी कैसल डूम के शाही दरवाज़े खुले... और स्टीव की साँसें थम गईं। सामने वो परिवार खड़ा था जिसे डूम ने छीन लिया था।",
+      "mood": "heartbreak",
+      "music_cue": "sorrow_strings",
+      "sfx": "heartbeat",
+      "camera": "zoom_in",
+      "impact_flash": false,
+      "particles": "snow",
+      "background_file": "sw_ep01_04_reed_kneel.jpg",
+      "visual_prompt": "Massive castle doors opening to reveal a brainwashed royal family glowing under emerald spell"
     },
     {
-      "chapter_title": "बैटलवर्ल्ड का नक्शा!",
-      "narration": "सिवाय उस एक इंसान के — जो आज भी एक खूनी अरीना के बीच खड़ा लड़ रहा था!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dusty colosseum lights bursting open with cheering silhouettes in the stands, zero text, zero logos",
-      "background_file": "ep01_scene_018.png",
-      "mood": "cliffhanger"
+      "speaker": "SUSAN",
+      "narration": "अजनबी... अपने हथियार नीचे रखो। यहाँ भगवान के सिवा किसी का नाम मत लो।",
+      "mood": "whisper",
+      "music_cue": "sorrow_strings",
+      "sfx": "none",
+      "camera": "zoom_out",
+      "impact_flash": false,
+      "particles": "snow",
+      "background_file": "sw_ep01_04_reed_kneel.jpg",
+      "visual_prompt": "Pale anime woman with distant hypnotic eyes stepping beside armored tyrant"
     },
     {
-      "chapter_title": "अरीना में नोमैड!",
-      "narration": "धूल उड़ रही थी, हज़ारों आँखें चीख़ रही थीं — और अरीना के बीचों-बीच एक दाढ़ी वाला योद्धा उतरा: नोमैड!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, anonymous hooded tactical warrior silhouette in worn navy armor stepping into a dusty spotlighted arena, zero text, zero logos",
-      "background_file": "ep01_scene_019.png",
-      "mood": "dramatic"
+      "speaker": "STEVE",
+      "narration": "सूज़न... क्या तुम्हें वाकई कुछ याद नहीं?",
+      "mood": "heartbreak",
+      "music_cue": "silence",
+      "sfx": "heartbeat",
+      "camera": "zoom_in",
+      "impact_flash": false,
+      "particles": "snow",
+      "background_file": "sw_ep01_06_arena.jpg",
+      "visual_prompt": "Heartbroken close-up on tired warrior eyes reflecting emerald castle glow"
     },
     {
-      "chapter_title": "अरीना में नोमैड!",
-      "narration": "वो अपना बेटा खो चुका था — फिर भी हर शाम भीड़ के मनोरंजन के लिए अपनी ढाल पर वार झेलता था।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, battle-scarred glowing energy buckler reflecting orange sparks during an intense kinetic arena duel, zero text, zero logos",
-      "background_file": "ep01_scene_020.png",
-      "mood": "emotional"
+      "speaker": "NARRATOR",
+      "narration": "तभी तूफ़ानी बादल चीरता हुआ... आसमान से एक भारी हथौड़ा धरती पर आ गिरा। पर वो मदद नहीं था... वो मौत का पहला वार था।",
+      "mood": "cliffhanger",
+      "music_cue": "epic_climax",
+      "sfx": "thunder",
+      "camera": "punch_shake",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "background_file": "sw_ep01_01_sky.jpg",
+      "visual_prompt": "Blazing lightning-wrapped metallic war hammer crashing down into cracked obsidian ground"
     },
     {
-      "chapter_title": "अरीना में नोमैड!",
-      "narration": "दर्शकों के लिए वो बस एक अनजान कैदी था — उन्हें पुरानी दुनिया के उस लीडर की कोई याद नहीं थी।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, roaring shadowy stadium crowd waving banners under blazing orange torches, zero text, zero logos",
-      "background_file": "ep01_scene_021.png",
-      "mood": "tense"
+      "speaker": "DOOM",
+      "narration": "बगावत खत्म हुई... अब सिर्फ़ सज़ा बची है।",
+      "mood": "cliffhanger",
+      "music_cue": "silence",
+      "sfx": "boom",
+      "camera": "punch_shake",
+      "impact_flash": true,
+      "particles": "embers",
+      "background_file": "sw_ep01_02_doom_throne.jpg",
+      "visual_prompt": "Final cliffhanger close-up of glowing green eyes beneath shadowed emerald hood"
     },
     {
-      "chapter_title": "अरीना में नोमैड!",
-      "narration": "तभी ऊपर गैलरी में बैठे एक नकाबपोश अजनबी की नज़र उस ढाल पर थम गई — उसकी साँसें रुक गईं!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, sudden close-up of a cloaked stranger in the stands narrowing eyes in recognition, zero text, zero logos",
-      "background_file": "ep01_scene_022.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "अरीना में नोमैड!",
-      "narration": "उस खामोश नज़र ने स्टीव से कह दिया — सिर्फ़ तुम ही नहीं, कुछ लोग आज भी सब कुछ याद रखते हैं!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, silent eye-contact between the arena fighter and hooded watcher with glowing blue sparks, zero text, zero logos",
-      "background_file": "ep01_scene_023.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "अरीना में नोमैड!",
-      "narration": "उस रात अरीना के नीचे एक गुप्त दरवाज़ा खुला — जहाँ बगावत की पहली बैठक शुरू हुई!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, secret metal door opening underground to reveal glowing tactical map table, zero text, zero logos",
-      "background_file": "ep01_scene_024.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "छिपी हुई बगावत!",
-      "narration": "शहर के नीचे एक सीक्रेट बंकर में नक्शे पर लाल लकीरें चमक रही थीं — ये थी आखिरी रेज़िस्टेंस!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dimly lit underground rebel hideout with holographic red lines across a patchwork map, zero text, zero logos",
-      "background_file": "ep01_scene_025.png",
-      "mood": "tense"
-    },
-    {
-      "chapter_title": "छिपी हुई बगावत!",
-      "narration": "दरवाज़ा खुला और कोट पहने एक पुराना कमांडर सामने आया — निक फ्यूरी! स्टीव की आँखों में चमक लौट आई।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, shadowed long-coated strategist silhouette joining hooded warriors around a glowing hologram map, zero text, zero logos",
-      "background_file": "ep01_scene_026.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "छिपी हुई बगावत!",
-      "narration": "कमरे में वो चेहरे भी खड़े थे जो कभी एक-दूसरे की जान के दुश्मन थे — पर आज सबका एक ही लक्ष्य था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, tense standoff of mismatched armored, mystic, and mutant silhouettes around a glowing table, zero text, zero logos",
-      "background_file": "ep01_scene_027.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "छिपी हुई बगावत!",
-      "narration": "टूटी दुनियाओं ने उन सबको एक मेज़ पर ला बिठाया था जिन्हें पुरानी ज़िंदगी ने कभी मिलाया ही नहीं।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, sparks connecting distinct colored energy trails on a cracked compass floor, zero text, zero logos",
-      "background_file": "ep01_scene_028.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "छिपी हुई बगावत!",
-      "narration": "पर रास्ता आसान नहीं था — हर डोमेन के बीच बिजली की दीवारें थीं और हर साया शक से भरा था।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing energy walls slicing a glowing planet map into isolated dark zones, zero text, zero logos",
-      "background_file": "ep01_scene_029.png",
-      "mood": "tense"
-    },
-    {
-      "chapter_title": "छिपी हुई बगावत!",
-      "narration": "फ्यूरी ने तीन तीर नक्शे पर खींचे: हम एक साथ नहीं, अलग-अलग निकलेंगे! पर किसकी तलाश में?।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, three glowing arrows splitting out from the bunker toward distant misty borders, zero text, zero logos",
-      "background_file": "ep01_scene_030.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "तीन खतरनाक मिशन!",
-      "narration": "उस रात तीन अलग टीमें धुएँ की तरह गायब हो गईं — आग, बर्फ़ और चमकते शहरों के पार जाने को!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, three separate glowing travel routes crossing volcanic, frozen, and futuristic cityscapes, zero text, zero logos",
-      "background_file": "ep01_scene_031.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "तीन खतरनाक मिशन!",
-      "narration": "उनका निशाना कोई तलवार नहीं थी — बल्कि वो लड़की जो डूम की तिजोरी में बर्फ़ के अंदर क़ैद थी: वांडा!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, translucent icy vault chamber glowing faintly crimson with a suspended mystic silhouette inside, zero text, zero logos",
-      "background_file": "ep01_scene_032.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "तीन खतरनाक मिशन!",
-      "narration": "क्योंकि हर खौफनाक किले के नीचे एक ऐसी नब्ज़ होती है — जिसे छूते ही पूरा ताज हिल जाता है!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing energy conduit pulsing beneath a massive obsidian castle tower, zero text, zero logos",
-      "background_file": "ep01_scene_033.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "तीन खतरनाक मिशन!",
-      "narration": "एक टीम रेगिस्तान के घात से गुज़री, दूसरी नियॉन गलियों से भागी, और तीसरी जमी गुफाओं में उतरी।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dynamic 3-panel vertical comic split showing desert ambush, neon alley escape, and ice-cave trek, zero text, zero logos",
-      "background_file": "ep01_scene_034.png",
-      "mood": "excited"
-    },
-    {
-      "chapter_title": "तीन खतरनाक मिशन!",
-      "narration": "चारों तरफ़ डूम के पहरेदार थे — पर अब तीनों निशानों के आगे एक ही सुनहरी मंजिल चमक रही थी!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing golden target beacon pulsing above a labyrinth of stitched worlds, zero text, zero logos",
-      "background_file": "ep01_scene_035.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "तीन खतरनाक मिशन!",
-      "narration": "उधर कैसल डूम के शाही दरवाज़े खुले — और सामने वो परिवार खड़ा था जिसे डूम ने छीन लिया था!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, marble court doors swinging open to reveal blue-and-silver suited royal figures, zero text, zero logos",
-      "background_file": "ep01_scene_036.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "ब्रेनवॉश परिवार!",
-      "narration": "कैसल डूम के हरे झंडों के नीचे खड़े चार लोग बिल्कुल किसी पत्थर की मूर्ति जैसे खामोश थे।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, four shadowed heroic figures standing stiffly beneath emerald court banners, zero text, zero logos",
-      "background_file": "ep01_scene_037.png",
-      "mood": "tense"
-    },
-    {
-      "chapter_title": "ब्रेनवॉश परिवार!",
-      "narration": "डूम ने सिर्फ़ दुनिया नहीं जीती थी — उसने रीड का पूरा परिवार, उसकी यादें और उसकी पहचान ही मिटा दी थी!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, ornate dark fantasy throne frame with an armored emperor silhouette beside a mysterious cloaked noble silhouette, zero text, zero logos",
-      "background_file": "ep01_scene_038.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "ब्रेनवॉश परिवार!",
-      "narration": "रीड भरी सभा में डूम की तारीफ़ कर रहा था, और सू हरे शाही गाउन में चुपचाप उसी ठंडे दरबार को घूर रही थी।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, woman in dark emerald-and-silver regal gown glancing sideways in a cold grand hall, zero text, zero logos",
-      "background_file": "ep01_scene_039.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "ब्रेनवॉश परिवार!",
-      "narration": "पर जब डूम ने उसका नाम पुकारा — पल भर के लिए सू की नीली आँखों में किसी पुरानी शाम की रोशनी काँप उठी!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, close-up of her glowing blue eyes suddenly flickering with warm golden flashback light, zero text, zero logos",
-      "background_file": "ep01_scene_040.png",
-      "mood": "emotional"
-    },
-    {
-      "chapter_title": "ब्रेनवॉश परिवार!",
-      "narration": "याददाश्त मिटाई जा सकती है — पर दिल की गवाही कोई जादू हमेशा के लिए नहीं दबा सकता!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, tiny glowing hairline crack spreading across a grand emerald marble emblem, zero text, zero logos",
-      "background_file": "ep01_scene_041.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "ब्रेनवॉश परिवार!",
-      "narration": "तभी दूर तूफ़ानी आसमान से एक भारी हथौड़ा ज़मीन पर आ गिरा — पर वो मदद नहीं, ख़तरा था!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, crackling silver hammer falling into cracked dark stone surrounded by lightning, zero text, zero logos",
-      "background_file": "ep01_scene_042.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "अगला अध्याय",
-      "narration": "आसमान गरज उठा... दूर से गिरता हुआ वो भारी हथौड़ा मदद नहीं, मौत की आहट था। क्या स्टीव इस जाल से बच पाएगा? अगले अध्याय में शुरू होगा असली युद्ध।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, stormy sky splitting open as a glowing metallic war hammer crashes onto fractured stone, emerald lightning cliffhanger, no text",
-      "background_file": "ep01_scene_043.png",
-      "mood": "cliffhanger"
+      "chapter_title": "एपिसोड 2: फाइनल बैटल",
+      "show_chapter_card": true,
+      "speaker": "NARRATOR",
+      "narration": "युद्ध अब शुरू हुआ है। अगला एपिसोड — थॉर की सेना और डूम का पतन — सब्सक्राइब करके अभी जुड़ जाओ।",
+      "mood": "epic",
+      "music_cue": "epic_climax",
+      "sfx": "riser",
+      "camera": "zoom_out",
+      "impact_flash": false,
+      "particles": "embers",
+      "background_file": "sw_ep01_05_doom_balcony.jpg",
+      "visual_prompt": "Epic final wide anime frame pulling back over fracturing golden-emerald multiverse"
     }
   ]
 }
