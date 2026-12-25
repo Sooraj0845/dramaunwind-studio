@@ -377,7 +377,7 @@ def build_director_ass(
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
         f"Style: Caption,{font},{cap_size},&H00FFFFFF,&H0000FFFF,&H0005070C,&HA0000000,-1,0,0,0,100,100,0,0,1,3.8,2.2,2,90,90,{cap_mv},1",
         f"Style: Speaker,{font},24,&H0022E5FF,&H0000FFFF,&H00050A14,&HC8050A14,-1,0,0,0,100,100,3,0,3,8,0,2,90,90,{spk_y},1",
-        f"Style: ChapterTag,{font},26,&H0055E8B8,&H0000FFFF,&H00050A14,&HC0050A14,-1,0,0,0,100,100,4,0,3,9,0,7,84,84,{ch_tag_y},1",
+        f"Style: ChapterTag,{font},26,&H0055E8B8,&H0000FFFF,&H00050A14,&HC0050A14,-1,0,0,0,100,100,0,0,3,9,0,7,84,84,{ch_tag_y},1",
         f"Style: ChapterTitle,{font},52,&H00FFFFFF,&H0000FFFF,&H00050A14,&HC0050A14,-1,0,0,0,100,100,0,0,3,12,0,7,84,84,{ch_title_y},1",
         f"Style: Brand,{font},21,&H55E2E8F0,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,2,0,1,1.5,0,9,60,64,{92 if is_wide else 56},1",
         "",
@@ -413,7 +413,7 @@ def build_director_ass(
         if sc.get("show_chapter_card") and sc.get("chapter_title"):
             k0 = st + 0.08
             k1 = min(st + dur - 0.1, k0 + 3.4)
-            tag = "SECRET WARS • DIRECTOR'S CUT" if sc["index"] == 0 else "अध्याय"
+            tag = "SECRET WARS" if sc["index"] == 0 else "अध्याय"
             lines.append(f"Dialogue: 5,{ass_ts(k0)},{ass_ts(k1)},ChapterTag,,0,0,0,,{{\\fad(180,320)}}{tag}")
             lines.append(f"Dialogue: 5,{ass_ts(k0)},{ass_ts(k1)},ChapterTitle,,0,0,0,,{{\\fad(200,340)}}{sc['chapter_title']}")
 
@@ -625,12 +625,12 @@ def render_episode_video(
         )
 
     size_mb = out_mp4.stat().st_size / (1024 * 1024)
-    print(f"DIRECTOR'S CUT READY: {out_mp4} ({size_mb:.2f} MB)")
+    print(f"ANIME EPISODE READY: {out_mp4} ({size_mb:.2f} MB)")
     return out_mp4
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Render Director's Cut anime MP4.")
+    parser = argparse.ArgumentParser(description="Render 2.5D anime episode MP4.")
     parser.add_argument("--episode", required=True)
     parser.add_argument("--aspect-ratio", choices=["9:16", "16:9"], default=None)
     parser.add_argument("--fps", type=int, default=30)

@@ -1,371 +1,186 @@
 {
   "id": "ep08",
-  "title": "Secret Wars Ep 8: 2015 Battleworld Aur Secret Ship | Hindi Story",
-  "description": "Secret Wars Ep 8: 2015 Battleworld Aur Secret Ship | Hindi Story\n\nSecret Wars full cinematic Hindi movie narration by DramaUnwind Studio.\nDisclaimer: Unofficial fan-story / comic-lore adaptation created with AI-assisted visuals & voiceover.\n\n#SecretWars #GodEmperorDoom #MarvelHindi #HindiStory #DramaUnwindStudio",
+  "title": "Secret Wars Ep 8: 2015 Battleworld Aur Secret Ship | Hindi Anime Movie",
+  "series_badge": "SECRET WARS • EP 8",
+  "voiceover_file": "assets/voiceovers/ep08_vo.mp3",
+  "thumbnail": {
+    "background_file": "sw_ep08_01_white_void_doom.jpg",
+    "kicker": "SECRET WARS",
+    "headline": "I AM DOOM",
+    "subline": "HINDI ANIME MOVIE",
+    "badge": "EP 8",
+    "accent": "#10B981"
+  },
+  "description": "Secret Wars Ep 8: 2015 Battleworld Aur Secret Ship | Hindi Anime Movie\n\nकोई तारा नहीं। कोई समय नहीं। बस अनंत सफेदी — मैं डूम हूँ! लाइफ राफ्ट का टूटना, गॉड एम्परर डूम का नया बैटलवर्ल्ड, थॉर कॉर्प्स, द शील्ड, गुप्त जहाज़ का खुलना और शेरिफ़ स्ट्रेंज का आख़िरी पल!\n\nDisclaimer: Original unofficial fan-story adaptation by DramaUnwind Studio (AI-assisted visuals & voiceover).\n\n#SecretWars #GodEmperorDoom #Battleworld2015 #DoctorStrange #HindiAnime #MarvelHindi #DramaUnwindStudio",
   "tags": [
     "Secret Wars",
-    "Secret Wars Hindi",
+    "Secret Wars Ep 8",
+    "Secret Wars 2015 Hindi",
     "God Emperor Doom",
-    "Avengers Secret Wars 2027",
-    "Hindi Movie Story",
+    "Sheriff Strange",
+    "Life Raft Battleworld",
+    "Hindi Anime Story",
     "DramaUnwind Studio"
   ],
   "aspect_ratio": "16:9",
   "voice": "hi-IN-MadhurNeural",
-  "voice_rate": "-4%",
-  "voice_pitch": "-5Hz",
   "style": "anime-3d",
   "category_id": "24",
+  "whisper_prompt": "सीक्रेट वॉर्स, मैं डूम हूँ, रीड रिचर्ड्स, द मेकर, लाइफ राफ्ट, मैनिफोल्ड, बैटलवर्ल्ड, थॉर कॉर्प्स, द शील्ड, पीटर पार्कर, माइल्स मोरालेस, ब्लैक पैंथर, कैप्टन मार्वल, शेरिफ़ डॉक्टर स्ट्रेंज, साइक्लोप्स।",
   "scenes": [
     {
-      "chapter_title": "प्रारंभ (Cold Open)",
-      "narration": "कोई तारा नहीं। कोई समय नहीं। बस अनंत सफेदी... और उस सन्नाटे के बीच एक ही आवाज़ गूँजी — मैं डूम हूँ।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, infinite white cosmic void parting to reveal a metallic silver mask glowing emerald, no text",
-      "background_file": "ep08_scene_000.png",
-      "mood": "epic"
+      "chapter_title": "मैं डूम हूँ",
+      "show_chapter_card": true,
+      "mood": "ominous",
+      "music_cue": "silence",
+      "sfx": "boom",
+      "camera": "zoom_in",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "snow",
+      "vfx": "flicker",
+      "weight": 1.0,
+      "background_file": "sw_ep08_01_white_void_doom.jpg"
     },
     {
-      "chapter_title": "सब कुछ ख़त्म!",
-      "narration": "मई 2015 में आई Secret Wars #1 की शुरुआत ही दुनिया के सबसे भयानक अंत से हुई!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, shattering golden skies above falling debris as two cities tear open, zero text, zero logos",
-      "background_file": "ep08_scene_001.png",
-      "mood": "shock"
+      "mood": "epic",
+      "music_cue": "dark_drone",
+      "sfx": "metal_clang",
+      "camera": "zoom_in",
+      "focus_crop": "tight_center",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "glitch",
+      "weight": 0.85,
+      "background_file": "sw_ep08_01_white_void_doom.jpg"
     },
     {
-      "chapter_title": "सब कुछ ख़त्म!",
-      "narration": "अर्थ-616 और अर्थ-1610 टकरा रहे थे और हीरोज़ आखिरी साँस तक एक-दूसरे से लड़ते रहे!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, silhouetted explosions tearing across collapsing futuristic suspension bridge, zero text, zero logos",
-      "background_file": "ep08_scene_002.png",
-      "mood": "intense"
+      "chapter_title": "टूटी हुई लाइफ राफ्ट",
+      "show_chapter_card": true,
+      "mood": "shock",
+      "music_cue": "tension_pulse",
+      "sfx": "portal",
+      "camera": "punch_shake",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "vfx": "lightning",
+      "weight": 1.0,
+      "background_file": "sw_ep08_02_life_raft_escape.jpg"
     },
     {
-      "chapter_title": "सब कुछ ख़त्म!",
-      "narration": "इस एक लड़ाई की कीमत अविश्वसनीय थी — ब्लैक बोल्ट, रॉकेट रैकून, ग्रूट, ब्लैक विडो, स्पाइडर-वुमन और बीस्ट सब मारे गए!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, somber quick flashing silhouettes fading gently into glowing crimson dust, zero text, zero logos",
-      "background_file": "ep08_scene_003.png",
-      "mood": "emotional"
+      "mood": "heartbreak",
+      "music_cue": "sorrow_strings",
+      "sfx": "glass_shatter",
+      "camera": "zoom_out",
+      "focus_crop": "right_third",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "glitch",
+      "weight": 0.9,
+      "background_file": "sw_ep08_02_life_raft_escape.jpg"
     },
     {
-      "chapter_title": "सब कुछ ख़त्म!",
-      "narration": "यहाँ तक कि स्टार्क टावर भी देखते ही देखते राख बन गया।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, iconic sleek glass tower crumbling into blazing smoke amid falling ash, zero text, zero logos",
-      "background_file": "ep08_scene_004.png",
-      "mood": "shock"
+      "chapter_title": "गॉड एम्परर का साम्राज्य",
+      "show_chapter_card": true,
+      "mood": "epic",
+      "music_cue": "rebel_march",
+      "sfx": "thunder",
+      "camera": "pan_right",
+      "focus_crop": "full",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "flicker",
+      "weight": 1.0,
+      "background_file": "sw_ep08_03_the_shield_wall.jpg"
     },
     {
-      "chapter_title": "सब कुछ ख़त्म!",
-      "narration": "और एक डार्क कॉमिक मोड़: किंगपिन विलेन्स की एंड-ऑफ-द-वर्ल्ड पार्टी कर रहा था, तभी पनिशर ने घुसकर सबको ढेर कर दिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, moody doorway silhouette of a trench-coated vigilante interrupting shadowed skyline lounge, zero text, zero logos",
-      "background_file": "ep08_scene_005.png",
-      "mood": "intense"
+      "mood": "ominous",
+      "music_cue": "dark_drone",
+      "sfx": "crowd_roar",
+      "camera": "zoom_in",
+      "focus_crop": "left_third",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "rain",
+      "weight": 0.9,
+      "background_file": "sw_ep08_03_the_shield_wall.jpg"
     },
     {
-      "chapter_title": "सब कुछ ख़त्म!",
-      "narration": "तभी वक्त खरीदने के लिए एक हीरो खुद कॉस्मिक देवता बन गया! आगे चलकर साइक्लॉप्स और फीनिक्स!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, blazing golden firebird wings unfurling brightly above chaotic urban clouds, zero text, zero logos",
-      "background_file": "ep08_scene_006.png",
-      "mood": "cliffhanger"
+      "chapter_title": "गुप्त जहाज़ खुल गया",
+      "show_chapter_card": true,
+      "mood": "tense",
+      "music_cue": "tension_pulse",
+      "sfx": "portal",
+      "camera": "pan_left",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "snow",
+      "vfx": "flicker",
+      "weight": 1.0,
+      "background_file": "sw_ep08_04_secret_ship_hatch.jpg"
     },
     {
-      "chapter_title": "आखिरी निकासी!",
-      "narration": "टक्कर के दौरान द मेकर ने एक डूम्सडे हथियार और 'चिल्ड्रन ऑफ़ टुमारो' की सेना धरती पर भेज दी।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, sleek terrifying metallic white future soldiers swarming down from crimson sky, zero text, zero logos",
-      "background_file": "ep08_scene_007.png",
-      "mood": "tense"
+      "mood": "heroic",
+      "music_cue": "rebel_march",
+      "sfx": "whoosh",
+      "camera": "zoom_in",
+      "focus_crop": "upper_center",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "none",
+      "weight": 0.9,
+      "background_file": "sw_ep08_04_secret_ship_hatch.jpg"
     },
     {
-      "chapter_title": "आखिरी निकासी!",
-      "narration": "सब कुछ खत्म होते देख साइक्लॉप्स ने फीनिक्स फोर्स को खुद में मिला लिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, mutant leader silhouette erupting cleanly in monumental blazing golden firebird wings, zero text, zero logos",
-      "background_file": "ep08_scene_008.png",
-      "mood": "epic"
+      "mood": "dramatic",
+      "music_cue": "tension_pulse",
+      "sfx": "heartbeat",
+      "camera": "zoom_in",
+      "focus_crop": "full",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "flicker",
+      "weight": 0.95,
+      "background_file": "sw_ep08_05_sheriff_strange.jpg"
     },
     {
-      "chapter_title": "आखिरी निकासी!",
-      "narration": "उसने पल भर में उन हमलावरों को भस्म कर डाला और खुद भी सुरक्षित टेलीपोर्ट हो गया।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, radiant solar flame sweeping enemy swarm away into pure golden dust, zero text, zero logos",
-      "background_file": "ep08_scene_009.png",
-      "mood": "excited"
+      "mood": "twist",
+      "music_cue": "sorrow_strings",
+      "sfx": "riser",
+      "camera": "zoom_out",
+      "focus_crop": "tight_center",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "rain",
+      "weight": 0.85,
+      "background_file": "sw_ep08_05_sheriff_strange.jpg"
     },
     {
-      "chapter_title": "आखिरी निकासी!",
-      "narration": "उसी पल मैनिफोल्ड ने बचे हुए खास हीरोज़ को पोर्टल्स से सीधे लाइफ राफ्ट में भेजना शुरू किया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dozens of swirling blue energy portals flickering swiftly inside white ark hangar, zero text, zero logos",
-      "background_file": "ep08_scene_010.png",
-      "mood": "tense"
+      "chapter_title": "स्ट्रेंज का अंत — बगावत शुरू",
+      "show_chapter_card": true,
+      "mood": "heartbreak",
+      "music_cue": "epic_climax",
+      "sfx": "boom",
+      "camera": "punch_shake",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "vfx": "lightning",
+      "weight": 1.1,
+      "background_file": "sw_ep08_06_doom_kills_strange.jpg"
     },
     {
-      "chapter_title": "आखिरी निकासी!",
-      "narration": "ये पूरे मार्वल यूनिवर्स की सबसे आखिरी, दिल दहला देने वाली निकासी थी।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, bright urgent alarm lights flashing as final silhouettes dash through closing doors, zero text, zero logos",
-      "background_file": "ep08_scene_011.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "आखिरी निकासी!",
-      "narration": "पर तभी सबसे बड़ा हादसा हुआ — वो लाइफ राफ्ट बीच में से टूट गई!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, catastrophic bright metallic seam cracking cleanly down the soaring white spaceship, zero text, zero logos",
-      "background_file": "ep08_scene_012.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "टूटा हुआ जहाज़!",
-      "narration": "मिस्टर फैंटास्टिक और ब्लैक पैंथर अपनी लाइफ राफ्ट को सीधे दो ब्रह्मांडों के टकराव के बीच ले गए।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, sleek white ark soaring bravely into blinding turbulent fissure between two worlds, zero text, zero logos",
-      "background_file": "ep08_scene_013.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "टूटा हुआ जहाज़!",
-      "narration": "तभी एक खौफनाक क्रैक आया और जहाज़ दो हिस्सों में टूटकर अलग हो गया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, massive metal tear ripping white hull apart amid cascading sparks and suction, zero text, zero logos",
-      "background_file": "ep08_scene_014.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "टूटा हुआ जहाज़!",
-      "narration": "उस दूसरे हिस्से में सू, द थिंग और फ्यूचर फाउंडेशन के लगभग सारे बच्चे फँसे हुए थे!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, desperate silhouettes reaching faintly through shattering glass cockpit window, zero text, zero logos",
-      "background_file": "ep08_scene_015.png",
-      "mood": "emotional"
-    },
-    {
-      "chapter_title": "टूटा हुआ जहाज़!",
-      "narration": "रीड हाथ बढ़ाकर भी उन तक नहीं पहुँच पाया — आँखों के सामने सब कुछ सफेद रोशनी में मिट गया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, elongated outstretched silhouette fading heartbreakingly into stark white flash, zero text, zero logos",
-      "background_file": "ep08_scene_016.png",
-      "mood": "emotional"
-    },
-    {
-      "chapter_title": "टूटा हुआ जहाज़!",
-      "narration": "दोनों पृथ्वियाँ टकरा गईं... और पूरे ब्रह्मांड में सिर्फ़ एक अनंत सफेदी छा गई!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, pure silent stark white void holding nothing but soft fading dust, zero text, zero logos",
-      "background_file": "ep08_scene_017.png",
-      "mood": "somber"
-    },
-    {
-      "chapter_title": "टूटा हुआ जहाज़!",
-      "narration": "पर उस सफेदी के बीच एक चीज़ उभरकर आई — डॉक्टर डूम का मास्क!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, gleaming metallic green-hooded mask emerging sharp and regal out of stark white, zero text, zero logos",
-      "background_file": "ep08_scene_018.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "भगवान डूम की दुनिया!",
-      "narration": "इश्यू #2 की शुरुआत एक बिल्कुल नए बैटलवर्ल्ड से होती है — थॉर कॉर्प्स के एक नए रंगरूट की नज़र से!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, young thunder rookie gazing awe-struck across soaring golden citadel sky, zero text, zero logos",
-      "background_file": "ep08_scene_019.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "भगवान डूम की दुनिया!",
-      "narration": "पूरे ग्रह पर कानून संभालने वाली पुलिस दर्जनों अलग-अलग थॉर वैरिएंट्स की बनी थी।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, disciplined phalanx of armored hammer-wielding sky wardens drifting through sunlight, zero text, zero logos",
-      "background_file": "ep08_scene_020.png",
-      "mood": "excited"
-    },
-    {
-      "chapter_title": "भगवान डूम की दुनिया!",
-      "narration": "उनका मानना था कि गॉड एम्परर डूम ने ही इस धरती और पूरे ब्रह्मांड की रचना की है!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, majestic glowing obsidian throne carved into the roots of a colossal glowing World Tree, zero text, zero logos",
-      "background_file": "ep08_scene_021.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "भगवान डूम की दुनिया!",
-      "narration": "कैसल डूम उसी विशाल वर्ल्ड ट्री पर खड़ा था जहाँ से डूम हर इलाके पर नज़र रखता था।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, epic vertical shot looking up luminous green branches toward towering gothic fortress, zero text, zero logos",
-      "background_file": "ep08_scene_022.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "भगवान डूम की दुनिया!",
-      "narration": "हीरोज़ का पुराना यूनिवर्स अब कहीं नहीं था — कोई याद भी नहीं रखता था कि पहले क्या था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, misty forgotten banners drifting quietly across sunlit marble halls, zero text, zero logos",
-      "background_file": "ep08_scene_023.png",
-      "mood": "somber"
-    },
-    {
-      "chapter_title": "भगवान डूम की दुनिया!",
-      "narration": "पर आखिर ये विशाल बैटलवर्ल्ड बँटा कैसे था?।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, fiery glowing sun blazing above a colossal stone fortress wall encircling wastelands, zero text, zero logos",
-      "background_file": "ep08_scene_024.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "सूरज, चाँद और दीवार!",
-      "narration": "बैटलवर्ल्ड अलग-अलग डोमेन्स में बँटा था — हर डोमेन किसी मरे हुए यूनिवर्स का आखिरी टुकड़ा!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, intricate circular patchwork fantasy map with distinct glowing colored kingdoms, zero text, zero logos",
-      "background_file": "ep08_scene_025.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "सूरज, चाँद और दीवार!",
-      "narration": "हर इलाके पर एक 'बैरन' डूम की इजाज़त से राज़ करता था, और थॉर कॉर्प्स कानून लागू कराते थे।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, crowned armored lords kneeling below bright hovering thunder-warden silhouettes, zero text, zero logos",
-      "background_file": "ep08_scene_026.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "सूरज, चाँद और दीवार!",
-      "narration": "तीन इलाके सबसे भयानक थे: ज़ॉम्बी वाला डेडलैंड्स, अल्ट्रॉन वाला परफेक्शन और एनाइहिलेशन वेव!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dark eerie triptych of shadowy zombies, red-eyed chrome drones, and cosmic insect swarm, zero text, zero logos",
-      "background_file": "ep08_scene_027.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "सूरज, चाँद और दीवार!",
-      "narration": "उन खौफनाक खतरों को रोकने के लिए खड़ी थी एक महा-दीवार — 'द शील्ड'!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, colossal towering rocky bronze wall dividing lush bright cities from burning wastelands, zero text, zero logos",
-      "background_file": "ep08_scene_028.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "सूरज, चाँद और दीवार!",
-      "narration": "और सबसे दिमाग़ घुमा देने वाला सच: यहाँ का सूरज खुद ह्यूमन टॉर्च था, और चाँद था नोव्हेयर!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, blazing smiling flame aura orb hovering bright in daytime sky beside skeletal floating moon, zero text, zero logos",
-      "background_file": "ep08_scene_029.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "सूरज, चाँद और दीवार!",
-      "narration": "जो डूम का कानून तोड़ता, उसका अंजाम सीधा शील्ड था!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, shackled dark silhouette teetering ominously over the edge of the giant wall, zero text, zero logos",
-      "background_file": "ep08_scene_030.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "डूम की अदालत!",
-      "narration": "गॉड एम्परर डूम ने बैरन मिस्टर सिनिस्टर को बगावत की साज़िश के इल्ज़ाम में दरबार में घसीट लिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, pale cape-wearing schemer kneeling proudly inside towering dark green marble court, zero text, zero logos",
-      "background_file": "ep08_scene_031.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "डूम की अदालत!",
-      "narration": "सिनिस्टर ने अपने ऊपर इल्ज़ाम लगाने वाले ब्रायन ब्रैडॉक से सीधी तलवारबाज़ी चुन ली — और जीत गया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, swift flashing blade duel sparking brilliantly across circular polished floor, zero text, zero logos",
-      "background_file": "ep08_scene_032.png",
-      "mood": "intense"
-    },
-    {
-      "chapter_title": "डूम की अदालत!",
-      "narration": "आखिरकार जान लेने वाला वार करने ही वाला था कि खुद डूम ने हाथ उठाकर रुकवा दिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, silent imposing metal-masked hand raising smoothly with crackling emerald hush, zero text, zero logos",
-      "background_file": "ep08_scene_033.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "डूम की अदालत!",
-      "narration": "अपने भाई को बचाने के लिए बैरन जेम्स ब्रैडॉक ने सारा गुनाह अपने सिर पर ले लिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, brave kneeling noble lowering head calmly beneath cold royal glare, zero text, zero logos",
-      "background_file": "ep08_scene_034.png",
-      "mood": "emotional"
-    },
-    {
-      "chapter_title": "डूम की अदालत!",
-      "narration": "डूम ने तुरंत सज़ा सुनाई — शील्ड से नीचे फेंको! वो सीधा डेडलैंड्स कूदा और ज़ॉम्बीज़ से लड़ता मारा गया।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, lone heroic silhouette leaping fearlessly from massive wall into misty zombie canyon, zero text, zero logos",
-      "background_file": "ep08_scene_035.png",
-      "mood": "emotional"
-    },
-    {
-      "chapter_title": "डूम की अदालत!",
-      "narration": "तभी एक भूकंप ने ज़मीन के नीचे से वो जहाज़ निकाल दिया जिसे होना ही नहीं चाहिए था!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, cracking canyon earth unveiling gleaming hidden obsidian spaceship hatch, zero text, zero logos",
-      "background_file": "ep08_scene_036.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "दूसरा लाइफ राफ्ट!",
-      "narration": "यूटोपोलिस इलाके में एक तेज़ भूकंप से ज़मीन फटी और निकली एक अजीब, पुरानी धातु की संरचना!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, deep sunlit archaeological fissure revealing sleek metallic ancient ark hull, zero text, zero logos",
-      "background_file": "ep08_scene_037.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "दूसरा लाइफ राफ्ट!",
-      "narration": "ये असल में पुराने मल्टीवर्स की अर्थ-1610 वाली दूसरी लाइफ राफ्ट थी — जो इस ग्रह से भी पुरानी थी!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing golden scan rings hovering around enigmatic obsidian seal doors, zero text, zero logos",
-      "background_file": "ep08_scene_038.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "दूसरा लाइफ राफ्ट!",
-      "narration": "शेरिफ़ स्ट्रेंज ने तुरंत थॉर कॉर्प्स लगाकर उस पूरे इलाके को सील कर दिया।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, crimson-cloaked sheriff commanding hovering armored thunder wardens over pit, zero text, zero logos",
-      "background_file": "ep08_scene_039.png",
-      "mood": "tense"
-    },
-    {
-      "chapter_title": "दूसरा लाइफ राफ्ट!",
-      "narration": "पर एक मोलॉइड खुदाई करने वाले ने गलती से दरवाज़ा खोल दिया — और अंदर से निकली मौत!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, heavy hatch hissing open into blinding violet smoke as projectile flies out, zero text, zero logos",
-      "background_file": "ep08_scene_040.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "दूसरा लाइफ राफ्ट!",
-      "narration": "ओल्ड थॉर मारा गया — और धुएँ में से कदम रखते हुए बाहर निकले थानोस, कबाल और द मेकर!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, towering grinning purple titan silhouette stepping confidently past fallen hammer, zero text, zero logos",
-      "background_file": "ep08_scene_041.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "दूसरा लाइफ राफ्ट!",
-      "narration": "थानोस अब डूम की ही दुनिया में आ पहुँचा था! उधर स्ट्रेंज ने एक और बड़ा राज़ खोला।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, hidden emerald island glowing quietly beneath a swirling mystic dome, zero text, zero logos",
-      "background_file": "ep08_scene_042.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "स्ट्रेंज का बड़ा राज़!",
-      "narration": "थानोस के जहाज़ पर चुपके से चढ़ आया था माइल्स मोरालेस — अल्टीमेट स्पाइडर-मैन!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, agile black-and-red web-crawler clinging silently inside dark alien vents, zero text, zero logos",
-      "background_file": "ep08_scene_043.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "स्ट्रेंज का बड़ा राज़!",
-      "narration": "शेरिफ़ स्ट्रेंज ने उसे इशारा कर सुरक्षित बाहर निकाला और अपने गुप्त टापू आइल ऑफ़ अगामोटो ले गया।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing misty golden floating sanctuary rising quietly amid twilight sea, zero text, zero logos",
-      "background_file": "ep08_scene_044.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "स्ट्रेंज का बड़ा राज़!",
-      "narration": "वहीं उसने माइल्स को पूरा बैटलवर्ल्ड समझाया — और दिखाया 8 साल पहले मिला दूसरा लाइफ राफ्ट!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, shimmering white Earth-616 stasis pod unlocking smoothly beneath golden runes, zero text, zero logos",
-      "background_file": "ep08_scene_045.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "स्ट्रेंज का बड़ा राज़!",
-      "narration": "नींद से जागे रीड रिचर्ड्स, ब्लैक पैंथर और अर्थ-616 के बाकी बचे हुए हीरोज़!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, stunned shadowed heroes emerging steadily into luminous floating sanctuary light, zero text, zero logos",
-      "background_file": "ep08_scene_046.png",
-      "mood": "excited"
-    },
-    {
-      "chapter_title": "स्ट्रेंज का बड़ा राज़!",
-      "narration": "स्ट्रेंज ने भारी मन से सबको बताया — तुम्हारी दुनिया नहीं रही, और डूम ने ही जो बचा उसे थाम लिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, somber mystic standing silently before grieving disbelief across heroic faces, zero text, zero logos",
-      "background_file": "ep08_scene_047.png",
-      "mood": "emotional"
-    },
-    {
-      "chapter_title": "स्ट्रेंज का बड़ा राज़!",
-      "narration": "पर जैसे ही ये हीरोज़ डूम के सामने आए — पहले फीनिक्स मरा, फिर खुद स्ट्रेंज!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, emerald flame reflecting coldly off furious metallic mask above kneeling heroes, zero text, zero logos",
-      "background_file": "ep08_scene_048.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "अगला अध्याय",
-      "narration": "ज़मीन के नीचे से निकला वो जहाज़, और स्ट्रेंज का छिपा राज़... अब डूम का सबसे बड़ा दुश्मन उसी की दुनिया में था।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cracked earth opening around a buried futuristic silver life-raft glowing faint blue, no text",
-      "background_file": "ep08_scene_049.png",
-      "mood": "cliffhanger"
+      "mood": "cliffhanger",
+      "music_cue": "silence",
+      "sfx": "riser",
+      "camera": "zoom_in",
+      "focus_crop": "right_third",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "glitch",
+      "weight": 0.95,
+      "background_file": "sw_ep08_06_doom_kills_strange.jpg"
     }
   ]
 }

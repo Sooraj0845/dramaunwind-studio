@@ -1,329 +1,200 @@
 {
   "id": "ep03",
-  "title": "Secret Wars Ep 3: 1984 — Jis Raat Saare Heroes Gayab Hue | Hindi Story",
-  "description": "Secret Wars Ep 3: 1984 — Jis Raat Saare Heroes Gayab Hue | Hindi Story\n\nSecret Wars full cinematic Hindi movie narration by DramaUnwind Studio.\nDisclaimer: Unofficial fan-story / comic-lore adaptation created with AI-assisted visuals & voiceover.\n\n#SecretWars #GodEmperorDoom #MarvelHindi #HindiStory #DramaUnwindStudio",
+  "title": "Secret Wars Ep 3: 1984 — Jis Raat Saare Heroes Gayab Hue | Hindi Anime Movie",
+  "series_badge": "SECRET WARS • EP 3",
+  "voiceover_file": "assets/voiceovers/ep03_vo.mp3",
+  "thumbnail": {
+    "background_file": "sw_ep03_06_doom_galactus_clash.jpg",
+    "kicker": "SECRET WARS",
+    "headline": "1984 ORIGIN",
+    "subline": "HINDI ANIME MOVIE",
+    "badge": "EP 3",
+    "accent": "#38BDF8"
+  },
+  "description": "Secret Wars Ep 3: 1984 — Jis Raat Saare Heroes Gayab Hue | Hindi Anime Movie\n\nअप्रैल 1984... न्यूयॉर्क के सेंट्रल पार्क में रात अचानक दिन जैसी सफ़ेद हो गई। एक ही पल में धरती के सबसे ताक़तवर योद्धा बैटलवर्ल्ड पहुँच गए — जहाँ द बियॉन्डर ने दो महा-सेनाओं को आमने-सामने खड़ा कर दिया!\n\nDisclaimer: Original unofficial fan-story adaptation by DramaUnwind Studio (AI-assisted visuals & voiceover).\n\n#SecretWars #Battleworld #TheBeyonder #HindiAnime #MarvelHindi #DramaUnwindStudio",
   "tags": [
     "Secret Wars",
+    "Secret Wars Ep 3",
     "Secret Wars Hindi",
-    "God Emperor Doom",
-    "Avengers Secret Wars 2027",
-    "Hindi Movie Story",
+    "Battleworld 1984",
+    "The Beyonder Hindi",
+    "Galactus vs Doom",
+    "Hindi Anime Story",
     "DramaUnwind Studio"
   ],
   "aspect_ratio": "16:9",
   "voice": "hi-IN-MadhurNeural",
-  "voice_rate": "-4%",
-  "voice_pitch": "-5Hz",
   "style": "anime-3d",
   "category_id": "24",
+  "whisper_prompt": "सीक्रेट वॉर्स, अप्रैल 1984, सेंट्रल पार्क, बैटलवर्ल्ड, द बियॉन्डर, अवेंजर्स, एक्स-मेन, कैप्टन अमेरिका, आयरन मैन, थॉर, हल्क, स्पाइडर-मैन, डॉक्टर डूम, मैगनीटो, मॉलिक्यूल मैन, डॉक ऑक, क्लॉ, गैलैक्टस।",
   "scenes": [
     {
-      "chapter_title": "प्रारंभ (Cold Open)",
-      "narration": "अप्रैल 1984... न्यूयॉर्क के सेंट्रल पार्क में रात अचानक दिन जैसी सफेद हो गई। एक पल में धरती के सबसे ताकतवर योद्धा एक अनजान ग्रह पर पहुँच गए।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, 1980s city park blasted by towering white-cyan teleportation beam pulling silhouettes upward, no text",
-      "background_file": "ep03_scene_000.png",
-      "mood": "epic"
+      "chapter_title": "1984 — जिस रात सब गायब हुए",
+      "show_chapter_card": true,
+      "mood": "shock",
+      "music_cue": "dark_drone",
+      "sfx": "thunder",
+      "camera": "punch_shake",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "vfx": "lightning",
+      "weight": 1.1,
+      "background_file": "sw_ep03_01_central_park_flash.jpg"
     },
     {
-      "chapter_title": "खिलौनों का विज्ञापन!",
-      "narration": "यकीन नहीं होगा, पर मार्वल का सबसे बड़ा क्रॉसओवर किसी फिल्म से नहीं — 1984 के एक टॉय ऐड से शुरू हुआ था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, retro 1980s glowing neon drawing desk with colorful superhero action-figure silhouettes, zero text, zero logos",
-      "background_file": "ep03_scene_001.png",
-      "mood": "shock"
+      "mood": "tense",
+      "music_cue": "dark_drone",
+      "sfx": "whoosh",
+      "camera": "zoom_in",
+      "focus_crop": "tight_center",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "flicker",
+      "weight": 0.9,
+      "background_file": "sw_ep03_01_central_park_flash.jpg"
     },
     {
-      "chapter_title": "खिलौनों का विज्ञापन!",
-      "narration": "टॉय कंपनी मैटेल को अपने एक्शन फिगर्स बेचने थे, तो मार्वल के एडिटर जिम शूटर ने 12 इश्यू की कहानी लिख डाली!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, vintage ink pen sketching dramatic dynamic comic explosion panels on bright grid paper, zero text, zero logos",
-      "background_file": "ep03_scene_002.png",
-      "mood": "curious"
+      "chapter_title": "बैटलवर्ल्ड और द बियॉन्डर",
+      "show_chapter_card": true,
+      "mood": "epic",
+      "music_cue": "tension_pulse",
+      "sfx": "portal",
+      "camera": "pan_right",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "embers",
+      "vfx": "glitch",
+      "weight": 1.1,
+      "background_file": "sw_ep03_02_beyonder_rift.jpg"
     },
     {
-      "chapter_title": "खिलौनों का विज्ञापन!",
-      "narration": "पहले इसका नाम 'कॉस्मिक चैंपियंस' था — पर बच्चों के सर्वे में 'सीक्रेट' और 'वॉर्स' शब्द सबसे सुपरहिट निकले!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, retro typography banner crossing out 'Cosmic Champions' and glowing gold 'Secret Wars' feel, zero text, zero logos",
-      "background_file": "ep03_scene_003.png",
-      "mood": "excited"
+      "mood": "ominous",
+      "music_cue": "silence",
+      "sfx": "riser",
+      "camera": "zoom_in",
+      "focus_crop": "upper_center",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "lightning",
+      "weight": 1.0,
+      "background_file": "sw_ep03_02_beyonder_rift.jpg"
     },
     {
-      "chapter_title": "खिलौनों का विज्ञापन!",
-      "narration": "मैटेल ने तो कहानी में भी बदलाव करवाए — नए किले, गाड़ियाँ और आयरन मैन व डूम का ज़्यादा हाई-टेक आर्मर!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, blueprints of futuristic armored helmets, flying shuttles, and a towering steel fortress, zero text, zero logos",
-      "background_file": "ep03_scene_004.png",
-      "mood": "curious"
+      "chapter_title": "दो महा-सेनाएँ आमने-सामने",
+      "show_chapter_card": true,
+      "mood": "heroic",
+      "music_cue": "rebel_march",
+      "sfx": "crowd_roar",
+      "camera": "pan_left",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "embers",
+      "vfx": "none",
+      "weight": 1.0,
+      "background_file": "sw_ep03_03_heroes_army.jpg"
     },
     {
-      "chapter_title": "खिलौनों का विज्ञापन!",
-      "narration": "माइक ज़ेक की शानदार आर्ट ने इस विज्ञापन को कॉमिक इतिहास की सबसे बड़ी बेस्टसेलर बना दिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dramatic pop-art halftone starburst surrounding silhouetted comic heroes, zero text, zero logos",
-      "background_file": "ep03_scene_005.png",
-      "mood": "epic"
+      "mood": "heroic",
+      "music_cue": "rebel_march",
+      "sfx": "metal_clang",
+      "camera": "zoom_in",
+      "focus_crop": "right_third",
+      "impact_flash": false,
+      "particles": "speed_lines",
+      "vfx": "flicker",
+      "weight": 0.9,
+      "background_file": "sw_ep03_03_heroes_army.jpg"
     },
     {
-      "chapter_title": "खिलौनों का विज्ञापन!",
-      "narration": "पर सबसे बड़ा सवाल — एक ही रात में सारे हीरोज़ अचानक गायब कहाँ हो गए?।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, empty starry city park shimmering with a blinding vertical teleport beam, zero text, zero logos",
-      "background_file": "ep03_scene_006.png",
-      "mood": "cliffhanger"
+      "mood": "ominous",
+      "music_cue": "dark_drone",
+      "sfx": "boom",
+      "camera": "pan_right",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "embers",
+      "vfx": "flicker",
+      "weight": 1.0,
+      "background_file": "sw_ep03_04_villains_convoy.jpg"
     },
     {
-      "chapter_title": "जिस दिन हीरोज़ गायब हुए!",
-      "narration": "अप्रैल 1984 की कॉमिक्स पढ़ रहे फैन्स अचानक चौंक गए — बीच कहानी से सारे हीरोज़ हवा हो गए!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, retro 1980s city skyline at twilight as shimmering white energy rings flash overhead, zero text, zero logos",
-      "background_file": "ep03_scene_007.png",
-      "mood": "shock"
+      "mood": "tense",
+      "music_cue": "tension_pulse",
+      "sfx": "whoosh",
+      "camera": "zoom_in",
+      "focus_crop": "left_third",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "glitch",
+      "weight": 0.9,
+      "background_file": "sw_ep03_04_villains_convoy.jpg"
     },
     {
-      "chapter_title": "जिस दिन हीरोज़ गायब हुए!",
-      "narration": "न्यूयॉर्क के सेंट्रल पार्क में एक अजीब एलियन अरीना उभरा जिसने हर बड़े किरदार को अपने अंदर खींच लिया।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing circular alien monolith floating above dark trees pulling streaks of light upward, zero text, zero logos",
-      "background_file": "ep03_scene_008.png",
-      "mood": "dramatic"
+      "chapter_title": "आसमान में गैलैक्टस",
+      "show_chapter_card": true,
+      "mood": "dramatic",
+      "music_cue": "dark_drone",
+      "sfx": "boom",
+      "camera": "zoom_out",
+      "focus_crop": "full",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "rain",
+      "weight": 1.0,
+      "background_file": "sw_ep03_05_galactus_shadow.jpg"
     },
     {
-      "chapter_title": "जिस दिन हीरोज़ गायब हुए!",
-      "narration": "अवेंजर्स, एक्स-मेन, फैंटास्टिक फोर और स्पाइडर-मैन — एक झटके में सब धरती से लापता!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, empty colored costume outlines fading upward into starlight inside a misty park, zero text, zero logos",
-      "background_file": "ep03_scene_009.png",
-      "mood": "tense"
+      "mood": "tense",
+      "music_cue": "tension_pulse",
+      "sfx": "riser",
+      "camera": "zoom_in",
+      "focus_crop": "upper_center",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "flicker",
+      "weight": 0.9,
+      "background_file": "sw_ep03_05_galactus_shadow.jpg"
     },
     {
-      "chapter_title": "जिस दिन हीरोज़ गायब हुए!",
-      "narration": "धरती पर किसी को खबर नहीं थी कि वे कहाँ गए, और हीरोज़ के बिना अपराध बढ़ने लगा।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dark city street shadowed by sirens and a bold fictional 'MISSING' newspaper silhouette, zero text, zero logos",
-      "background_file": "ep03_scene_010.png",
-      "mood": "tense"
+      "chapter_title": "डूम बनाम गैलैक्टस",
+      "show_chapter_card": true,
+      "mood": "battle",
+      "music_cue": "epic_climax",
+      "sfx": "thunder",
+      "camera": "punch_shake",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "vfx": "lightning",
+      "weight": 1.1,
+      "background_file": "sw_ep03_06_doom_galactus_clash.jpg"
     },
     {
-      "chapter_title": "जिस दिन हीरोज़ गायब हुए!",
-      "narration": "दरअसल उन सबको ऐसे दूर के ग्रह पर ले जाया गया था जो कल तक ब्रह्मांड में मौजूद ही नहीं था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, newly formed glowing patchwork planet suddenly igniting amid deep purple nebula clouds, zero text, zero logos",
-      "background_file": "ep03_scene_011.png",
-      "mood": "epic"
+      "mood": "rage",
+      "music_cue": "epic_climax",
+      "sfx": "glass_shatter",
+      "camera": "zoom_in",
+      "focus_crop": "tight_center",
+      "impact_flash": true,
+      "particles": "embers",
+      "vfx": "glitch",
+      "weight": 0.9,
+      "background_file": "sw_ep03_06_doom_galactus_clash.jpg"
     },
     {
-      "chapter_title": "जिस दिन हीरोज़ गायब हुए!",
-      "narration": "पर आखिर ये अजीब प्रयोग किया किसने?।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, blinding silhouette of a transcendent cosmic figure emerging from a glowing white rift, zero text, zero logos",
-      "background_file": "ep03_scene_012.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "कौन है द बियॉन्डर?",
-      "narration": "द बियॉन्डर एक ऐसी कॉस्मिक शक्ति था जो हमारे पूरे यूनिवर्स के भी बाहर से आई थी!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, vast stark white cosmic rift tearing open above tiny glittering galaxies, zero text, zero logos",
-      "background_file": "ep03_scene_013.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "कौन है द बियॉन्डर?",
-      "narration": "धरती के हीरोज़ और विलेन्स के अच्छे-बुरे के खेल में उसे अजीब सी दिलचस्पी हो गई।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, radiant glowing humanoid silhouette observing miniature planet Earth inside a crystal orb, zero text, zero logos",
-      "background_file": "ep03_scene_014.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "कौन है द बियॉन्डर?",
-      "narration": "जिम शूटर ने उसे लगभग सर्वशक्तिमान बनाया — वो मैटर बदल सकता था, किसी को कहीं भी भेज देता था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing beams reshaping asteroids, fire, and steel effortlessly around a luminous figure, zero text, zero logos",
-      "background_file": "ep03_scene_015.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "कौन है द बियॉन्डर?",
-      "narration": "उसका प्लान एकदम सिंपल था: अपने बनाए ग्रह पर जंग कराओ और विजेता की सबसे बड़ी ख्वाहिश पूरी करो!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, cosmic voice shockwave echoing 'win and claim your desire' energy rings across darkness, zero text, zero logos",
-      "background_file": "ep03_scene_016.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "कौन है द बियॉन्डर?",
-      "narration": "सालों बाद कॉमिक्स ने राज़ खोला — वो असल में एक जीवित, विकसित हो चुका कॉस्मिक क्यूब था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, translucent glowing blue cube morphing smoothly into a towering luminous silhouette, zero text, zero logos",
-      "background_file": "ep03_scene_017.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "कौन है द बियॉन्डर?",
-      "narration": "पर इस महा-एक्सपेरिमेंट के लिए उसने कैसा अजीब ग्रह तैयार किया?।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dozens of mismatched glowing continental chunks flying together across space, zero text, zero logos",
-      "background_file": "ep03_scene_018.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "टुकड़ों वाला ग्रह!",
-      "narration": "बियॉन्डर ने दर्जनों ग्रहों के टुकड़े काटकर आपस में सिल दिए — और जन्म हुआ पहले बैटलवर्ल्ड का!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dramatic orbital shot of a stitched planet made of desert, ice, jungle, and glowing domes, zero text, zero logos",
-      "background_file": "ep03_scene_019.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "टुकड़ों वाला ग्रह!",
-      "narration": "उसने वहाँ खतरनाक हथियार और टेक्नोलॉजी रखी ताकि हर लड़ाका पूरी ताकत से जंग लड़ सके।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, futuristic metal arsenals and glowing energy cannons resting on alien rocky plains, zero text, zero logos",
-      "background_file": "ep03_scene_020.png",
-      "mood": "excited"
-    },
-    {
-      "chapter_title": "टुकड़ों वाला ग्रह!",
-      "narration": "मज़ेदार बात: एक टुकड़ा अमेरिका के डेनवर शहर का एक आम मोहल्ला भी था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, ordinary retro suburban neighborhood houses floating bizarrely beside jagged alien cliffs, zero text, zero logos",
-      "background_file": "ep03_scene_021.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "टुकड़ों वाला ग्रह!",
-      "narration": "कुछ टुकड़ों में वो लोग भी आ फँसे जिनका इस जंग से कोई लेना-देना नहीं था — जैसे हीलर ज़ाजी!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, gentle glowing alien healer woman standing inside a peaceful rustic stone village, zero text, zero logos",
-      "background_file": "ep03_scene_022.png",
-      "mood": "somber"
-    },
-    {
-      "chapter_title": "टुकड़ों वाला ग्रह!",
-      "narration": "और यहीं दूसरी स्पाइडर-वुमन जूलिया कारपेंटर की भी पहली झलक दुनिया को मिली!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, sleek black-and-white agile acrobatic heroine leaping across rocky shadows, zero text, zero logos",
-      "background_file": "ep03_scene_023.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "टुकड़ों वाला ग्रह!",
-      "narration": "फिर बियॉन्डर ने दो सेनाएँ उतारीं — हीरोज़ vs विलेन्स!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, two blinding streaks of blue and crimson beams plummeting toward opposite hemispheres, zero text, zero logos",
-      "background_file": "ep03_scene_024.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "हीरोज़ की फौज!",
-      "narration": "बियॉन्डर ने अवेंजर्स से कैप्टन अमेरिका, आयरन मैन, थॉर, हल्क, हॉकआई, वास्प, शी-हल्क और कैप्टन मार्वल को उठाया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, heroic vertical silhouette lineup glowing golden on a metallic alien plateau, zero text, zero logos",
-      "background_file": "ep03_scene_025.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "हीरोज़ की फौज!",
-      "narration": "फैंटास्टिक फोर से मिस्टर फैंटास्टिक, ह्यूमन टॉर्च और थिंग भी इस अजीब जंग में फेंक दिए गए।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, stretching blue figure, flaming flyer, and rocky powerhouse silhouettes landing together, zero text, zero logos",
-      "background_file": "ep03_scene_026.png",
-      "mood": "excited"
-    },
-    {
-      "chapter_title": "हीरोज़ की फौज!",
-      "narration": "स्पाइडर-मैन बिल्कुल अकेले सोलो हीरो की तरह इस महा-युद्ध में कूद पड़ा!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, agile red-blue acrobatic silhouette perched above misty jagged alien spires, zero text, zero logos",
-      "background_file": "ep03_scene_027.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "हीरोज़ की फौज!",
-      "narration": "और एक्स-मेन पूरी यूनिट बनकर आए — साइक्लॉप्स, वूल्वरिन, स्टॉर्म, कोलोसस, नाइटक्रॉलर, रोग और प्रोफेसर एक्स!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, mutant team silhouettes illuminated by optic red glow, lightning, and tiny dragon shadow, zero text, zero logos",
-      "background_file": "ep03_scene_028.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "हीरोज़ की फौज!",
-      "narration": "उनके साथ लॉकहीड ड्रैगन भी आ गया — और सबसे हैरानी की बात, मैग्नीटो भी हीरोज़ के खेमे में था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dramatic purple-and-crimson helmeted magnetic master standing slightly apart in distrust, zero text, zero logos",
-      "background_file": "ep03_scene_029.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "हीरोज़ की फौज!",
-      "narration": "पर दूसरी तरफ़ कौन से खतरनाक विलेन्स इंतज़ार कर रहे थे?।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dark volcanic ridge erupting with green sorcery and glowing red eyes, zero text, zero logos",
-      "background_file": "ep03_scene_030.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "विलेन्स का गैंग!",
-      "narration": "विलेन्स की कमान सीधे डॉक्टर डूम के हाथों में थी — जीनियस, आर्मर और काले जादू का घातक मेल!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, green-cloaked armored metal-masked mastermind standing atop jagged basalt steps, zero text, zero logos",
-      "background_file": "ep03_scene_031.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "विलेन्स का गैंग!",
-      "narration": "उसके साथ थे डॉक्टर ऑक्टोपस, कैंग द कॉन्करर, अल्ट्रॉन, एनचैंट्रेस, अब्सॉर्बिंग मैन, क्लॉ और लिज़र्ड!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dramatic vertical collage of mechanical tentacles, future visor, chrome robot, and glowing runes, zero text, zero logos",
-      "background_file": "ep03_scene_032.png",
-      "mood": "intense"
-    },
-    {
-      "chapter_title": "विलेन्स का गैंग!",
-      "narration": "मॉलिक्यूल मैन और रेकिंग क्रू ने इस टीम को और भी ज़्यादा तबाही भरा बना दिया था।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, floating purple matter waves crashing behind four muscular armored brute silhouettes, zero text, zero logos",
-      "background_file": "ep03_scene_033.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "विलेन्स का गैंग!",
-      "narration": "बाद में डूम ने खुद दो नई विलेनेस तैयार कीं — टाइटैनिया और वोल्केना!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, twin fierce energy silhouettes burning with brute shockwaves and swirling magma flames, zero text, zero logos",
-      "background_file": "ep03_scene_034.png",
-      "mood": "excited"
-    },
-    {
-      "chapter_title": "विलेन्स का गैंग!",
-      "narration": "और उधर गैलैक्टस भी पहुँच गया — पर वो किसी टीम में नहीं, बिल्कुल वाइल्ड कार्ड था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, colossal horned purple cosmic silhouette towering over tiny lightning-struck clouds, zero text, zero logos",
-      "background_file": "ep03_scene_035.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "विलेन्स का गैंग!",
-      "narration": "सबसे खतरनाक बात: डूम जंग जीतने नहीं, सब कुछ छीनकर राज़ करने आया था!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, zoom on gleaming silver metal mask reflecting cosmic emerald fire, zero text, zero logos",
-      "background_file": "ep03_scene_036.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "देवताओं की टक्कर!",
-      "narration": "शुरुआती झड़पें अभी बिखरी ही थीं कि अचानक ग्रह खाने वाला दैत्य गैलैक्टस मैदान में कूद पड़ा!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, titanic cosmic silhouette stepping across clouds above miniature rocky mountain peaks, zero text, zero logos",
-      "background_file": "ep03_scene_037.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "देवताओं की टक्कर!",
-      "narration": "उसने आते ही पहले अल्ट्रॉन की सारी एनर्जी चूसकर उसे एकदम बेजान कर दिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, bright purple siphon beam draining power from a hovering silver robot into a colossal hand, zero text, zero logos",
-      "background_file": "ep03_scene_038.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "देवताओं की टक्कर!",
-      "narration": "और फिर गैलैक्टस ने सीधे द बियॉन्डर को ही ललकार दिया — जबकि डूम चुपके से सब देख रहा था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, colossal armored giant confronting a tiny blazing white cosmic figure above starry rift, zero text, zero logos",
-      "background_file": "ep03_scene_039.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "देवताओं की टक्कर!",
-      "narration": "ये टक्कर इतनी भयानक थी कि दोनों कॉस्मिक दिग्गज हारकर सीधे बैटलवर्ल्ड की ज़मीन पर आ गिरे!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, two blazing comet trails streaking downward and crashing into rocky canyons, zero text, zero logos",
-      "background_file": "ep03_scene_040.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "देवताओं की टक्कर!",
-      "narration": "अब कहानी का सबसे खौफनाक मोड़ आ गया — ब्रह्मांड की सबसे बड़ी ताकतें ज़मीन पर थीं!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing dust clouds parting around giant crashed craters under red alien sky, zero text, zero logos",
-      "background_file": "ep03_scene_041.png",
-      "mood": "tense"
-    },
-    {
-      "chapter_title": "देवताओं की टक्कर!",
-      "narration": "तभी हीरोज़ और विलेन्स के अपने ही कैंप में दरारें पड़ने लगीं!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dramatic shattered shield line dividing hero and villain silhouettes, zero text, zero logos",
-      "background_file": "ep03_scene_042.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "अगला अध्याय",
-      "narration": "पहाड़ों के ऊपर दो महाशक्तियाँ आमने-सामने आ खड़ी हुई थीं। अब यह जंग सिर्फ़ ताकत की नहीं, अहंकार और छल की थी।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, two colossal cosmic armored silhouettes facing across a volcanic chasm beneath purple lightning, no text",
-      "background_file": "ep03_scene_043.png",
-      "mood": "cliffhanger"
+      "chapter_title": "अगला अध्याय: सबसे बड़ा धोखा",
+      "show_chapter_card": true,
+      "mood": "cliffhanger",
+      "music_cue": "silence",
+      "sfx": "riser",
+      "camera": "zoom_out",
+      "focus_crop": "flip",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "lightning",
+      "weight": 1.0,
+      "background_file": "sw_ep03_04_villains_convoy.jpg"
     }
   ]
 }
