@@ -13,6 +13,7 @@ client_secret.json
 *.mp4
 !assets/flow_clips/**/*.mp4
 !assets/flow_clips/*.mp4
+!assets/backgrounds/*.mp4
 *.wav
 *.mp3
 !assets/voiceovers/*.mp3

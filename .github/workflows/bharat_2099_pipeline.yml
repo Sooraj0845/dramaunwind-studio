@@ -1,0 +1,129 @@
+name: Bharat 2099 2.5D Anime Shorts Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "Comma-separated episode IDs (e.g. b2099_ep01) or 'all' (b2099_ep01..05)"
+        required: true
+        default: "b2099_ep01"
+        type: string
+      voice_mode:
+        description: "Use uploaded ElevenLabs MP3 or auto edge-tts preview voice"
+        required: true
+        default: "elevenlabs"
+        type: choice
+        options: ["elevenlabs", "edge-tts"]
+      whisper_model:
+        description: "Whisper model for ElevenLabs mode captions"
+        required: true
+        default: "small"
+        type: choice
+        options: ["tiny", "base", "small"]
+      fps:
+        description: "Render FPS (24 = anime cinema feel & faster)"
+        required: true
+        default: "24"
+        type: choice
+        options: ["24", "30"]
+      skip_upload:
+        description: "Skip YouTube upload and only build MP4/SRT/thumb artifacts"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      episodes: ${{ steps.resolve.outputs.episodes }}
+    steps:
+      - name: Resolve episode matrix
+        id: resolve
+        run: |
+          RAW="${{ inputs.episodes }}"
+          if [ -z "$RAW" ] || [ "$RAW" = "all" ]; then
+            LIST='["b2099_ep01","b2099_ep02","b2099_ep03","b2099_ep04","b2099_ep05"]'
+          else
+            LIST=$(python3 -c "import json, sys; items=[x.strip() for x in sys.argv[1].split(',') if x.strip()]; print(json.dumps(items))" "$RAW")
+          fi
+          echo "Resolved matrix: $LIST"
+          echo "episodes=$LIST" >> "$GITHUB_OUTPUT"
+
+  render-and-upload:
+    needs: prepare-matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        episode: ${{ fromJson(needs.prepare-matrix.outputs.episodes) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg & Hindi Devanagari fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core fonts-lohit-deva
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install CPU Whisper (ElevenLabs mode only)
+        if: ${{ inputs.voice_mode == 'elevenlabs' }}
+        run: pip install --extra-index-url https://download.pytorch.org/whl/cpu torch openai-whisper
+
+      - name: Step 1A — Whisper Captions & Mastered Score (ElevenLabs VO)
+        if: ${{ inputs.voice_mode == 'elevenlabs' }}
+        run: |
+          python scripts/build_vo_timings.py \
+            --episode "${{ matrix.episode }}" \
+            --audio "assets/voiceovers/${{ matrix.episode }}_vo.mp3" \
+            --whisper-model "${{ inputs.whisper_model }}" \
+            --language hi
+
+      - name: Step 1B — Auto Hindi Voiceover (edge-tts mode)
+        if: ${{ inputs.voice_mode == 'edge-tts' }}
+        run: python scripts/generate_voice.py --episode "${{ matrix.episode }}"
+
+      - name: Step 2 — Generate Thumbnail
+        run: python scripts/generate_thumbnail.py --episode "${{ matrix.episode }}"
+
+      - name: Step 3 — Render 9:16 2.5D Cyberpunk Anime Short
+        run: |
+          python scripts/render_video.py \
+            --episode "${{ matrix.episode }}" \
+            --aspect-ratio "9:16" \
+            --fps "${{ inputs.fps }}"
+
+      - name: Step 4 — Upload MP4, SRT & Thumbnail Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bharat-2099-${{ matrix.episode }}-${{ github.run_number }}
+          path: |
+            output/${{ matrix.episode }}.mp4
+            output/${{ matrix.episode }}.srt
+            output/${{ matrix.episode }}_thumb.jpg
+            output/${{ matrix.episode }}_timings.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Step 5 — Upload to YouTube (private)
+        if: ${{ !inputs.skip_upload }}
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_PRIVACY_STATUS: "private"
+        run: python scripts/upload_youtube.py --episode "${{ matrix.episode }}"
