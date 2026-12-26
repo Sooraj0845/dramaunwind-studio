@@ -1,0 +1,93 @@
+name: Full Movie Compilation Builder
+
+on:
+  workflow_dispatch:
+    inputs:
+      series:
+        description: "Which series movie to build ('bharat_2099', 'secret_wars', or 'both')"
+        required: true
+        default: "both"
+        type: choice
+        options: ["both", "bharat_2099", "secret_wars"]
+      target_aspect:
+        description: "Final movie aspect ratio (16:9 widescreen recommended for long-form YouTube)"
+        required: true
+        default: "16:9"
+        type: choice
+        options: ["16:9", "9:16"]
+      whisper_model:
+        description: "Whisper model for Hindi word timestamps & CTA auto-trim"
+        required: true
+        default: "small"
+        type: choice
+        options: ["tiny", "base", "small"]
+      fps:
+        description: "Render FPS"
+        required: true
+        default: "24"
+        type: choice
+        options: ["24", "30"]
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      series_list: ${{ steps.resolve.outputs.series_list }}
+    steps:
+      - name: Resolve compilation matrix
+        id: resolve
+        run: |
+          if [ "${{ inputs.series }}" = "both" ]; then
+            echo 'series_list=["bharat_2099","secret_wars"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "series_list=[\"${{ inputs.series }}\"]" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-movie:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        series: ${{ fromJson(needs.prepare.outputs.series_list) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg & Hindi Devanagari fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core fonts-lohit-deva
+
+      - name: Install Python dependencies & CPU Whisper
+        run: |
+          pip install -r requirements.txt
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu torch openai-whisper
+
+      - name: Build Full Clean Compilation Movie
+        run: |
+          python scripts/build_compilation.py \
+            --series "${{ matrix.series }}" \
+            --target-aspect "${{ inputs.target_aspect }}" \
+            --whisper-model "${{ inputs.whisper_model }}" \
+            --fps "${{ inputs.fps }}"
+
+      - name: Upload Full Movie, Chapters & Trim Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.series }}-full-movie-${{ github.run_number }}
+          path: |
+            output/${{ matrix.series }}_full_movie.mp4
+            output/${{ matrix.series }}_full_movie_chapters.txt
+            output/${{ matrix.series }}_full_movie_trim_report.txt
+          retention-days: 7
+          if-no-files-found: ignore

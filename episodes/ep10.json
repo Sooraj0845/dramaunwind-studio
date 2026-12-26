@@ -1,280 +1,187 @@
 {
   "id": "ep10",
-  "title": "Secret Wars Ep 10: Ek Sach Se Haar — Naya Multiverse | Hindi Story",
-  "description": "Secret Wars Ep 10: Ek Sach Se Haar — Naya Multiverse | Hindi Story\n\nSecret Wars full cinematic Hindi movie narration by DramaUnwind Studio.\nDisclaimer: Unofficial fan-story / comic-lore adaptation created with AI-assisted visuals & voiceover.\n\n#SecretWars #GodEmperorDoom #MarvelHindi #HindiStory #DramaUnwindStudio",
+  "title": "Secret Wars FINALE Ep 10: Ek Sach Se Haar — Naya Multiverse | Hindi Anime",
+  "series_badge": "SECRET WARS • FINALE",
+  "voiceover_file": "assets/voiceovers/ep10_vo.mp3",
+  "thumbnail": {
+    "background_file": "sw_ep10_03_reed_vs_doom.jpg",
+    "kicker": "SERIES FINALE",
+    "headline": "NEW MULTIVERSE",
+    "subline": "SECRET WARS EP 10",
+    "badge": "EP 10",
+    "accent": "#FBBF24"
+  },
+  "description": "Secret Wars FINALE Ep 10: Ek Sach Se Haar — Naya Multiverse | Hindi Anime\n\nरीड रिचर्ड्स के एक सच ने भगवान बने डूम को झुका दिया — द मेकर का अंत, मॉलिक्यूल मैन का फ़ैसला, नए मल्टीवर्स का जन्म, माइल्स मोरालेस की माँ की वापसी, और विक्टर वॉन डूम का ठीक हुआ चेहरा!\n\nDisclaimer: Original unofficial fan-story adaptation by DramaUnwind Studio (AI-assisted visuals & voiceover).\n\n#SecretWars #SecretWarsFinale #GodEmperorDoom #ReedRichards #HindiAnime #MarvelHindi #DramaUnwindStudio",
   "tags": [
     "Secret Wars",
-    "Secret Wars Hindi",
+    "Secret Wars Ep 10",
+    "Secret Wars Finale Hindi",
+    "Reed Richards vs Doom",
     "God Emperor Doom",
-    "Avengers Secret Wars 2027",
-    "Hindi Movie Story",
+    "Hindi Anime Story",
     "DramaUnwind Studio"
   ],
   "aspect_ratio": "16:9",
   "voice": "hi-IN-MadhurNeural",
-  "voice_rate": "-4%",
-  "voice_pitch": "-5Hz",
   "style": "anime-3d",
   "category_id": "24",
+  "whisper_prompt": "सीक्रेट वॉर्स, ब्लैक पैंथर, इन्फिनिटी गॉन्टलेट, रीड रिचर्ड्स, द मेकर, मॉलिक्यूल मैन, गॉड एम्परर डूम, विक्टर वॉन डूम, बैटलवर्ल्ड, फ्रैंकलिन, सू, माइल्स मोरालेस, मल्टीवर्स।",
   "scenes": [
     {
-      "chapter_title": "प्रारंभ (Cold Open)",
-      "narration": "लाखों सेनाएँ, अनगिनत शक्तियाँ और भगवान का ताज भी उस एक सच के सामने झुक गया — जिसे डूम ने खुद से छुपाया था।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, two rival silhouettes facing inside a glowing cosmic core with swirling golden dust, no text",
-      "background_file": "ep10_scene_000.png",
-      "mood": "epic"
+      "chapter_title": "सफ़ेद कमरा",
+      "show_chapter_card": true,
+      "mood": "ominous",
+      "music_cue": "dark_drone",
+      "sfx": "boom",
+      "camera": "zoom_in",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "snow",
+      "vfx": "flicker",
+      "weight": 1.0,
+      "background_file": "sw_ep10_01_white_chamber.jpg"
     },
     {
-      "chapter_title": "एक सच से हार!",
-      "narration": "Secret Wars #9 के क्लाइमैक्स में बाहर पैंथर और नेमोर डूम को उलझाए रहे — अंदर रीड मॉलिक्यूल मैन से मिला!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dual action framing of golden gauntlet clash outside and quiet dusty chamber inside, zero text, zero logos",
-      "background_file": "ep10_scene_001.png",
-      "mood": "epic"
+      "mood": "tense",
+      "music_cue": "tension_pulse",
+      "sfx": "heartbeat",
+      "camera": "pan_right",
+      "focus_crop": "upper_center",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "none",
+      "weight": 0.9,
+      "background_file": "sw_ep10_01_white_chamber.jpg"
     },
     {
-      "chapter_title": "एक सच से हार!",
-      "narration": "द मेकर ने रीड को धोखा देने की कोशिश की — पर मॉलिक्यूल मैन ने वहीं उसे खत्म कर डाला!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, sudden white snap slicing shadowy evil doppelganger silhouette into floating dust, zero text, zero logos",
-      "background_file": "ep10_scene_002.png",
-      "mood": "shock"
+      "chapter_title": "द मेकर का अंत",
+      "show_chapter_card": true,
+      "mood": "shock",
+      "music_cue": "tension_pulse",
+      "sfx": "glass_shatter",
+      "camera": "punch_shake",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "vfx": "glitch",
+      "weight": 1.0,
+      "background_file": "sw_ep10_02_maker_erased.jpg"
     },
     {
-      "chapter_title": "एक सच से हार!",
-      "narration": "फिर मॉलिक्यूल मैन ने डूम की ज़्यादातर पावर घटा दी ताकि ये आखिरी फाइट एकदम बराबर हो!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, soft energy draining off trembling green-cloaked king between two furious rivals, zero text, zero logos",
-      "background_file": "ep10_scene_003.png",
-      "mood": "dramatic"
+      "mood": "tense",
+      "music_cue": "rebel_march",
+      "sfx": "metal_clang",
+      "camera": "zoom_in",
+      "focus_crop": "tight_center",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "lightning",
+      "weight": 0.9,
+      "background_file": "sw_ep10_02_maker_erased.jpg"
     },
     {
-      "chapter_title": "एक सच से हार!",
-      "narration": "लड़ते हुए डूम ने ताना मारा कि रीड मल्टीवर्स नहीं बचा पाया — रीड ने सीधा वार किया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, intense close-up of determined scientist staring calmly through cracked visor smoke, zero text, zero logos",
-      "background_file": "ep10_scene_004.png",
-      "mood": "intense"
+      "chapter_title": "रीड बनाम डूम",
+      "show_chapter_card": true,
+      "mood": "battle",
+      "music_cue": "epic_climax",
+      "sfx": "thunder",
+      "camera": "punch_shake",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "vfx": "lightning",
+      "weight": 1.1,
+      "background_file": "sw_ep10_03_reed_vs_doom.jpg"
     },
     {
-      "chapter_title": "एक सच से हार!",
-      "narration": "उसने कहा: तुम्हें भगवान की ताकत मिली और सबसे पहले तुमने मेरा परिवार चुराया — मैं बेहतर करता!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, piercing spotlight dividing masked tyrant and calm rival across glowing white floor, zero text, zero logos",
-      "background_file": "ep10_scene_005.png",
-      "mood": "emotional"
+      "mood": "battle",
+      "music_cue": "epic_climax",
+      "sfx": "boom",
+      "camera": "zoom_out",
+      "focus_crop": "upper_center",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "flicker",
+      "weight": 0.95,
+      "background_file": "sw_ep10_03_reed_vs_doom.jpg"
     },
     {
-      "chapter_title": "एक सच से हार!",
-      "narration": "डूम के मुंह से सच निकल गया — हाँ, तुम बेहतर करते! और सारी ताकत रीड को मिल गई!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, radiant celestial white light surging warmly toward stretching heroic silhouette, zero text, zero logos",
-      "background_file": "ep10_scene_006.png",
-      "mood": "cliffhanger"
+      "chapter_title": "एक सच की ख़ामोशी",
+      "show_chapter_card": true,
+      "mood": "emotional",
+      "music_cue": "silence",
+      "sfx": "heartbeat",
+      "camera": "zoom_in",
+      "focus_crop": "full",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "none",
+      "weight": 1.05,
+      "background_file": "sw_ep10_04_doom_silence.jpg"
     },
     {
-      "chapter_title": "नया मल्टीवर्स!",
-      "narration": "जैसे ही मॉलिक्यूल मैन ने पूरी बियॉन्डर्स पावर रीड को सौंपी, बैटलवर्ल्ड टूटकर बिखर गया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dark patchwork globe erupting warmly into ribbons of radiant sparkling blue stars, zero text, zero logos",
-      "background_file": "ep10_scene_007.png",
-      "mood": "epic"
+      "mood": "emotional",
+      "music_cue": "sorrow_strings",
+      "sfx": "riser",
+      "camera": "zoom_in",
+      "focus_crop": "tight_center",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "none",
+      "weight": 0.95,
+      "background_file": "sw_ep10_04_doom_silence.jpg"
     },
     {
-      "chapter_title": "नया मल्टीवर्स!",
-      "narration": "रीड ने तुरंत सू, वेलेरिया और फ्रैंकलिन को अपनी असली यादें लौटाईं!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, tearful warm family embrace silhouette shimmering inside bright dawn sunlight, zero text, zero logos",
-      "background_file": "ep10_scene_008.png",
-      "mood": "emotional"
+      "chapter_title": "नया मल्टीवर्स",
+      "show_chapter_card": true,
+      "mood": "heroic",
+      "music_cue": "epic_climax",
+      "sfx": "portal",
+      "camera": "zoom_out",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "embers",
+      "vfx": "none",
+      "weight": 1.1,
+      "background_file": "sw_ep10_05_multiverse_rebirth.jpg"
     },
     {
-      "chapter_title": "नया मल्टीवर्स!",
-      "narration": "और फ्यूचर फाउंडेशन व मॉलिक्यूल मैन संग मिलकर एक-एक कर नए यूनिवर्स दोबारा बनाने शुरू किए!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, hands guiding glowing swirling miniature galaxies blooming gracefully across dark canvas, zero text, zero logos",
-      "background_file": "ep10_scene_009.png",
-      "mood": "epic"
+      "mood": "heroic",
+      "music_cue": "sorrow_strings",
+      "sfx": "whoosh",
+      "camera": "pan_left",
+      "focus_crop": "right_third",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "none",
+      "weight": 0.9,
+      "background_file": "sw_ep10_05_multiverse_rebirth.jpg"
     },
     {
-      "chapter_title": "नया मल्टीवर्स!",
-      "narration": "उधर माइल्स मोरालेस अपनी नई धरती पर जागा — और वहाँ उसकी मरी हुई माँ रियो भी ज़िंदा थीं!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, joyful young hero embracing smiling mother inside sunlit city window, zero text, zero logos",
-      "background_file": "ep10_scene_010.png",
-      "mood": "happy"
+      "chapter_title": "विक्टर की सुबह",
+      "show_chapter_card": true,
+      "mood": "emotional",
+      "music_cue": "sorrow_strings",
+      "sfx": "riser",
+      "camera": "zoom_out",
+      "focus_crop": "full",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "none",
+      "weight": 1.05,
+      "background_file": "sw_ep10_06_victor_healed_dawn.jpg"
     },
     {
-      "chapter_title": "नया मल्टीवर्स!",
-      "narration": "ये था उस एक छोटे हैमबर्गर का सबसे बड़ा और दिल छू जाने वाला इनाम!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, faint warm memory glint of a smiling burger glowing softly behind starry skyline, zero text, zero logos",
-      "background_file": "ep10_scene_011.png",
-      "mood": "happy"
-    },
-    {
-      "chapter_title": "नया मल्टीवर्स!",
-      "narration": "और लैटवेरिया में डूम ने जब मास्क उतारा — उसके सारे घाव ठीक हो चुके थे और वो खिलखिलाकर हँस पड़ा!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, gleaming metal mask slipping gently aside revealing sunlit joyful unscarred profile, zero text, zero logos",
-      "background_file": "ep10_scene_012.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "मार्वल का रीसेट!",
-      "narration": "इस महा-अंत के बाद माइल्स मोरालेस और उसका पूरा परिवार मेन मार्वल यूनिवर्स में आ जुड़े!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dynamic young black-and-red web hero landing confidently over bright main skyline, zero text, zero logos",
-      "background_file": "ep10_scene_013.png",
-      "mood": "excited"
-    },
-    {
-      "chapter_title": "मार्वल का रीसेट!",
-      "narration": "वहीं पंद्रह साल पुराना अल्टीमेट यूनिवर्स 'अल्टीमेट एंड' सीरीज़ के साथ हमेशा के लिए बंद हो गया।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, fading silver '15 YEARS' retro timeline emblem gently dimming into stars, zero text, zero logos",
-      "background_file": "ep10_scene_014.png",
-      "mood": "somber"
-    },
-    {
-      "chapter_title": "मार्वल का रीसेट!",
-      "narration": "यही मोड़ हिकमैन की शानदार फैंटास्टिक फोर कहानी का भी अंत साबित हुआ।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, four glowing empty silhouette pedestals standing quiet beneath soft museum spotlight, zero text, zero logos",
-      "background_file": "ep10_scene_015.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "मार्वल का रीसेट!",
-      "narration": "20th सेंचुरी फॉक्स संग फिल्म राइट्स विवाद के चलते मार्वल ने उनकी कॉमिक ही कुछ सालों के लिए बंद कर दी!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, stylized bright blue '4' comic pedestal dimmed softly behind dramatic velvet shadow, zero text, zero logos",
-      "background_file": "ep10_scene_016.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "मार्वल का रीसेट!",
-      "narration": "फिर मार्वल ने पूरे यूनिवर्स को एक नए युग में लॉन्च किया — 'ऑल-न्यू, ऑल-डिफरेंट'!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, vibrant bursting prismatic wave introducing sleek modern hero silhouettes, zero text, zero logos",
-      "background_file": "ep10_scene_017.png",
-      "mood": "excited"
-    },
-    {
-      "chapter_title": "मार्वल का रीसेट!",
-      "narration": "पर क्या आप जानते हो बैटलवर्ल्ड असल में चार बार बनाया गया था?।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, four glowing miniature globes spinning in chronological row across dark cosmos, zero text, zero logos",
-      "background_file": "ep10_scene_018.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "चार बैटलवर्ल्ड!",
-      "narration": "1984 के बाद से मार्वल को बैटलवर्ल्ड का आइडिया इतना पसंद आया कि उसे बार-बार वापस लाया गया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing circular chronological gallery showcasing patchwork planets floating by year, zero text, zero logos",
-      "background_file": "ep10_scene_019.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "चार बैटलवर्ल्ड!",
-      "narration": "2006 में 'बियॉन्ड!' कहानी ने हीरोज़ को द स्ट्रेंजर के बनाए एक नकली बैटलवर्ल्ड पर भेज दिया।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, mysterious shadowed cosmic globe floating above bold '2006' gold label, zero text, zero logos",
-      "background_file": "ep10_scene_020.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "चार बैटलवर्ल्ड!",
-      "narration": "2015 में डॉक्टर डूम ने रचा तीसरा और सबसे आइकॉनिक मल्टीवर्स बैटलवर्ल्ड!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, majestic emerald-lit obsidian globe glowing brilliantly above bold '2015' gold label, zero text, zero logos",
-      "background_file": "ep10_scene_021.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "चार बैटलवर्ल्ड!",
-      "narration": "40वीं सालगिरह पर 2023 में स्पाइडर-मैन और ह्यूमन टॉर्च संग चार इश्यू की सीरीज़ भी आई!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dynamic bright duo silhouette streaking cleanly around retro '2023' ring, zero text, zero logos",
-      "background_file": "ep10_scene_022.png",
-      "mood": "excited"
-    },
-    {
-      "chapter_title": "चार बैटलवर्ल्ड!",
-      "narration": "और 2025 में राइटर क्रिस्टोस गेज ने विलेन कोर्वैक का बनाया एक नया बैटलवर्ल्ड लॉन्च किया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, sleek golden armored cosmic threat hovering sharply above '2025' energy map, zero text, zero logos",
-      "background_file": "ep10_scene_023.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "चार बैटलवर्ल्ड!",
-      "narration": "इतना ही नहीं — 2015 के खंडहर आगे 'कंटेस्ट ऑफ़ चैंपियंस' का अरीना बने!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, sparking tournament rings expanding over dusty broken planet shards, zero text, zero logos",
-      "background_file": "ep10_scene_024.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "2026-27 का तूफ़ान!",
-      "narration": "जुलाई 2026 में मार्वल ने 'What If...? Secret Wars' निकाली — सवाल था: अगर अल्टीमेट यूनिवर्स बच जाता तो?",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, vibrant twin fractured Earth poster graphic glowing above crisp 'JULY 2026' badge, zero text, zero logos",
-      "background_file": "ep10_scene_025.png",
-      "mood": "excited"
-    },
-    {
-      "chapter_title": "2026-27 का तूफ़ान!",
-      "narration": "नवंबर 2026 के लिए नई सीरीज़ 'X-Men: Incursions' भी लाइनअप में आई!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, mutant silhouette beams cutting dramatically across colliding red sky globes, zero text, zero logos",
-      "background_file": "ep10_scene_026.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "2026-27 का तूफ़ान!",
-      "narration": "और जनवरी 2027 में पहली Secret Wars #1 का फैक्सिमिली क्लासिक एडिशन वापस छपने जा रहा है!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, gleaming vintage comic display box bathed in celebratory spotlight glow, zero text, zero logos",
-      "background_file": "ep10_scene_027.png",
-      "mood": "happy"
-    },
-    {
-      "chapter_title": "2026-27 का तूफ़ान!",
-      "narration": "पर सबसे बड़ा धमाका तो सिनेमाघरों में है — दिसंबर 2026 में Doomsday और दिसंबर 2027 में Secret Wars!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, epic theater marquee energy glow framing glowing calendar milestones Dec 2026 -> Dec 2027, zero text, zero logos",
-      "background_file": "ep10_scene_028.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "2026-27 का तूफ़ान!",
-      "narration": "यानी एक खिलौने के ऐड से शुरू हुई कहानी आज दुनिया की सबसे बड़ी पॉप-कल्चर घटना बन चुकी है!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, retro 1984 action figure silhouette morphing seamlessly into colossal cosmic cinema horizon, zero text, zero logos",
-      "background_file": "ep10_scene_029.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "2026-27 का तूफ़ान!",
-      "narration": "अब रुकिए — आखिरी आगे चलकर पूरी 42 साल की Secret Wars कहानी!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, split dramatic golden timeline spanning 1984 to 2027 ready for grand finale, zero text, zero logos",
-      "background_file": "ep10_scene_030.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "पूरी सागा 1 मिनट में!",
-      "narration": "1984 में एक खिलौने का ऐड मार्वल का पहला मेगा-क्रॉसओवर बना — जहाँ द बियॉन्डर ने बैटलवर्ल्ड रचा!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, vibrant retro 1984 starburst split screen glowing bright gold and blue, zero text, zero logos",
-      "background_file": "ep10_scene_031.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "पूरी सागा 1 मिनट में!",
-      "narration": "डूम ने भगवान की ताकत चुराई, हल्क ने पहाड़ थामा और स्पाइडर-मैन को मिला अपना मशहूर ब्लैक सूट!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, rapid energetic 3-beat silhouette flash: crown, mountain lift, obsidian suit, zero text, zero logos",
-      "background_file": "ep10_scene_032.png",
-      "mood": "excited"
-    },
-    {
-      "chapter_title": "पूरी सागा 1 मिनट में!",
-      "narration": "फिर 2015 में हिकमैन ने पूरा मल्टीवर्स ही खत्म कर दिया — और डूम बना गॉड एम्परर!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, moody dramatic emerald throne rising majestically above fractured glowing domains, zero text, zero logos",
-      "background_file": "ep10_scene_033.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "पूरी सागा 1 मिनट में!",
-      "narration": "एक बर्गर ने माइल्स की माँ लौटाई, और डूम के एक सच ने रीड रिचर्ड्स को नया मल्टीवर्स सौंप दिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, warm radiant white light restoring family silhouettes beside floating galaxies, zero text, zero logos",
-      "background_file": "ep10_scene_034.png",
-      "mood": "emotional"
-    },
-    {
-      "chapter_title": "पूरी सागा 1 मिनट में!",
-      "narration": "पढ़ने का सही क्रम: पहले 1984 की Secret Wars, फिर Time Runs Out, और आखिर में 2015 की सीरीज़!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, clean stacked 3-step glowing reading guide timeline card on dark cosmic canvas, zero text, zero logos",
-      "background_file": "ep10_scene_035.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "अगला अध्याय",
-      "narration": "1984 के पहले पोर्टल से 2027 की दहलीज़ तक — हर दुनिया टूटी और फिर से उठी। अगला महायुद्ध आप कौन सा देखना चाहते हो? कमेंट में बताओ!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, panoramic multiverse galaxy blooming with new golden-blue stars above citadel ruins, no text",
-      "background_file": "ep10_scene_036.png",
-      "mood": "cliffhanger"
+      "mood": "cliffhanger",
+      "music_cue": "dark_drone",
+      "sfx": "boom",
+      "camera": "zoom_in",
+      "focus_crop": "upper_center",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "none",
+      "weight": 0.95,
+      "background_file": "sw_ep10_06_victor_healed_dawn.jpg"
     }
   ]
 }

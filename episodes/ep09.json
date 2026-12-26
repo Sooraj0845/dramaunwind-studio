@@ -1,371 +1,185 @@
 {
   "id": "ep09",
-  "title": "Secret Wars Ep 9: Do Spider-Man, Zombie Sena Aur Thanos | Hindi Story",
-  "description": "Secret Wars Ep 9: Do Spider-Man, Zombie Sena Aur Thanos | Hindi Story\n\nSecret Wars full cinematic Hindi movie narration by DramaUnwind Studio.\nDisclaimer: Unofficial fan-story / comic-lore adaptation created with AI-assisted visuals & voiceover.\n\n#SecretWars #GodEmperorDoom #MarvelHindi #HindiStory #DramaUnwindStudio",
+  "title": "Secret Wars Ep 9: Two Spider-Men, Zombie Army & Doom vs Thanos | Hindi Anime",
+  "series_badge": "SECRET WARS • EP 9",
+  "voiceover_file": "assets/voiceovers/ep09_vo.mp3",
+  "thumbnail": {
+    "background_file": "sw_ep09_06_doom_vs_thanos.jpg",
+    "kicker": "SECRET WARS",
+    "headline": "DOOM VS THANOS",
+    "subline": "HINDI ANIME MOVIE",
+    "badge": "EP 9",
+    "accent": "#F59E0B"
+  },
+  "description": "Secret Wars Ep 9: Two Spider-Men, Zombie Army & Doom vs Thanos | Hindi Anime\n\nस्ट्रेंज के जाने के बाद द शील्ड में दरारें पड़ गईं — पीटर और माइल्स ने भूखे मॉलिक्यूल मैन को एक बर्गर दिया, द थिंग महादीवार बनकर ढहा, ब्लैक पैंथर ज़ॉम्बी सेना लेकर उतरा, और डूम ने एक पल में थानोस को ख़त्म कर दिया!\n\nDisclaimer: Original unofficial fan-story adaptation by DramaUnwind Studio (AI-assisted visuals & voiceover).\n\n#SecretWars #DoomVsThanos #GodEmperorDoom #SpiderMan #HindiAnime #MarvelHindi #DramaUnwindStudio",
   "tags": [
     "Secret Wars",
-    "Secret Wars Hindi",
+    "Secret Wars Ep 9",
+    "Doom vs Thanos Hindi",
+    "Molecule Man Burger",
     "God Emperor Doom",
-    "Avengers Secret Wars 2027",
-    "Hindi Movie Story",
+    "Hindi Anime Story",
     "DramaUnwind Studio"
   ],
   "aspect_ratio": "16:9",
   "voice": "hi-IN-MadhurNeural",
-  "voice_rate": "-4%",
-  "voice_pitch": "-5Hz",
   "style": "anime-3d",
   "category_id": "24",
+  "whisper_prompt": "सीक्रेट वॉर्स, डॉक्टर डूम, स्ट्रेंज, द शील्ड, बियॉन्डर्स, मॉलिक्यूल मैन, ओवेन रीस, पीटर पार्कर, माइल्स मोरालेस, बर्गर, द थिंग, बेन ग्रिम, ब्लैक पैंथर, इन्फिनिटी गॉन्टलेट, थानोस, कैसल डूम।",
   "scenes": [
     {
-      "chapter_title": "प्रारंभ (Cold Open)",
-      "narration": "एक ही गलती... और डूम ने अपने इकलौते दोस्त को राख कर दिया। उधर द शील्ड के नीचे ज़ॉम्बीज़ की दहाड़ गूँज रही थी।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, colossal dark fortress wall shattering as flaming hordes clash beneath red lightning, no text",
-      "background_file": "ep09_scene_000.png",
-      "mood": "epic"
+      "chapter_title": "द शील्ड में दरारें",
+      "show_chapter_card": true,
+      "mood": "ominous",
+      "music_cue": "dark_drone",
+      "sfx": "thunder",
+      "camera": "punch_shake",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "embers",
+      "vfx": "lightning",
+      "weight": 1.0,
+      "background_file": "sw_ep09_01_shield_cracks.jpg"
     },
     {
-      "chapter_title": "फीनिक्स का अंत!",
-      "narration": "स्ट्रेंज ने हीरोज़ को पूरा सच बताया कि कैसे उसने और डूम ने बियॉन्डर्स को मारकर उनकी पावर ली!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, arcane blue flashback glow silhouetting three figures confronting blinding white giants, zero text, zero logos",
-      "background_file": "ep09_scene_001.png",
-      "mood": "curious"
+      "mood": "tense",
+      "music_cue": "tension_pulse",
+      "sfx": "boom",
+      "camera": "zoom_in",
+      "focus_crop": "upper_center",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "flicker",
+      "weight": 0.9,
+      "background_file": "sw_ep09_01_shield_cracks.jpg"
     },
     {
-      "chapter_title": "फीनिक्स का अंत!",
-      "narration": "तभी बाहर थॉर कॉर्प्स की भिड़ंत थानोस और कबाल से शुरू हो गई — और आसमान फटकर गॉड डूम उतरा!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, majestic green-cloaked armored deity landing gently inside blazing energy crater, zero text, zero logos",
-      "background_file": "ep09_scene_002.png",
-      "mood": "epic"
+      "chapter_title": "बियॉन्डर्स का असली राज़",
+      "show_chapter_card": true,
+      "mood": "shock",
+      "music_cue": "tension_pulse",
+      "sfx": "portal",
+      "camera": "zoom_out",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "vfx": "glitch",
+      "weight": 1.0,
+      "background_file": "sw_ep09_02_beyonders_bomb.jpg"
     },
     {
-      "chapter_title": "फीनिक्स का अंत!",
-      "narration": "फीनिक्स पावर से लैस साइक्लॉप्स ने कुछ पल डूम को पीछे ज़रूर धकेला!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, fiery solar phoenix blast roaring intensely against shimmering emerald barrier, zero text, zero logos",
-      "background_file": "ep09_scene_003.png",
-      "mood": "excited"
+      "mood": "ominous",
+      "music_cue": "dark_drone",
+      "sfx": "metal_clang",
+      "camera": "pan_right",
+      "focus_crop": "tight_center",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "flicker",
+      "weight": 0.9,
+      "background_file": "sw_ep09_02_beyonders_bomb.jpg"
     },
     {
-      "chapter_title": "फीनिक्स का अंत!",
-      "narration": "पर डूम ने अगले ही पल ठंडेपन से साइक्लॉप्स की गर्दन तोड़कर पूरी लड़ाई वहीं रोक दी!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, sudden stark flash of emerald silence freezing every fighter on the field, zero text, zero logos",
-      "background_file": "ep09_scene_004.png",
-      "mood": "shock"
+      "chapter_title": "एक बर्गर की क़ीमत",
+      "show_chapter_card": true,
+      "mood": "emotional",
+      "music_cue": "sorrow_strings",
+      "sfx": "heartbeat",
+      "camera": "zoom_in",
+      "focus_crop": "full",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "none",
+      "weight": 1.05,
+      "background_file": "sw_ep09_03_two_spiders_burger.jpg"
     },
     {
-      "chapter_title": "फीनिक्स का अंत!",
-      "narration": "उसने बचे हीरोज़ को घुटनों पर आने को कहा, मगर स्ट्रेंज ने उन्हें सुरक्षित टेलीपोर्ट कर दिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, bright golden scatter spell whisking shadowy survivors away instantly, zero text, zero logos",
-      "background_file": "ep09_scene_005.png",
-      "mood": "tense"
+      "mood": "heroic",
+      "music_cue": "sorrow_strings",
+      "sfx": "riser",
+      "camera": "pan_left",
+      "focus_crop": "right_third",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "none",
+      "weight": 0.95,
+      "background_file": "sw_ep09_03_two_spiders_burger.jpg"
     },
     {
-      "chapter_title": "फीनिक्स का अंत!",
-      "narration": "गुस्से में अंधे होकर डूम ने अपने इकलौते दोस्त स्ट्रेंज को भी एक ब्लास्ट में खत्म कर दिया!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, blinding green energy beam illuminating falling crimson cloak into ash, zero text, zero logos",
-      "background_file": "ep09_scene_006.png",
-      "mood": "cliffhanger"
+      "chapter_title": "महाजंग फट पड़ी!",
+      "show_chapter_card": true,
+      "mood": "epic",
+      "music_cue": "rebel_march",
+      "sfx": "boom",
+      "camera": "punch_shake",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "embers",
+      "vfx": "lightning",
+      "weight": 1.0,
+      "background_file": "sw_ep09_04_thing_wall_rises.jpg"
     },
     {
-      "chapter_title": "मूर्ति के नीचे राज़!",
-      "narration": "शेरिफ़ स्ट्रेंज के अंतिम संस्कार के बाद डूम चुपके से उसकी विशाल मूर्ति के नीचे बने गुप्त तहखाने में गया।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, solemn green-cloaked king descending shadowy spiral stairs beneath towering stone statue, zero text, zero logos",
-      "background_file": "ep09_scene_007.png",
-      "mood": "tense"
+      "mood": "heartbreak",
+      "music_cue": "rebel_march",
+      "sfx": "glass_shatter",
+      "camera": "zoom_out",
+      "focus_crop": "upper_center",
+      "impact_flash": false,
+      "particles": "speed_lines",
+      "vfx": "flicker",
+      "weight": 0.9,
+      "background_file": "sw_ep09_04_thing_wall_rises.jpg"
     },
     {
-      "chapter_title": "मूर्ति के नीचे राज़!",
-      "narration": "वहाँ कोई भगवान नहीं — बस थका हुआ, अकेला असली मॉलिक्यूल मैन बैठा था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, pale slender quiet man sitting calmly inside dim dusty chamber lit by soft white glow, zero text, zero logos",
-      "background_file": "ep09_scene_008.png",
-      "mood": "shock"
+      "mood": "epic",
+      "music_cue": "epic_climax",
+      "sfx": "thunder",
+      "camera": "pan_right",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "vfx": "rain",
+      "weight": 1.0,
+      "background_file": "sw_ep09_05_black_panther_army.jpg"
     },
     {
-      "chapter_title": "मूर्ति के नीचे राज़!",
-      "narration": "यहीं पूरा सच खुला: बियॉन्डर्स पहले दुनिया बनाते थे, फिर मॉलिक्यूल मैन के ज़रिए उन्हें उड़ाने लगे।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, glowing branching cosmic tree lighting up then shattering rapidly one branch at a time, zero text, zero logos",
-      "background_file": "ep09_scene_009.png",
-      "mood": "curious"
+      "mood": "tense",
+      "music_cue": "epic_climax",
+      "sfx": "metal_clang",
+      "camera": "zoom_in",
+      "focus_crop": "tight_center",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "glitch",
+      "weight": 0.9,
+      "background_file": "sw_ep09_05_black_panther_army.jpg"
     },
     {
-      "chapter_title": "मूर्ति के नीचे राज़!",
-      "narration": "डूम, स्ट्रेंज और ओवेन रीस ने हर दुनिया के मॉलिक्यूल मैन जोड़कर बम बनाया और बियॉन्डर्स को मिटा दिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, blinding circular explosion of glowing orbs swallowing towering white shapes, zero text, zero logos",
-      "background_file": "ep09_scene_010.png",
-      "mood": "epic"
+      "chapter_title": "डूम बनाम थानोस",
+      "show_chapter_card": true,
+      "mood": "battle",
+      "music_cue": "epic_climax",
+      "sfx": "boom",
+      "camera": "punch_shake",
+      "focus_crop": "full",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "vfx": "lightning",
+      "weight": 1.1,
+      "background_file": "sw_ep09_06_doom_vs_thanos.jpg"
     },
     {
-      "chapter_title": "मूर्ति के नीचे राज़!",
-      "narration": "अर्थ-616 के मॉलिक्यूल मैन ने सारी ताकत अपने अंदर समाई — और वो बस उसे डूम को दे रहा था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, gentle streaming silver energy thread rising upward through dark palace ceiling, zero text, zero logos",
-      "background_file": "ep09_scene_011.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "मूर्ति के नीचे राज़!",
-      "narration": "मतलब डूम भगवान नहीं, उधार के सिंहासन पर बैठा था! और उसने क्या चुराया?।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, regal emerald-lit hall wall displaying glowing abstract golden family silhouettes, zero text, zero logos",
-      "background_file": "ep09_scene_012.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "चुराया हुआ परिवार!",
-      "narration": "असीम शक्ति मिलने पर डूम ने सिर्फ़ दुनिया नहीं बदली — उसने अपने दुश्मन रीड की पूरी ज़िंदगी चुरा ली!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, grand ornate royal stained-glass silhouette frame flickering dimly behind a metallic green crown, zero text, zero logos",
-      "background_file": "ep09_scene_013.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "चुराया हुआ परिवार!",
-      "narration": "बैटलवर्ल्ड पर सू अब 'सूसन वॉन डूम' बनकर उसकी पत्नी थी — बिना रीड की एक भी याद के!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, mysterious cloaked noble silhouette in white-and-emerald gown standing beside an armored king silhouette, zero text, zero logos",
-      "background_file": "ep09_scene_014.png",
-      "mood": "emotional"
-    },
-    {
-      "chapter_title": "चुराया हुआ परिवार!",
-      "narration": "और रीड के दोनों बच्चे फ्रैंकलिन और वेलेरिया भी डूम को ही अपना असली पिता मानते थे!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, young golden-eyed boy and sharp-eyed genius girl standing solemnly under banners, zero text, zero logos",
-      "background_file": "ep09_scene_015.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "चुराया हुआ परिवार!",
-      "narration": "वेलेरिया तो फ्यूचर फाउंडेशन की 'जस्टिस डिविज़न' संभाल रही थी — और उसने हीरोज़ को ढूँढना शुरू किया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, sleek futuristic white-armored young strategist scanning glowing tracking grids, zero text, zero logos",
-      "background_file": "ep09_scene_016.png",
-      "mood": "tense"
-    },
-    {
-      "chapter_title": "चुराया हुआ परिवार!",
-      "narration": "उधर स्ट्रेंज द्वारा बचाए गए हीरोज़ अलग-अलग डोमेन्स में बिखर चुके थे।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, tiny blue silhouettes scattering safely across misty dark mountains, zero text, zero logos",
-      "background_file": "ep09_scene_017.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "चुराया हुआ परिवार!",
-      "narration": "और ठीक उसी रात, द शील्ड के नीचे थानोस आ खड़ा हुआ!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, two agile masked shadows scaling silently down steep obsidian fortress spires, zero text, zero logos",
-      "background_file": "ep09_scene_018.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "दो स्पाइडर-मैन!",
-      "narration": "सिर्फ़ तीन हफ्ते बाद ही बैटलवर्ल्ड में अफ़रा-तफरी और बगावत की आग फैल गई!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dusty golden desert armies marching with burning banners toward gothic spires, zero text, zero logos",
-      "background_file": "ep09_scene_019.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "दो स्पाइडर-मैन!",
-      "narration": "'द प्रॉफेट' नाम के रहस्यमयी नेता ने इजिप्टिया का पूरा साम्राज्य ही गिरा दिया।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, hooded commanding silhouette raising golden staff atop crumbling sandstone citadel, zero text, zero logos",
-      "background_file": "ep09_scene_020.png",
-      "mood": "excited"
-    },
-    {
-      "chapter_title": "दो स्पाइडर-मैन!",
-      "narration": "डूम ने तुरंत अपने सबसे वफ़ादार बैरन्स को उस बगावत को कुचलने के लिए भेज दिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, armored fantasy lords racing across misty plains with blazing weapons, zero text, zero logos",
-      "background_file": "ep09_scene_021.png",
-      "mood": "intense"
-    },
-    {
-      "chapter_title": "दो स्पाइडर-मैन!",
-      "narration": "उसी बीच रीड और द मेकर ने एक साथ मिलकर पीटर पार्कर और माइल्स को कैसल डूम में भेज दिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, twin red-blue and black-red agile acrobatic silhouettes dropping silently through shadows, zero text, zero logos",
-      "background_file": "ep09_scene_022.png",
-      "mood": "excited"
-    },
-    {
-      "chapter_title": "दो स्पाइडर-मैन!",
-      "narration": "अंदर वेलेरिया ने उन्हें रोका और पूछा — शेरिफ़ स्ट्रेंज को किसने मारा? पीटर ने सच बता दिया कि हम में से किसी ने नहीं!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, tense quiet confrontation between genius girl and two crouched masked heroes, zero text, zero logos",
-      "background_file": "ep09_scene_023.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "दो स्पाइडर-मैन!",
-      "narration": "और फिर दोनों स्पाइडर-मैन तहखाने में पहुँचे — जहाँ एक हैमबर्गर ने पूरा ब्रह्मांड बचा लिया!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, soft golden spotlight shining humbly onto a simple paper-wrapped burger, zero text, zero logos",
-      "background_file": "ep09_scene_024.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "जादुई बर्गर!",
-      "narration": "मूर्ति के ठीक नीचे दोनों स्पाइडर-मैन की मुलाक़ात असली मॉलिक्यूल मैन ओवेन रीस से हुई!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, two masked silhouettes peering gently across dusty chamber toward pale seated man, zero text, zero logos",
-      "background_file": "ep09_scene_025.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "जादुई बर्गर!",
-      "narration": "वो बेचारा सालों से असली खाने के लिए तरस रहा था — और बिल्कुल भुखमरी के करीब था।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, dim tired eyes lifting hopefully beneath cool overhead lantern haze, zero text, zero logos",
-      "background_file": "ep09_scene_026.png",
-      "mood": "emotional"
-    },
-    {
-      "chapter_title": "जादुई बर्गर!",
-      "narration": "तभी माइल्स ने अपनी जेब से एक पुराना दबा हुआ हैमबर्गर निकालकर उसे प्यार से दे दिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, small gloved hand offering a simple foil-wrapped glowing burger warmly in shadow, zero text, zero logos",
-      "background_file": "ep09_scene_027.png",
-      "mood": "happy"
-    },
-    {
-      "chapter_title": "जादुई बर्गर!",
-      "narration": "वो पल देखने में एकदम छोटा और मज़ेदार था — जैसे कोई आम सी दोस्ती!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, joyful warm smile lighting up pale starving face as crumbs fall gently, zero text, zero logos",
-      "background_file": "ep09_scene_028.png",
-      "mood": "happy"
-    },
-    {
-      "chapter_title": "जादुई बर्गर!",
-      "narration": "पर ब्रह्मांड की सारी ताकत रखने वाले मॉलिक्यूल मैन ने वो एक अहसान कभी नहीं भुलाया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, subtle cosmic white energy halo shimmering briefly behind gentle grateful eyes, zero text, zero logos",
-      "background_file": "ep09_scene_029.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "जादुई बर्गर!",
-      "narration": "आखिरी इश्यू में यही बर्गर सबसे बड़ा चमत्कार करेगा!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, two bitter rival kings stepping together into golden sorcerer's vault, zero text, zero logos",
-      "background_file": "ep09_scene_030.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "टूटी हुई दीवार!",
-      "narration": "ब्लैक पैंथर और नेमोर एक-दूसरे से बेइंतहा नफरत करते थे — फिर भी स्ट्रेंज की चाबी लेकर आइल ऑफ़ अगामोटो गए!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, panther warrior and winged sea king walking side by side through misty golden arch, zero text, zero logos",
-      "background_file": "ep09_scene_031.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "टूटी हुई दीवार!",
-      "narration": "वहाँ उन्हें स्ट्रेंज का खज़ाना मिला — जिसमें एक इन्फिनिटी गौंटलेट भी था जो सिर्फ़ इसी एक डोमेन में काम करता था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, gleaming golden bejeweled gauntlet resting atop luminous mystic pedestal, zero text, zero logos",
-      "background_file": "ep09_scene_032.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "टूटी हुई दीवार!",
-      "narration": "उधर पकड़े गए थानोस ने चालाकी से उस महा-दीवार 'द शील्ड' से बात की और उसे सच बता दिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, shadowy titan speaking calmly against massive textured bronze stone cliff face, zero text, zero logos",
-      "background_file": "ep09_scene_033.png",
-      "mood": "curious"
-    },
-    {
-      "chapter_title": "टूटी हुई दीवार!",
-      "narration": "थानोस के शब्दों ने असर किया — वो दीवार असल में बेन ग्रिम का एक विशाल रूप थी!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, towering orange-rock colossal wall trembling deeply as glowing stone eyes blink awake, zero text, zero logos",
-      "background_file": "ep09_scene_034.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "टूटी हुई दीवार!",
-      "narration": "बेन ग्रिम ने डूम के खिलाफ़ बगावत की — और पूरी महा-दीवार उठकर खड़ी हो गई और ढह गई!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, monumental stone fortress wall collapsing into dramatic cascading dust and thunder, zero text, zero logos",
-      "background_file": "ep09_scene_035.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "टूटी हुई दीवार!",
-      "narration": "अब कैसल डूम पर ज़ॉम्बीज़ और हीरोज़ की सबसे बड़ी चढ़ाई होगी!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, regal black-suited hero lifting golden glowing gauntlet before shadowy undead army, zero text, zero logos",
-      "background_file": "ep09_scene_036.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "ज़ॉम्बी की फौज!",
-      "narration": "सबसे बड़ा खुलासा: बगावती 'द प्रॉफेट' असल में मैक्सिमस था जो पूरी फौज लेकर कैसल डूम चढ़ आया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, shimmering hooded schemer lifting crown amid cheering army at fortress gates, zero text, zero logos",
-      "background_file": "ep09_scene_037.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "ज़ॉम्बी की फौज!",
-      "narration": "और उधर जेन फोस्टर के थॉर ने पूरे थॉर कॉर्प्स को डूम के खिलाफ़ बगावत करने को मना लिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, golden-armored female thunder warrior raising gleaming hammer as sky squad flips, zero text, zero logos",
-      "background_file": "ep09_scene_038.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "ज़ॉम्बी की फौज!",
-      "narration": "मैएस्ट्रो अपनी वर्ल्डब्रेकर्स फौज के साथ कूदा — और शोर के बीच रीड व मेकर चुपके से अंदर घुस गए!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, massive battle clouds obscuring two stealthy silhouettes slipping into inner castle, zero text, zero logos",
-      "background_file": "ep09_scene_039.png",
-      "mood": "tense"
-    },
-    {
-      "chapter_title": "ज़ॉम्बी की फौज!",
-      "narration": "उसी पल ब्लैक पैंथर — किंग ऑफ़ द डेड — ने पूरे डेडलैंड्स के ज़ॉम्बीज़ को अपनी ओर मिला लिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, black-and-gold armored king commanding eerie luminous glowing-eyed undead horde, zero text, zero logos",
-      "background_file": "ep09_scene_040.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "ज़ॉम्बी की फौज!",
-      "narration": "चारों तरफ़ से थॉर कॉर्प्स, हल्क आर्मी और ज़ॉम्बीज़ — डूम का किला हिल चुका था!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, colossal wide fantasy siege frame bursting with lightning, green fire, and crimson smoke, zero text, zero logos",
-      "background_file": "ep09_scene_041.png",
-      "mood": "epic"
-    },
-    {
-      "chapter_title": "ज़ॉम्बी की फौज!",
-      "narration": "तभी बाहर एक बच्चा और ग्रह-भक्षी खड़े मिले।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, giant rocky hero halting suddenly before a tiny glowing boy and purple giant, zero text, zero logos",
-      "background_file": "ep09_scene_042.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "थानोस की मौत!",
-      "narration": "विशाल शील्ड बना बेन ग्रिम जब कैसल डूम की तरफ़ बढ़ा, तो सामने फ्रैंकलिन और गैलैक्टस खड़े मिले!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, giant orange rock titan pausing before glowing golden boy flanked by colossal cosmic guardian, zero text, zero logos",
-      "background_file": "ep09_scene_043.png",
-      "mood": "dramatic"
-    },
-    {
-      "chapter_title": "थानोस की मौत!",
-      "narration": "फ्रैंकलिन ने कहा कि डूम उसके पिता हैं — और बेन समझ गया वो अपनी ही दोस्त सू के बेटे को देख रहा है!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, heartbreaking soft close-up of huge rocky eyes softening with pure sorrow, zero text, zero logos",
-      "background_file": "ep09_scene_044.png",
-      "mood": "emotional"
-    },
-    {
-      "chapter_title": "थानोस की मौत!",
-      "narration": "एक बच्चे पर हाथ उठाने के बजाय, बेन ने खुद को गैलैक्टस के हाथों शांत रहकर खत्म हो जाने दिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, blinding soft cosmic flash gently fading colossal rock figure into floating dust, zero text, zero logos",
-      "background_file": "ep09_scene_045.png",
-      "mood": "emotional"
-    },
-    {
-      "chapter_title": "थानोस की मौत!",
-      "narration": "दूसरी तरफ़ डूम ने थानोस को एक बैरनी देने का ऑफर दिया — जिसे थानोस ने घमंड से ठुकरा दिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, titanic purple warlord scoffing proudly beneath floating green-cloaked metal king, zero text, zero logos",
-      "background_file": "ep09_scene_046.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "थानोस की मौत!",
-      "narration": "पलक झपकते ही गॉड एम्परर डूम ने हाथ डालकर थानोस का पूरा कंकाल बाहर खींच लिया!",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, stark dramatic comic silhouette flash of bright emerald power erasing roaring giant, zero text, zero logos",
-      "background_file": "ep09_scene_047.png",
-      "mood": "shock"
-    },
-    {
-      "chapter_title": "थानोस की मौत!",
-      "narration": "पर तभी इन्फिनिटी गौंटलेट लिए ब्लैक पैंथर और नेमोर आ पहुँचे!।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, cinematic lighting, dynamic camera angle, golden gauntlet illuminating determined silhouettes as rival scientist enters basement, zero text, zero logos",
-      "background_file": "ep09_scene_048.png",
-      "mood": "cliffhanger"
-    },
-    {
-      "chapter_title": "अगला अध्याय",
-      "narration": "थानोस की हड्डियाँ धूल बनकर उड़ गईं... पर ठीक उसी पल इन्फिनिटी गौंटलेट की चमक से पूरा कैसल डूम काँप उठा।",
-      "visual_prompt": "Wide 16:9 cel-shaded 3D anime frame, armored silhouette raising a glowing multicolored gauntlet before a castle courtyard, no text",
-      "background_file": "ep09_scene_049.png",
-      "mood": "cliffhanger"
+      "mood": "cliffhanger",
+      "music_cue": "dark_drone",
+      "sfx": "boom",
+      "camera": "zoom_in",
+      "focus_crop": "upper_center",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "flicker",
+      "weight": 0.95,
+      "background_file": "sw_ep09_06_doom_vs_thanos.jpg"
     }
   ]
 }
