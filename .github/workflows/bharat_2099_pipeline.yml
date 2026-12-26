@@ -46,7 +46,7 @@ jobs:
         run: |
           RAW="${{ inputs.episodes }}"
           if [ -z "$RAW" ] || [ "$RAW" = "all" ]; then
-            LIST='["b2099_ep01","b2099_ep02","b2099_ep03","b2099_ep04","b2099_ep05"]'
+            LIST='["b2099_ep01","b2099_ep02","b2099_ep03","b2099_ep04","b2099_ep05","b2099_ep06","b2099_ep07","b2099_ep08","b2099_ep09","b2099_ep10"]'
           else
             LIST=$(python3 -c "import json, sys; items=[x.strip() for x in sys.argv[1].split(',') if x.strip()]; print(json.dumps(items))" "$RAW")
           fi
