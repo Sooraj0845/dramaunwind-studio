@@ -406,9 +406,11 @@ def build_director_ass(
                     f"Dialogue: 3,{ass_ts(c0)},{ass_ts(c1)},Caption,,0,0,0,,{{\\c{col}\\fad(80,80)}}{txt}"
                 )
         else:
-            c0 = float(sc.get("speech_start_sec", st))
-            c1 = float(sc.get("speech_end_sec", st + dur))
-            lines.append(f"Dialogue: 3,{ass_ts(c0)},{ass_ts(c1)},Caption,,0,0,0,,{wrap_hindi(sc['narration'], max_chars)}")
+            fallback_txt = str(sc.get("narration") or "").strip()
+            if fallback_txt:
+                c0 = float(sc.get("speech_start_sec", st))
+                c1 = float(sc.get("speech_end_sec", st + dur))
+                lines.append(f"Dialogue: 3,{ass_ts(c0)},{ass_ts(c1)},Caption,,0,0,0,,{wrap_hindi(fallback_txt, max_chars)}")
 
         if sc.get("show_chapter_card") and sc.get("chapter_title"):
             k0 = st + 0.08
