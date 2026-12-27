@@ -1,0 +1,104 @@
+name: Patna Winters K-Drama Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "Comma-separated episode IDs (e.g. pw_ep01,pw_ep02) or 'all'"
+        required: true
+        default: "pw_ep01,pw_ep02"
+        type: string
+      whisper_model:
+        description: "Whisper model for Hindi dialogue subtitles"
+        required: true
+        default: "small"
+        type: choice
+        options: ["tiny", "base", "small"]
+      fps:
+        description: "Render FPS"
+        required: true
+        default: "24"
+        type: choice
+        options: ["24", "30"]
+      skip_upload:
+        description: "Skip YouTube upload (save MP4/SRT/thumb artifacts only)"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      episodes: ${{ steps.resolve.outputs.episodes }}
+    steps:
+      - name: Resolve episode matrix
+        id: resolve
+        run: |
+          RAW="${{ inputs.episodes }}"
+          if [ -z "$RAW" ] || [ "$RAW" = "all" ]; then
+            LIST='["pw_ep01","pw_ep02"]'
+          else
+            LIST=$(python3 -c "import json, sys; items=[x.strip() for x in sys.argv[1].split(',') if x.strip()]; print(json.dumps(items))" "$RAW")
+          fi
+          echo "Resolved matrix: $LIST"
+          echo "episodes=$LIST" >> "$GITHUB_OUTPUT"
+
+  render-kdrama:
+    needs: prepare-matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        episode: ${{ fromJson(needs.prepare-matrix.outputs.episodes) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg & Hindi Devanagari fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core fonts-lohit-deva
+
+      - name: Install Python dependencies & CPU Whisper
+        run: |
+          pip install -r requirements.txt
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu torch openai-whisper
+
+      - name: Render Romantic Winter K-Drama Episode
+        run: |
+          python scripts/render_kdrama.py \
+            --episode "${{ matrix.episode }}" \
+            --whisper-model "${{ inputs.whisper_model }}" \
+            --fps "${{ inputs.fps }}"
+
+      - name: Upload K-Drama Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: patna-winters-${{ matrix.episode }}-${{ github.run_number }}
+          path: |
+            output/${{ matrix.episode }}.mp4
+            output/${{ matrix.episode }}.srt
+            output/${{ matrix.episode }}_thumb.jpg
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload to YouTube (private)
+        if: ${{ !inputs.skip_upload }}
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_PRIVACY_STATUS: "private"
+        run: python scripts/upload_youtube.py --episode "${{ matrix.episode }}"

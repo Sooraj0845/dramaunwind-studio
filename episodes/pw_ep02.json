@@ -1,0 +1,33 @@
+{
+  "id": "pw_ep02",
+  "title": "Patna Winters Ep 2: Ganga Kinare Jalebi & Cycle | Bihar K-Drama Romance",
+  "series_kicker": "PATNA WINTERS  •  EP 2",
+  "episode_card_title": "गंगा किनारे जलेबी और साइकिल",
+  "thumbnail_clip": "pw_ep02_10.mp4",
+  "climax_start_ratio": 0.55,
+  "climax_end_ratio": 0.96,
+  "voice": "hi-IN-MadhurNeural",
+  "category_id": "24",
+  "description": "Patna Winters Ep 2: Ganga Kinare Jalebi & Cycle | Bihar K-Drama Romance\n\nसुबह की सुनहरी कोहरे वाली धूप, गंगा मरीन ड्राइव, गरम जलेबी पर पहली नज़दीकी, और कबीर-मीरा की प्यारी डबल सवारी!\n\nOriginal Hindi romantic animated series by DramaUnwind Studio.\n\n#PatnaWinters #BiharLoveStory #HindiKDrama #RomanticAnime #HindiShorts #DramaUnwindStudio",
+  "tags": [
+    "Patna Winters",
+    "Bihar KDrama",
+    "Ganga Marine Drive",
+    "Hindi Romantic Anime",
+    "Hindi Shorts",
+    "DramaUnwind Studio"
+  ],
+  "whisper_prompt": "पटना, गंगा, जलेबी, मफलर, कबीर, मीरा, मिस्टर इंजीनियर, बोनस, दोस्ती, डबल सवारी, संक्रांति, पतंग।",
+  "clips": [
+    "pw_ep02_01.mp4",
+    "pw_ep02_02.mp4",
+    "pw_ep02_03.mp4",
+    "pw_ep02_04.mp4",
+    "pw_ep02_05.mp4",
+    "pw_ep02_06.mp4",
+    "pw_ep02_07.mp4",
+    "pw_ep02_08.mp4",
+    "pw_ep02_09.mp4",
+    "pw_ep02_10.mp4"
+  ]
+}
