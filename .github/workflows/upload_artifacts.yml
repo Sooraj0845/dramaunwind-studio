@@ -19,6 +19,8 @@ on:
           - "bharat_2099_full_movie"
           - "secret_wars_full_movie"
           - "b2099_trailer"
+          - "pw_ep01"
+          - "pw_ep02"
       run_id_override:
         description: "Optional GitHub Actions Run ID override (blank = use saved default run)"
         required: false
@@ -59,7 +61,9 @@ jobs:
               "ep10": ("51980897318", "secret-wars-vo-ep10-4", "episode"),
               "bharat_2099_full_movie": ("51979012911", "bharat_2099-full-movie-1", "movie"),
               "secret_wars_full_movie": ("51980967614", "secret_wars-full-movie-2", "movie"),
-              "b2099_trailer": ("", "bharat-2099-trailer-1", "episode"),
+              "b2099_trailer": ("52074914579", "bharat-2099-trailer-1", "episode"),
+              "pw_ep01": ("52088758164", "patna-winters-pw_ep01-1", "episode"),
+              "pw_ep02": ("52088758164", "patna-winters-pw_ep02-1", "episode"),
           }
           run_id, art_name, kind = presets[target]
           if override:
