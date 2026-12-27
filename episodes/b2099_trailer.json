@@ -1,0 +1,177 @@
+{
+  "id": "b2099_trailer",
+  "title": "BHARAT 2099: Official Season 1 Trailer | Hindi Cyberpunk Anime",
+  "series_badge": "BHARAT 2099 • TRAILER",
+  "thumbnail": {
+    "background_file": "b2099_ep05_05.jpg",
+    "kicker": "OFFICIAL TRAILER",
+    "headline": "BHARAT 2099",
+    "subline": "SEASON 1 • 10 EPISODES",
+    "badge": "TRAILER",
+    "accent": "#06B6D4"
+  },
+  "description": "BHARAT 2099: Official Season 1 Trailer | Hindi Cyberpunk Anime\n\nसाल 2099 में आसमान बिक चुका है — साँस लेने से लेकर सूरज की धूप तक सब पर क़ीमत लगी है। और तीन आम भारतीय, दिल्ली से कोलकाता तक, पूरी दुनिया की सबसे बड़ी चोरी करने निकल पड़े हैं!\n\nWatch Episodes 1–10 + Full Season 1 Movie on DramaUnwind Studio.\n\n#Bharat2099 #HindiAnime #CyberpunkIndia #AnimeTrailer #HindiShorts #DramaUnwindStudio",
+  "tags": [
+    "Bharat 2099",
+    "Bharat 2099 Trailer",
+    "Hindi Cyberpunk Anime",
+    "Indian Anime Trailer",
+    "Hindi Shorts",
+    "DramaUnwind Studio"
+  ],
+  "aspect_ratio": "9:16",
+  "voice": "hi-IN-MadhurNeural",
+  "voice_rate": "-2%",
+  "voice_pitch": "-7Hz",
+  "style": "anime-3d",
+  "category_id": "24",
+  "scenes": [
+    {
+      "chapter_title": "BHARAT 2099",
+      "show_chapter_card": true,
+      "mood": "ominous",
+      "music_cue": "dark_drone",
+      "sfx": "thunder",
+      "camera": "punch_shake",
+      "impact_flash": true,
+      "particles": "embers",
+      "vfx": "rain",
+      "background_file": "b2099_ep01_01.jpg",
+      "narration": "साल दो हज़ार निन्यानवे में... भारत का आसमान बिक चुका है।"
+    },
+    {
+      "mood": "tense",
+      "music_cue": "tension_pulse",
+      "sfx": "boom",
+      "camera": "zoom_in",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "vfx": "glitch",
+      "background_file": "b2099_ep01_04.jpg",
+      "narration": "दिल्ली में साँस पैसों से बिकती है।"
+    },
+    {
+      "mood": "epic",
+      "music_cue": "tension_pulse",
+      "sfx": "whoosh",
+      "camera": "punch_shake",
+      "impact_flash": false,
+      "particles": "embers",
+      "vfx": "rain",
+      "background_file": "b2099_ep02_02.jpg",
+      "narration": "मुंबई समंदर में डूब चुकी है।"
+    },
+    {
+      "mood": "battle",
+      "music_cue": "rebel_march",
+      "sfx": "glass_shatter",
+      "camera": "punch_shake",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "vfx": "lightning",
+      "background_file": "b2099_ep03_04.jpg",
+      "narration": "जयपुर में धूप जान लेती है।"
+    },
+    {
+      "mood": "tense",
+      "music_cue": "rebel_march",
+      "sfx": "metal_clang",
+      "camera": "zoom_in",
+      "impact_flash": false,
+      "particles": "speed_lines",
+      "vfx": "glitch",
+      "background_file": "b2099_ep04_02.jpg",
+      "narration": "और बेंगलुरु का एआई... भविष्य पढ़ता है।"
+    },
+    {
+      "mood": "emotional",
+      "music_cue": "sorrow_strings",
+      "sfx": "heartbeat",
+      "camera": "zoom_in",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "none",
+      "background_file": "b2099_ep04_04.jpg",
+      "narration": "पर तीन आम भारतीय..."
+    },
+    {
+      "mood": "shock",
+      "music_cue": "tension_pulse",
+      "sfx": "boom",
+      "camera": "punch_shake",
+      "impact_flash": true,
+      "particles": "embers",
+      "vfx": "rain",
+      "background_file": "b2099_ep05_04.jpg",
+      "narration": "सिर्फ़ एक चाय की केतली... और दिमाग़ के दम पर!"
+    },
+    {
+      "mood": "ominous",
+      "music_cue": "epic_climax",
+      "sfx": "thunder",
+      "camera": "zoom_out",
+      "impact_flash": true,
+      "particles": "embers",
+      "vfx": "lightning",
+      "background_file": "b2099_ep06_01.jpg",
+      "narration": "पचास साल पुराने दुश्मन से टकराने निकले हैं।"
+    },
+    {
+      "mood": "heroic",
+      "music_cue": "epic_climax",
+      "sfx": "portal",
+      "camera": "pan_right",
+      "impact_flash": false,
+      "particles": "snow",
+      "vfx": "flicker",
+      "background_file": "b2099_ep07_04.jpg",
+      "narration": "चेन्नई के समंदर से..."
+    },
+    {
+      "mood": "epic",
+      "music_cue": "epic_climax",
+      "sfx": "whoosh",
+      "camera": "zoom_in",
+      "impact_flash": true,
+      "particles": "speed_lines",
+      "vfx": "none",
+      "background_file": "b2099_ep08_03.jpg",
+      "narration": "हैदराबाद के बादलों तक!"
+    },
+    {
+      "mood": "battle",
+      "music_cue": "epic_climax",
+      "sfx": "boom",
+      "camera": "punch_shake",
+      "impact_flash": true,
+      "particles": "embers",
+      "vfx": "rain",
+      "background_file": "b2099_ep09_01.jpg",
+      "narration": "जब पूरा देश उठ खड़ा होगा..."
+    },
+    {
+      "mood": "heroic",
+      "music_cue": "epic_climax",
+      "sfx": "riser",
+      "camera": "zoom_out",
+      "impact_flash": true,
+      "particles": "snow",
+      "vfx": "rain",
+      "background_file": "b2099_ep10_04.jpg",
+      "narration": "तो आसमान आज़ाद होगा!"
+    },
+    {
+      "chapter_title": "10 EPISODES • FULL MOVIE",
+      "show_chapter_card": true,
+      "mood": "cliffhanger",
+      "music_cue": "dark_drone",
+      "sfx": "boom",
+      "camera": "zoom_in",
+      "impact_flash": true,
+      "particles": "embers",
+      "vfx": "glitch",
+      "background_file": "b2099_ep10_05.jpg",
+      "narration": "भारत 2099 — सीज़न वन, अब सब्सक्राइब करो!"
+    }
+  ]
+}

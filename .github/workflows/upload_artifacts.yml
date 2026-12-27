@@ -1,0 +1,129 @@
+name: Upload Saved Artifacts to YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Saved video artifact to upload (zero re-render, zero PC download!)"
+        required: true
+        default: "b2099_ep02"
+        type: choice
+        options:
+          - "b2099_ep02"
+          - "b2099_ep03"
+          - "b2099_ep04"
+          - "b2099_ep09"
+          - "b2099_ep10"
+          - "ep09"
+          - "ep10"
+          - "bharat_2099_full_movie"
+          - "secret_wars_full_movie"
+          - "b2099_trailer"
+      run_id_override:
+        description: "Optional GitHub Actions Run ID override (blank = use saved default run)"
+        required: false
+        default: ""
+        type: string
+      publish_at:
+        description: "Optional UTC ISO-8601 schedule time (e.g. 2026-12-28T14:30:00Z = 8:00 PM IST; blank = private draft)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve artifact metadata
+        id: meta
+        run: |
+          python3 - <<'PY'
+          import os
+          target = "${{ inputs.target }}"
+          override = "${{ inputs.run_id_override }}".strip()
+          presets = {
+              "b2099_ep02": ("51976064912", "bharat-2099-b2099_ep02-2", "episode"),
+              "b2099_ep03": ("51976064912", "bharat-2099-b2099_ep03-2", "episode"),
+              "b2099_ep04": ("51976064912", "bharat-2099-b2099_ep04-2", "episode"),
+              "b2099_ep09": ("51976064912", "bharat-2099-b2099_ep09-2", "episode"),
+              "b2099_ep10": ("51976064912", "bharat-2099-b2099_ep10-2", "episode"),
+              "ep09": ("51978946074", "secret-wars-vo-ep09-3", "episode"),
+              "ep10": ("51980897318", "secret-wars-vo-ep10-4", "episode"),
+              "bharat_2099_full_movie": ("51979012911", "bharat_2099-full-movie-1", "movie"),
+              "secret_wars_full_movie": ("51980967614", "secret_wars-full-movie-2", "movie"),
+              "b2099_trailer": ("", "bharat-2099-trailer-1", "episode"),
+          }
+          run_id, art_name, kind = presets[target]
+          if override:
+              run_id = override
+          if not run_id:
+              raise SystemExit(f"Provide run_id_override for {target}!")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"run_id={run_id}\n")
+              f.write(f"artifact_name={art_name}\n")
+              f.write(f"kind={kind}\n")
+          print(f"Resolved {target}: run_id={run_id}, artifact={art_name}, kind={kind}")
+          PY
+
+      - name: Download saved artifact directly inside GitHub
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.artifact_name }}
+          run-id: ${{ steps.meta.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: output
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Upload artifact to YouTube
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_PRIVACY_STATUS: "private"
+        run: |
+          set -e
+          TARGET="${{ inputs.target }}"
+          KIND="${{ steps.meta.outputs.kind }}"
+          PUBLISH_AT="${{ inputs.publish_at }}"
+
+          if [ "$KIND" = "episode" ]; then
+            if [ -n "$PUBLISH_AT" ]; then
+              python scripts/upload_youtube.py --episode "$TARGET" --publish-at "$PUBLISH_AT"
+            else
+              python scripts/upload_youtube.py --episode "$TARGET"
+            fi
+          elif [ "$TARGET" = "bharat_2099_full_movie" ]; then
+            python scripts/upload_youtube.py \
+              --mp4 "output/bharat_2099_full_movie.mp4" \
+              --title "BHARAT 2099: Complete Season 1 Full Movie | Hindi Cyberpunk Anime" \
+              --description "साल 2099 की दुनिया में आसमान बिक चुका है — देखिए दिल्ली, मुंबई, जयपुर, बेंगलुरु, कोलकाता, चेन्नई और हैदराबाद की सबसे बड़ी चोरियाँ एक ही नॉन-स्टॉप फ़िल्म में!\n\nOriginal Hindi cyberpunk anime series by DramaUnwind Studio.\n\n#Bharat2099 #HindiAnime #CyberpunkIndia #FullMovie #DramaUnwindStudio" \
+              --chapters-file "output/bharat_2099_full_movie_chapters.txt" \
+              --tags "Bharat 2099,Bharat 2099 Full Movie,Hindi Cyberpunk Anime,Hindi Anime Movie,DramaUnwind Studio" \
+              --publish-at "$PUBLISH_AT"
+          elif [ "$TARGET" = "secret_wars_full_movie" ]; then
+            python scripts/upload_youtube.py \
+              --mp4 "output/secret_wars_full_movie.mp4" \
+              --title "Secret Wars Full Movie in Hindi: 1984 to 2015 Finale | Anime Story" \
+              --description "1984 के पहले पोर्टल से 2015 के बैटलवर्ल्ड और नए मल्टीवर्स के जन्म तक — सीक्रेट वॉर्स की पूरी महागाथा एक ही फ़िल्म में!\n\nDisclaimer: Unofficial fan-story adaptation by DramaUnwind Studio (AI-assisted visuals & voiceover).\n\n#SecretWars #GodEmperorDoom #MarvelHindi #HindiAnime #FullMovie #DramaUnwindStudio" \
+              --chapters-file "output/secret_wars_full_movie_chapters.txt" \
+              --tags "Secret Wars,Secret Wars Full Movie Hindi,God Emperor Doom,Marvel Hindi Story,Hindi Anime Movie,DramaUnwind Studio" \
+              --publish-at "$PUBLISH_AT"
+          fi

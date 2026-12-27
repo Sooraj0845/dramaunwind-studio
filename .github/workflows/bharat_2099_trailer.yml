@@ -1,0 +1,71 @@
+name: Bharat 2099 Official Trailer Builder
+
+on:
+  workflow_dispatch:
+    inputs:
+      fps:
+        description: "Render FPS"
+        required: true
+        default: "24"
+        type: choice
+        options: ["24", "30"]
+      skip_upload:
+        description: "Skip YouTube upload (save MP4/SRT/thumb artifact only)"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build-trailer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg & Hindi Devanagari fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core fonts-lohit-deva
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Step 1 — Generate Trailer Hindi VO & Cinema Score
+        run: python scripts/generate_voice.py --episode b2099_trailer
+
+      - name: Step 2 — Generate Trailer Thumbnail
+        run: python scripts/generate_thumbnail.py --episode b2099_trailer
+
+      - name: Step 3 — Render 9:16 100%-Veo Official Trailer
+        run: python scripts/render_video.py --episode b2099_trailer --aspect-ratio "9:16" --fps "${{ inputs.fps }}"
+
+      - name: Step 4 — Upload Trailer Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bharat-2099-trailer-${{ github.run_number }}
+          path: |
+            output/b2099_trailer.mp4
+            output/b2099_trailer.srt
+            output/b2099_trailer_thumb.jpg
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Step 5 — Upload Trailer to YouTube (private)
+        if: ${{ !inputs.skip_upload }}
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_PRIVACY_STATUS: "private"
+        run: python scripts/upload_youtube.py --episode b2099_trailer

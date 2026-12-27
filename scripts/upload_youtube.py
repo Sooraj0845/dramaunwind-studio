@@ -75,20 +75,27 @@ def build_tags(raw_tags: List[str]) -> List[str]:
     return cleaned
 
 
-def upload_episode(episode_id: str) -> Dict[str, str]:
+def upload_video_file(
+    mp4_path: Path,
+    title: str,
+    description: str,
+    tags: List[str],
+    category_id: str = "24",
+    lang: str = "hi",
+    thumb_path: Path | None = None,
+    publish_at: str = "",
+) -> Dict[str, str]:
     load_dotenv()
-    ep_path = EPISODES_DIR / f"{episode_id}.json"
-    if not ep_path.exists():
-        ep_path = Path(episode_id)
-    episode = json.loads(ep_path.read_text(encoding="utf-8"))
-    ep_id = str(episode["id"])
-    mp4_path = OUTPUT_DIR / f"{ep_id}.mp4"
     if not mp4_path.exists():
-        raise FileNotFoundError(f"Rendered video not found: {mp4_path}. Run render_video.py first.")
+        raise FileNotFoundError(f"Video file not found: {mp4_path}")
 
     client_id, client_secret, refresh_token = load_oauth_credentials()
     privacy_status = os.getenv("YOUTUBE_PRIVACY_STATUS", "private").strip().lower()
     if privacy_status not in ("private", "unlisted", "public"):
+        privacy_status = "private"
+    # YouTube requires privacyStatus='private' when scheduling publishAt.
+    publish_at_clean = publish_at.strip()
+    if publish_at_clean:
         privacy_status = "private"
 
     from google.auth.transport.requests import Request  # type: ignore
@@ -108,31 +115,35 @@ def upload_episode(episode_id: str) -> Dict[str, str]:
     creds.refresh(Request())
     youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
 
-    title = str(episode["title"])[:100]
-    description = str(episode.get("description", ""))[:4950]
-    tags = build_tags(list(episode.get("tags", [])))
-    lang = "hi" if str(episode.get("voice", "")).startswith("hi-") else "en"
+    safe_title = str(title).strip()[:100]
+    safe_desc = str(description)[:4950]
+    safe_tags = build_tags(tags)
+
+    status_body: Dict[str, object] = {
+        "privacyStatus": privacy_status,
+        "selfDeclaredMadeForKids": False,
+        "containsSyntheticMedia": True,
+    }
+    if publish_at_clean:
+        status_body["publishAt"] = publish_at_clean
 
     body = {
         "snippet": {
-            "title": title,
-            "description": description,
-            "tags": tags,
-            "categoryId": str(episode.get("category_id", "24")),
+            "title": safe_title,
+            "description": safe_desc,
+            "tags": safe_tags,
+            "categoryId": str(category_id or "24"),
             "defaultAudioLanguage": lang,
             "defaultLanguage": lang,
         },
-        "status": {
-            "privacyStatus": privacy_status,
-            "selfDeclaredMadeForKids": False,
-            "containsSyntheticMedia": True,
-        },
+        "status": status_body,
     }
 
     media = MediaFileUpload(str(mp4_path), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
 
-    print(f"Uploading {mp4_path.name} ({privacy_status}) -> '{title}' ...")
+    sched_note = f", publishAt={publish_at_clean}" if publish_at_clean else ""
+    print(f"Uploading {mp4_path.name} ({privacy_status}{sched_note}) -> '{safe_title}' ...")
     response = None
     try:
         while response is None:
@@ -151,10 +162,9 @@ def upload_episode(episode_id: str) -> Dict[str, str]:
 
     video_id = response["id"]
     url = f"https://youtu.be/{video_id}"
-    print(f"UPLOAD COMPLETE: {url} (id={video_id}, privacy={privacy_status})")
+    print(f"UPLOAD COMPLETE: {url} (id={video_id}, privacy={privacy_status}{sched_note})")
 
-    thumb_path = OUTPUT_DIR / f"{ep_id}_thumb.jpg"
-    if thumb_path.exists():
+    if thumb_path and thumb_path.exists():
         try:
             youtube.thumbnails().set(
                 videoId=video_id,
@@ -167,11 +177,60 @@ def upload_episode(episode_id: str) -> Dict[str, str]:
     return {"video_id": video_id, "url": url, "privacy_status": privacy_status}
 
 
+def upload_episode(episode_id: str, publish_at: str = "") -> Dict[str, str]:
+    ep_path = EPISODES_DIR / f"{episode_id}.json"
+    if not ep_path.exists():
+        ep_path = Path(episode_id)
+    episode = json.loads(ep_path.read_text(encoding="utf-8"))
+    ep_id = str(episode["id"])
+    mp4_path = OUTPUT_DIR / f"{ep_id}.mp4"
+    thumb_path = OUTPUT_DIR / f"{ep_id}_thumb.jpg"
+    lang = "hi" if str(episode.get("voice", "")).startswith("hi-") else "en"
+    return upload_video_file(
+        mp4_path=mp4_path,
+        title=str(episode["title"]),
+        description=str(episode.get("description", "")),
+        tags=list(episode.get("tags", [])),
+        category_id=str(episode.get("category_id", "24")),
+        lang=lang,
+        thumb_path=thumb_path if thumb_path.exists() else None,
+        publish_at=publish_at,
+    )
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Upload rendered episode MP4 to YouTube via Data API v3.")
-    parser.add_argument("--episode", required=True, help="Episode ID under episodes/ (e.g. ep01) or JSON path.")
+    parser = argparse.ArgumentParser(description="Upload rendered episode or full-movie MP4 to YouTube via Data API v3.")
+    parser.add_argument("--episode", default="", help="Episode ID under episodes/ (e.g. ep01) or JSON path.")
+    parser.add_argument("--mp4", default="", help="Direct MP4 path (for compilations or saved artifacts).")
+    parser.add_argument("--thumb", default="", help="Optional thumbnail JPEG path.")
+    parser.add_argument("--title", default="", help="Override video title (max 100 chars).")
+    parser.add_argument("--description", default="", help="Override description.")
+    parser.add_argument("--chapters-file", default="", help="Optional chapters .txt to append into description.")
+    parser.add_argument("--tags", default="", help="Comma-separated tags when using --mp4.")
+    parser.add_argument("--category-id", default="24", help="YouTube categoryId (default 24 = Entertainment).")
+    parser.add_argument("--publish-at", default="", help="Optional ISO-8601 UTC schedule time (e.g. 2026-12-28T14:30:00Z).")
     args = parser.parse_args()
-    upload_episode(args.episode)
+
+    if args.mp4:
+        desc = args.description
+        if args.chapters_file and Path(args.chapters_file).exists():
+            chapters = Path(args.chapters_file).read_text(encoding="utf-8").strip()
+            if chapters:
+                desc = (desc.rstrip() + "\n\nChapters:\n" + chapters).strip()
+        tags = [t.strip() for t in args.tags.split(",") if t.strip()]
+        upload_video_file(
+            mp4_path=Path(args.mp4),
+            title=args.title,
+            description=desc,
+            tags=tags,
+            category_id=args.category_id,
+            thumb_path=Path(args.thumb) if args.thumb else None,
+            publish_at=args.publish_at,
+        )
+    elif args.episode:
+        upload_episode(args.episode, publish_at=args.publish_at)
+    else:
+        raise ValueError("Provide either --episode or --mp4.")
     return 0
 
 
