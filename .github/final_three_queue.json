@@ -1,0 +1,8 @@
+{
+  "run_tag": "2026-12-28-midnight-check",
+  "targets": [
+    "b2099_trailer",
+    "pw_ep01",
+    "pw_ep02"
+  ]
+}

@@ -1,0 +1,101 @@
+name: Upload Final Three Artifacts
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/final_three_queue.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  upload-final-three:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download b2099_trailer artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: bharat-2099-trailer-1
+          run-id: "52074914579"
+          github-token: ${{ github.token }}
+          path: output
+
+      - name: Download pw_ep01 artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: patna-winters-pw_ep01-1
+          run-id: "52088758164"
+          github-token: ${{ github.token }}
+          path: output
+
+      - name: Download pw_ep02 artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: patna-winters-pw_ep02-1
+          run-id: "52088758164"
+          github-token: ${{ github.token }}
+          path: output
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Upload remaining targets and record results
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_PRIVACY_STATUS: "private"
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          from datetime import datetime, timezone
+          sys.path.insert(0, "scripts")
+          import upload_youtube
+
+          queue = json.load(open(".github/final_three_queue.json", encoding="utf-8"))
+          targets = queue.get("targets") or []
+          results = {
+              "run_tag": queue.get("run_tag", ""),
+              "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+              "items": {},
+          }
+          for t in targets:
+              try:
+                  res = upload_youtube.upload_episode(t)
+                  results["items"][t] = {"ok": True, "url": res["url"], "video_id": res["video_id"]}
+              except Exception as exc:
+                  err = str(exc)
+                  results["items"][t] = {"ok": False, "error": err[:600]}
+                  # Stop immediately on uploadLimitExceeded so we don't spam failed uploads
+                  if "uploadLimitExceeded" in err or "quotaExceeded" in err:
+                      results["stopped_reason"] = "uploadLimitExceeded" if "uploadLimitExceeded" in err else "quotaExceeded"
+                      break
+
+          os.makedirs("docs", exist_ok=True)
+          with open("docs/final_three_status.json", "w", encoding="utf-8") as f:
+              json.dump(results, f, indent=2, ensure_ascii=False)
+          print(json.dumps(results, indent=2, ensure_ascii=False))
+          PY
+
+      - name: Commit status report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/final_three_status.json
+          git diff --cached --quiet || git commit -m "Update final three YouTube upload status [skip ci]"
+          git push origin main
