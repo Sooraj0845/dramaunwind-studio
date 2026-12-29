@@ -1,0 +1,108 @@
+name: Upload Bunty Ka What If Episodes
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/bunty_queue.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload-bunty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg (for poster thumbnails)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Upload pending Bunty Ka What If videos (private)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_PRIVACY_STATUS: "private"
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          import upload_youtube
+
+          manifest = json.load(open("episodes/bunty_what_if_manifest.json", encoding="utf-8"))
+          queue = json.load(open(".github/bunty_queue.json", encoding="utf-8"))
+          status_path = Path("docs/bunty_upload_status.json")
+          if status_path.exists():
+              status = json.loads(status_path.read_text(encoding="utf-8"))
+          else:
+              status = {"items": {}}
+          status["last_run_tag"] = queue.get("run_tag", "")
+          status["last_run_utc"] = datetime.now(timezone.utc).isoformat()
+          status.pop("stopped_reason", None)
+
+          for ep in manifest:
+              eid = ep["id"]
+              if status["items"].get(eid, {}).get("ok"):
+                  print(f"SKIP {eid} (already uploaded: {status['items'][eid]['url']})")
+                  continue
+              mp4 = Path(ep["file"])
+              if not mp4.exists():
+                  print(f"SKIP {eid} (file not pushed yet: {mp4})")
+                  continue
+              thumb = Path(f"/tmp/{eid}_thumb.jpg")
+              subprocess.run(
+                  ["ffmpeg", "-y", "-loglevel", "error", "-ss", "2.0", "-i", str(mp4), "-frames:v", "1", "-q:v", "2", str(thumb)],
+                  check=False,
+              )
+              try:
+                  res = upload_youtube.upload_video_file(
+                      mp4_path=mp4,
+                      title=ep["title"],
+                      description=ep["description"],
+                      tags=ep["tags"],
+                      category_id=ep.get("category_id", "24"),
+                      lang=ep.get("lang", "hi"),
+                      thumb_path=thumb if thumb.exists() else None,
+                  )
+                  status["items"][eid] = {
+                      "ok": True,
+                      "url": res["url"],
+                      "video_id": res["video_id"],
+                      "title": ep["title"],
+                  }
+              except Exception as exc:
+                  err = str(exc)
+                  status["items"][eid] = {"ok": False, "error": err[:500]}
+                  if "uploadLimitExceeded" in err or "quotaExceeded" in err:
+                      status["stopped_reason"] = "uploadLimitExceeded" if "uploadLimitExceeded" in err else "quotaExceeded"
+                      break
+
+          os.makedirs("docs", exist_ok=True)
+          status_path.write_text(json.dumps(status, indent=2, ensure_ascii=False), encoding="utf-8")
+          print(json.dumps(status, indent=2, ensure_ascii=False))
+          PY
+
+      - name: Commit upload status JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/bunty_upload_status.json
+          git diff --cached --quiet || git commit -m "Update Bunty Ka What If upload status [skip ci]"
+          git push origin main
