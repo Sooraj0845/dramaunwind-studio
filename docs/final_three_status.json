@@ -1,11 +1,21 @@
 {
-  "run_tag": "2026-12-28-midnight-check",
-  "timestamp_utc": "2026-12-28T08:15:59.008492+00:00",
+  "run_tag": "2026-12-29-final-upload",
+  "timestamp_utc": "2026-12-29T06:14:55.498764+00:00",
   "items": {
     "b2099_trailer": {
-      "ok": false,
-      "error": "<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they may upload.\". Details: \"[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]\">"
+      "ok": true,
+      "url": "https://youtu.be/LXggGwrsH-s",
+      "video_id": "LXggGwrsH-s"
+    },
+    "pw_ep01": {
+      "ok": true,
+      "url": "https://youtu.be/QkBghHRZTCQ",
+      "video_id": "QkBghHRZTCQ"
+    },
+    "pw_ep02": {
+      "ok": true,
+      "url": "https://youtu.be/JVG-AJkf_xk",
+      "video_id": "JVG-AJkf_xk"
     }
-  },
-  "stopped_reason": "uploadLimitExceeded"
+  }
 }
