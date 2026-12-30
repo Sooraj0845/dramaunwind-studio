@@ -31,11 +31,36 @@
       "title": "Bina Google Maps Aryabhatta Ko Kaise Dhoondha? | Bunty Ka What If Ep 5"
     },
     "ep06": {
-      "ok": false,
-      "error": "<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they may upload.\". Details: \"[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]\">"
+      "ok": true,
+      "url": "https://youtu.be/5rQb6X6KB1g",
+      "video_id": "5rQb6X6KB1g",
+      "title": "Bina Camera Raja Ki Reel! 20-Page Flipbook Trick | Bunty Ka What If Ep 6"
+    },
+    "ep07": {
+      "ok": true,
+      "url": "https://youtu.be/r-Z2iPDeRZc",
+      "video_id": "r-Z2iPDeRZc",
+      "title": "Shahi Baraat Mein DJ Nahi Tha — Ghode Ka Nagin Dance! | Bunty Ka What If Ep 7"
+    },
+    "ep08": {
+      "ok": true,
+      "url": "https://youtu.be/rUoxhHWlJuk",
+      "video_id": "rUoxhHWlJuk",
+      "title": "Ek Afwah Se Poora Darbar Hil Gaya! Forward Se Pehle Socho | Bunty Ka What If Ep 8"
+    },
+    "ep09": {
+      "ok": true,
+      "url": "https://youtu.be/2Utx_hC5D6g",
+      "video_id": "2Utx_hC5D6g",
+      "title": "Na Phone Na Map — Parchhai Paheli Se Rasta! | Bunty Ka What If Ep 9"
+    },
+    "ep10": {
+      "ok": true,
+      "url": "https://youtu.be/TOYHGsYOE-0",
+      "video_id": "TOYHGsYOE-0",
+      "title": "FINALE: Chabi Wala Aadmi Kaun Tha? Dadaji Ka Raaz | Bunty Ka What If Ep 10"
     }
   },
-  "last_run_tag": "2026-12-29-bunty-batch1",
-  "last_run_utc": "2026-12-29T07:33:22.821303+00:00",
-  "stopped_reason": "uploadLimitExceeded"
+  "last_run_tag": "2026-12-30-bunty-batch2",
+  "last_run_utc": "2026-12-30T08:37:40.516180+00:00"
 }
