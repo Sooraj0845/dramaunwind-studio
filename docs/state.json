@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-31T17:18:41.470976+00:00",
+  "generated_at_utc": "2027-01-01T09:57:06.270349+00:00",
   "channel": {
     "name": "DramaUnwind Studio",
     "tagline": "Every Story Has Another Side.",
@@ -41,7 +41,7 @@
     "channel_title": "Dramaunwind",
     "channel_id": "UC7aFfYl00zdx_RBQsPdh4Lg",
     "subscribers": 12,
-    "views": 6154,
+    "views": 6310,
     "verification_note": "Unverified Google Cloud OAuth apps upload videos as private until YouTube API audit approval."
   },
   "schedule": {
@@ -97,13 +97,6 @@
   },
   "upcoming_calendar": [
     {
-      "day": "Friday",
-      "category": "comedy",
-      "series": "",
-      "publish_at_ist": "2027-01-01T13:15:00+05:30",
-      "publish_at_utc": "2027-01-01T07:45:00Z"
-    },
-    {
       "day": "Saturday",
       "category": "comedy",
       "series": "",
@@ -144,6 +137,13 @@
       "series": "",
       "publish_at_ist": "2027-01-07T13:15:00+05:30",
       "publish_at_utc": "2027-01-07T07:45:00Z"
+    },
+    {
+      "day": "Friday",
+      "category": "comedy",
+      "series": "",
+      "publish_at_ist": "2027-01-08T13:15:00+05:30",
+      "publish_at_utc": "2027-01-08T07:45:00Z"
     }
   ],
   "jobs": [
@@ -778,222 +778,215 @@
       "updated_at": "2026-12-11T21:39:48.184075+00:00"
     }
   ],
-  "usage": [
-    {
-      "provider": "youtube_upload",
-      "usage_date": "2026-12-31",
-      "request_count": 1,
-      "daily_limit": 5
-    }
-  ],
+  "usage": [],
   "analytics": [
     {
-      "id": 1320,
+      "id": 1346,
       "youtube_video_id": "AoZJDoj93hw",
       "views": 10,
       "likes": 1,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.206996+00:00"
+      "captured_at": "2027-01-01T09:57:05.996554+00:00"
     },
     {
-      "id": 1319,
+      "id": 1345,
       "youtube_video_id": "W_Xcuqa54Iw",
       "views": 14,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.205674+00:00"
+      "captured_at": "2027-01-01T09:57:05.994745+00:00"
     },
     {
-      "id": 1318,
+      "id": 1344,
       "youtube_video_id": "PWCGlcnxp40",
       "views": 1337,
       "likes": 24,
       "comments": 1,
-      "captured_at": "2026-12-31T17:18:41.204165+00:00"
+      "captured_at": "2027-01-01T09:57:05.993419+00:00"
     },
     {
-      "id": 1317,
+      "id": 1343,
       "youtube_video_id": "KkTdedrk7iI",
       "views": 40,
       "likes": 3,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.200815+00:00"
+      "captured_at": "2027-01-01T09:57:05.991880+00:00"
     },
     {
-      "id": 1316,
+      "id": 1342,
       "youtube_video_id": "akvjZOo1yOQ",
       "views": 222,
       "likes": 5,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.196939+00:00"
+      "captured_at": "2027-01-01T09:57:05.990669+00:00"
     },
     {
-      "id": 1315,
+      "id": 1341,
       "youtube_video_id": "N94VshIIhtU",
       "views": 184,
       "likes": 8,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.195725+00:00"
+      "captured_at": "2027-01-01T09:57:05.989355+00:00"
     },
     {
-      "id": 1314,
+      "id": 1340,
       "youtube_video_id": "09dI_MkgHE8",
-      "views": 1663,
+      "views": 1665,
       "likes": 22,
       "comments": 1,
-      "captured_at": "2026-12-31T17:18:41.194540+00:00"
+      "captured_at": "2027-01-01T09:57:05.988050+00:00"
     },
     {
-      "id": 1313,
+      "id": 1339,
       "youtube_video_id": "0RUsiplGo98",
       "views": 6,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.193340+00:00"
+      "captured_at": "2027-01-01T09:57:05.986804+00:00"
     },
     {
-      "id": 1312,
+      "id": 1338,
       "youtube_video_id": "jeDcmLXKwgU",
       "views": 278,
       "likes": 11,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.192055+00:00"
+      "captured_at": "2027-01-01T09:57:05.985591+00:00"
     },
     {
-      "id": 1311,
+      "id": 1337,
       "youtube_video_id": "ur3YkveswjY",
       "views": 2,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.190870+00:00"
+      "captured_at": "2027-01-01T09:57:05.984395+00:00"
     },
     {
-      "id": 1310,
+      "id": 1336,
       "youtube_video_id": "IYT315ZogIc",
       "views": 9,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.189574+00:00"
+      "captured_at": "2027-01-01T09:57:05.983171+00:00"
     },
     {
-      "id": 1309,
+      "id": 1335,
       "youtube_video_id": "xbX0sCAXJu4",
       "views": 14,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.188352+00:00"
+      "captured_at": "2027-01-01T09:57:05.981763+00:00"
     },
     {
-      "id": 1308,
+      "id": 1334,
       "youtube_video_id": "A4i9RHdkidY",
       "views": 13,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.187104+00:00"
+      "captured_at": "2027-01-01T09:57:05.980580+00:00"
     },
     {
-      "id": 1307,
+      "id": 1333,
       "youtube_video_id": "4YvXju6SZ04",
       "views": 270,
       "likes": 3,
       "comments": 1,
-      "captured_at": "2026-12-31T17:18:41.185617+00:00"
+      "captured_at": "2027-01-01T09:57:05.979357+00:00"
     },
     {
-      "id": 1306,
+      "id": 1332,
       "youtube_video_id": "Ufy8YYes1gU",
       "views": 3,
       "likes": 0,
       "comments": 1,
-      "captured_at": "2026-12-31T17:18:41.184320+00:00"
+      "captured_at": "2027-01-01T09:57:05.978102+00:00"
     },
     {
-      "id": 1305,
+      "id": 1331,
       "youtube_video_id": "wXAVafHegq8",
       "views": 2,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.183096+00:00"
+      "captured_at": "2027-01-01T09:57:05.976642+00:00"
     },
     {
-      "id": 1304,
+      "id": 1330,
       "youtube_video_id": "F9H34DUV_Gc",
       "views": 5,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.181785+00:00"
+      "captured_at": "2027-01-01T09:57:05.975361+00:00"
     },
     {
-      "id": 1303,
+      "id": 1329,
       "youtube_video_id": "3x5Hje3bA_M",
       "views": 7,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.180638+00:00"
+      "captured_at": "2027-01-01T09:57:05.974094+00:00"
     },
     {
-      "id": 1302,
+      "id": 1328,
       "youtube_video_id": "QLRo89zv--s",
       "views": 8,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.179404+00:00"
+      "captured_at": "2027-01-01T09:57:05.972772+00:00"
     },
     {
-      "id": 1301,
+      "id": 1327,
       "youtube_video_id": "09h6QQ13ynQ",
       "views": 23,
       "likes": 1,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.178097+00:00"
+      "captured_at": "2027-01-01T09:57:05.971350+00:00"
     },
     {
-      "id": 1300,
+      "id": 1326,
       "youtube_video_id": "lmRz33DpGoY",
       "views": 2,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.176759+00:00"
+      "captured_at": "2027-01-01T09:57:05.970064+00:00"
     },
     {
-      "id": 1299,
+      "id": 1325,
       "youtube_video_id": "b4jA6hSYr58",
       "views": 3,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.175633+00:00"
+      "captured_at": "2027-01-01T09:57:05.968688+00:00"
     },
     {
-      "id": 1298,
+      "id": 1324,
       "youtube_video_id": "TXfZG7yqy8c",
       "views": 13,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.174449+00:00"
+      "captured_at": "2027-01-01T09:57:05.967346+00:00"
     },
     {
-      "id": 1297,
+      "id": 1323,
       "youtube_video_id": "H0zIdYXaJMM",
       "views": 2,
       "likes": 0,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.173332+00:00"
+      "captured_at": "2027-01-01T09:57:05.965893+00:00"
     },
     {
-      "id": 1296,
+      "id": 1322,
       "youtube_video_id": "THhi3yr3O7s",
-      "views": 29,
+      "views": 31,
       "likes": 1,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.172176+00:00"
+      "captured_at": "2027-01-01T09:57:05.964609+00:00"
     },
     {
-      "id": 1295,
+      "id": 1321,
       "youtube_video_id": "0rXj3Wov9nk",
-      "views": 96,
+      "views": 120,
       "likes": 1,
       "comments": 0,
-      "captured_at": "2026-12-31T17:18:41.167925+00:00"
+      "captured_at": "2027-01-01T09:57:05.962274+00:00"
     },
     {
       "id": 1268,
@@ -1117,6 +1110,14 @@
     }
   ],
   "logs": [
+    {
+      "id": 198,
+      "level": "WARN",
+      "component": "scheduler",
+      "message": "Skipped auto-run for sharma_niwas Ep 31: awaiting Flow AI clips in assets/flow_clips/ep031/",
+      "details_json": "{\"series\": \"sharma_niwas\", \"episode\": 31, \"missing_beats\": [1, 2, 3, 4, 5, 6, 7, 8]}",
+      "created_at": "2027-01-01T09:57:06.062262+00:00"
+    },
     {
       "id": 197,
       "level": "WARN",
@@ -1428,14 +1429,6 @@
       "message": "Sharma Niwas Scheduled: Ep 18 – Pinky Aunty Jasoos -> https://www.youtube.com/shorts/4YvXju6SZ04",
       "details_json": "{}",
       "created_at": "2026-12-19T08:08:58.676886+00:00"
-    },
-    {
-      "id": 158,
-      "level": "INFO",
-      "component": "sharma_visuals",
-      "message": "Using 6 Flow AI video clip(s) for Ep 18",
-      "details_json": "{}",
-      "created_at": "2026-12-19T08:08:21.663015+00:00"
     }
   ]
 }
